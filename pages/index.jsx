@@ -38,7 +38,7 @@ export default function Home() {
       <AgroMuseum />
       <InfrastructureAmenities />
       <EnvironmentSustainability />
-      <InvestmentExpansion />
+      {/* <InvestmentExpansion /> */}
       <TargetAudience />
       <HowToVisit />
       <Gallery />

@@ -17,12 +17,10 @@ export default function FisheriesAquaculture() {
   return (
     <section className="py-16 px-6 bg-emerald-50">
       <div className="max-w-5xl mx-auto">
-        {/* Section Title */}
         <h2 className="text-3xl font-semibold text-green-800 mb-4">
           Fisheries & Aquaculture
         </h2>
 
-        {/* Description */}
         <p className="text-gray-700 mb-4">
           The island hosts <strong>9 large fisheries ponds</strong>, each
           specializing in different native and exotic freshwater species. The
