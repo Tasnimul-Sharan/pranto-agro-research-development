@@ -1,363 +1,254 @@
+// export const servicesDetailsData = {
+//   meta: {
+//     title: "Service Details | Pranto Agro Research & Development Initiatives",
+//     description:
+//       "Explore detailed information about Pranto Agro’s sustainable farming, aquaculture, and agro-tourism experiences — integrating innovation, education, and eco-living in harmony with nature.",
+//     keywords:
+//       "Pranto Agro, agriculture, aquaculture, agro-tourism, farming Bangladesh, sustainable farming, eco tourism, greenhouse cultivation, fish farming, organic crops",
+//     author: "Pranto Agro Research & Development Initiatives",
+//     url: "https://www.prantoagro.com/services/details",
+//     image: "https://www.prantoagro.com/og/service-details.jpg",
+//   },
+
+//   serviceDetails: [
+//     // 🌾 1. Agriculture
+//     {
+//       slug: "high-value-agriculture",
+//       services: {
+//         title: "High-Value Agriculture",
+//         image: "/services/agriculture.jpg",
+//         description:
+//           "Pranto Agro is built upon agricultural innovation and high-yield cultivation practices, blending modern techniques with eco-friendly solutions to ensure sustainable growth and quality production throughout the year.",
+//         checklist: [
+//           "Cultivation of premium foreign crops such as Rock Melon, Honeydew Melon, Capsicum, and Squash.",
+//           "Commercial grapevines (multiple varieties) for fruit and wine industries.",
+//           "Year-round farming of Tomatoes, Green Chilies, and other high-value crops.",
+//           "Fruit orchards featuring Mango, Guava, Papaya, Lemon, and Kul Boroi (Jujube).",
+//           "Controlled Environment Agriculture (CEA) using greenhouses and drip irrigation.",
+//           "Bio-organic soil treatment and eco-friendly pest management.",
+//           "Multiple harvest cycles per year for sustainable productivity.",
+//         ],
+//         subImages: [
+//           "/services/features/farming1.jpg",
+//           "/services/features/farming2.jpg",
+//         ],
+//         quote:
+//           "Innovation in agriculture begins where nature meets technology.",
+//         postTags: ["Agriculture", "High-Value Crops", "Sustainability"],
+//       },
+//     },
+
+//     // 🐟 2. Fisheries & Aquaculture
+//     {
+//       slug: "fisheries-aquaculture",
+//       services: {
+//         title: "Fisheries & Aquaculture",
+//         image: "/services/fisheries.jpg",
+//         description:
+//           "Pranto Agro’s fisheries and aquaculture unit is a vital ecosystem of nine large ponds housing diverse native and exotic fish species. The semi-intensive polyculture model ensures ecological balance while delivering high yield and educational experiences for visitors.",
+//         checklist: [
+//           "Nine large ponds with native and exotic species — Rui (Rohu), Katla, Silver Carp, Pangas, Tilapia, and Shrimp.",
+//           "Semi-intensive polyculture method for balanced and sustainable aquaculture.",
+//           "Eco-friendly feeding and water-quality management systems.",
+//           "Visitor participation in feeding and harvesting activities.",
+//           "Hands-on learning modules and aquaculture workshops.",
+//           "Demonstrations on sustainable fish breeding and pond ecology.",
+//         ],
+//         subImages: [
+//           "/services/features/fish1.jpg",
+//           "/services/features/fish2.jpg",
+//         ],
+//         quote:
+//           "Sustainability in water mirrors sustainability on land — nurture both, and life flourishes.",
+//         postTags: ["Fisheries", "Aquaculture", "Eco Balance"],
+//       },
+//     },
+
+//     // 🏕️ 3. Agro-Tourism
+//     {
+//       slug: "agro-tourism-experience",
+//       services: {
+//         title: "Agro-Tourism Experience",
+//         image: "/services/agrotourism.jpg",
+//         description:
+//           "Agro-tourism is the crown jewel of Pranto Agro — an immersive rural experience that combines education, recreation, and sustainability. Perfect for tourists, families, students, and international visitors seeking an authentic farm-to-nature lifestyle.",
+//         checklist: [
+//           "Stay-in-the-farm experience with eco-lodges and family accommodations.",
+//           "Traditional meals prepared with freshly harvested farm produce.",
+//           "Hands-on crop planting, harvesting, and aquaculture activities.",
+//           "Workshops on composting, irrigation, and greenhouse management.",
+//           "Boat rides, bird-watching, and nature trails through the orchards and wetlands.",
+//           "Cultural evenings with folk music, local crafts, and traditional Bengali cooking classes.",
+//           "Educational tours for students and research groups.",
+//         ],
+//         subImages: [
+//           "/services/features/tour1.jpg",
+//           "/services/features/tour2.jpg",
+//         ],
+//         quote:
+//           "Experience the rhythm of nature — where learning, leisure, and life grow together.",
+//         postTags: ["Agro-Tourism", "Eco Travel", "Farm Stay"],
+//       },
+//     },
+//   ],
+// };
+
 export const servicesDetailsData = {
   meta: {
-    title:
-      "Service Details | Anondo Baari - Senior Wellness & Assisted Living in Bangladesh",
+    title: "Service Details | Pranto Agro Research & Development Initiatives",
     description:
-      "Explore detailed information about Anondo Baari’s services including assisted living, therapeutic care, yoga, meditation, healthcare, nutrition counseling, and senior wellness programs in Purbachal, Dhaka.",
+      "Explore detailed information about Pranto Agro’s sustainable farming, aquaculture, and agro-tourism experiences — integrating innovation, education, and eco-living in harmony with nature.",
     keywords:
-      "Anondo Baari service details, senior care Bangladesh, assisted living Dhaka, therapeutic care, yoga meditation, nutrition counseling, elderly wellness programs, retirement home services",
-    author: "Anondo Baari",
-    url: "https://www.anondobari.com/services/details",
-    image: "https://www.anondobari.com/services/service-details-og.jpg",
+      "Pranto Agro, agriculture, aquaculture, agro-tourism, farming Bangladesh, sustainable farming, eco tourism, greenhouse cultivation, fish farming, organic crops",
+    author: "Pranto Agro Research & Development Initiatives",
+    url: "https://www.prantoagro.com/services/details",
+    image: "https://www.prantoagro.com/og/service-details.jpg",
   },
+
   serviceDetails: [
+    // 🌾 1. High-Value Agriculture
     {
-      slug: "medical-care",
+      slug: "high-value-agriculture",
       services: {
-        title: "24/7 Medical Care",
-        image: "/services/medical.jpg",
+        title: "High-Value Agriculture",
+        image: "/services/agriculture.jpg",
         description:
-          "On-site physicians, nurses, physiotherapists, psychologists, dieticians, diagnostic labs, pharmacy, emergency care, and even a medical helicopter.",
+          "Pranto Agro is built upon agricultural innovation and high-yield cultivation practices, blending modern techniques with eco-friendly solutions to ensure sustainable growth and quality production throughout the year.",
+        sections: [
+          {
+            title: "High-Value Foreign Crops",
+            icon: "FaSeedling",
+            crops: [
+              "Rock Melon (Cantaloupe)",
+              "Honeydew Melon",
+              "Capsicum (Bell Peppers)",
+              "Squash (Zucchini)",
+              "Commercial Grapevines",
+            ],
+          },
+          {
+            title: "Year-Round Farming",
+            icon: "FaLeaf",
+            crops: ["Tomatoes", "Green Chilies", "Rock Melon (Cantaloupe)"],
+          },
+          {
+            title: "Local Vegetables",
+            icon: "FaCarrot",
+            crops: [
+              "Radish",
+              "Cauliflower",
+              "Bottle Gourd",
+              "Cucumber",
+              "Bean",
+              "Green Chili",
+              "Flat Bean",
+              "Sponge Gourd",
+              "Cabbage",
+            ],
+          },
+          {
+            title: "Fruit Orchards",
+            icon: "FaAppleAlt",
+            crops: ["Mango", "Guava", "Papaya", "Lemon", "Kul Boroi (Jujube)"],
+          },
+        ],
         checklist: [
-          "Routine health check-ups and screenings.",
-          "Chronic disease management.",
-          // "Mental health support and cognitive therapy.",
-          "On-site pharmacy and diagnostic lab.",
-          "Round-the-clock doctors and nurses on duty.",
-          // "Physiotherapy & Occupational Therapy Units",
-          "Emergency care unit with a dedicated medical air ambulance(helicopter), motor vehicle ambulance for urgent evacuation",
+          "Controlled Environment Agriculture (CEA) using greenhouses and drip irrigation.",
+          "Bio-organic soil treatment and eco-friendly pest management.",
+          "Multiple harvest cycles per year for sustainable productivity.",
         ],
         subImages: [
-          "/services/features/doctors.jpg",
-          "/services/features/care.jpg",
-        ],
-        quote: "Health is the first step towards happiness and dignity.",
-        postTags: ["Healthcare", "Emergency", "Wellbeing"],
-      },
-    },
-    {
-      slug: "wellness-fitness",
-      services: {
-        title: "Wellness & Fitness Programs",
-        image: "/services/wellness.jpg",
-        description:
-          "Active aging through yoga, aerobics, aqua gym, supervised training, group walks, tai chi, massage, hydrotherapy, and meditation practices.",
-        checklist: [
-          "Yoga and Meditation.",
-          "Aerobics and Aqua Gym.",
-          "Supervised Fitness Training.",
-          "Group Walks and Nature Trails.",
-          "Tai Chi and Low Impact Workouts.",
-          "Massage and Hydrotherapy.",
-        ],
-        subImages: [
-          "/services/features/fitness.jpg",
-          "/services/features/fitness1.jpg",
-        ],
-        quote: "A fit body sustains a vibrant soul.",
-        postTags: ["Wellness", "Fitness", "Active Aging"],
-      },
-    },
-    {
-      slug: "physiotherapy-occupational",
-      services: {
-        title: "Physiotherapy & Occupational Therapy Units",
-        image: "/services/physiotherapy.jpg",
-        description:
-          "State-of-the-art physiotherapy and occupational therapy units designed to restore mobility, improve independence, and enhance quality of life for residents. Professional therapists guide recovery with personalized programs that focus on healing, strength, and self-reliance.",
-        checklist: [
-          "Advanced physiotherapy equipment for pain relief and mobility restoration.",
-          "Individualized rehabilitation programs for post-surgery and chronic conditions.",
-          "Occupational therapy sessions to regain independence in daily activities.",
-          "Fall prevention and balance training exercises.",
-          "Group therapy and light physical activities for social engagement.",
-          "Holistic care combining physical and emotional well-being.",
-        ],
-        subImages: [
-          "/services/features/physiotherapy-1.jpg",
-          "/services/features/physiotherapy-2.jpg",
+          "/services/features/farming1.jpg",
+          "/services/features/farming2.jpg",
         ],
         quote:
-          "Rehabilitation is not just about recovery, it’s about reclaiming independence.",
-        postTags: ["Physiotherapy", "Occupational Therapy", "Rehabilitation"],
+          "Innovation in agriculture begins where nature meets technology.",
+        postTags: ["Agriculture", "High-Value Crops", "Sustainability"],
       },
     },
+
+    // 🐟 2. Fisheries & Aquaculture
     {
-      slug: "mental-health-cognitive",
+      slug: "fisheries-aquaculture",
       services: {
-        title: "Mental Health Support & Cognitive Therapy",
-        image: "/services/mental-health.jpg",
+        title: "Fisheries & Aquaculture",
+        image: "/services/fisheries.jpg",
         description:
-          "Personalized counseling, cognitive behavioral therapy, memory exercises, and structured support programs designed to strengthen emotional resilience and mental well-being. These services ensure that residents not only live longer, but also live happier and more fulfilling lives.",
+          "Pranto Agro’s fisheries and aquaculture unit is a vital ecosystem of nine large ponds housing diverse native and exotic fish species. The semi-intensive polyculture model ensures ecological balance while delivering high yield and educational experiences for visitors.",
         checklist: [
-          "One-on-one counseling and psychotherapy sessions.",
-          "Cognitive behavioral therapy (CBT) for anxiety and depression.",
-          "Memory games, exercises, and activities to stimulate the brain.",
-          "Support groups and peer-to-peer interaction programs.",
-          "Meditation, mindfulness, and relaxation practices.",
-          "24/7 access to mental health professionals for guidance and care.",
+          "Nine large ponds with native and exotic species — Rui (Rohu), Katla, Silver Carp, Grass Carp, Bighead Carp, and Shrimp (Golda).",
+          "Semi-intensive polyculture method for balanced and sustainable aquaculture.",
+          "Eco-friendly feeding and water-quality management systems.",
+          "Visitor participation in feeding and harvesting activities.",
+          "Hands-on learning modules and aquaculture workshops.",
+          "Demonstrations on sustainable fish breeding and pond ecology.",
         ],
         subImages: [
-          "/services/features/mental-health-1.jpg",
-          "/services/features/mental-health-2.jpg",
+          "/services/features/fish1.jpg",
+          "/services/features/fish2.jpg",
         ],
         quote:
-          "The mind, once healed, creates endless possibilities for the heart and soul.",
-        postTags: [
-          "Mental Health",
-          "Cognitive Therapy",
-          "Emotional Well-being",
-        ],
+          "Sustainability in water mirrors sustainability on land — nurture both, and life flourishes.",
+        postTags: ["Fisheries", "Aquaculture", "Eco Balance"],
       },
     },
+
+    // 🏕️ 3. Agro-Tourism
     {
-      slug: "sustainability-green",
+      slug: "agro-tourism-experience",
       services: {
-        title: "Sustainability & Green Living",
-        image: "/services/green.jpg",
+        title: "Agro-Tourism Experience",
+        image: "/services/agrotourism.jpg",
         description:
-          "Eco-friendly practices such as solar-powered lighting, rainwater harvesting, organic gardens, recycling, and green transportation for a healthier planet.",
+          "Agro-tourism is the crown jewel of Pranto Agro — an immersive rural experience combining education, recreation, and sustainability. Perfect for tourists, families, students, and international visitors seeking an authentic farm-to-nature lifestyle.",
+        sections: [
+          {
+            title: "Stay-in-the-Farm Experience",
+            icon: "FaHome",
+            details: [
+              "Accommodation for individuals, families, and research groups.",
+              "Traditional meals prepared with farm-fresh ingredients.",
+            ],
+          },
+          {
+            title: "Activity Participation",
+            icon: "FaHandsHelping",
+            details: [
+              "Crop planting & harvesting.",
+              "Aquaculture interaction.",
+              "Hands-on workshops on composting, irrigation, and greenhouse techniques.",
+            ],
+          },
+          {
+            title: "Natural Exploration",
+            icon: "FaLeaf",
+            details: [
+              "Boat rides around the island.",
+              "Bird watching in the surrounding wetlands.",
+              "Nature trails along the orchards and fields.",
+            ],
+          },
+          {
+            title: "Cultural Immersion",
+            icon: "FaMusic",
+            details: [
+              "Evening bonfires with folk music.",
+              "Traditional Bengali cooking classes.",
+            ],
+          },
+        ],
         checklist: [
-          "Solar-powered lighting in common areas.",
-          "Rainwater harvesting and filtration.",
-          "Organic vegetable and herb gardens.",
-          "Waste recycling and composting.",
-          "Eco-conscious transportation within the campus.",
+          "Eco-lodges for family stays and student groups.",
+          "Farm-to-table dining experience.",
+          "Cultural evenings and local craftsmanship showcases.",
         ],
         subImages: [
-          "/services/features/green1.jpg",
-          "/services/features/green2.jpg",
-        ],
-        quote: "Green living means gifting tomorrow a better world.",
-        postTags: ["Sustainability", "Eco Living", "Green Energy"],
-      },
-    },
-    {
-      slug: "compassionate-staff",
-      services: {
-        title: "Compassionate Staff",
-        image: "/services/staff.jpg",
-        description:
-          "A 1063-member professional team including physicians, nurses, dieticians, trainers, and cultural coordinators — all trained in empathy and eldercare.",
-        checklist: [
-          "Physicians and Specialists.",
-          "Registered Nurses and Caregivers.",
-          "Dieticians and Physical Trainers.",
-          "Housekeeping and Maintenance Staff.",
-          "Security and Emergency Responders.",
-          "Event Managers and Cultural Coordinators.",
-          "Software Engineers and IT Support.",
-          "Psychologists and Wellness Coaches",
-        ],
-        subImages: [
-          "/services/features/staff1.jpg",
-          "/services/features/staff2.jpg",
-        ],
-        quote: "Compassion is the heart of true care.",
-        postTags: ["Staff", "Compassion", "Care"],
-      },
-    },
-    {
-      slug: "super-biased-diet",
-      services: {
-        title: "Super Biased Diet",
-        image: "/services/dining.jpg",
-        description:
-          "Freshly prepared, dietitian-approved meals tailored to individual needs. Options include vegetarian, diabetic-friendly, heart-healthy, and high-protein diets, along with special community feasts to promote togetherness.",
-        checklist: [
-          "Multiple dining halls with hygienic service.",
-          "Private in-room dining options for comfort.",
-          "Buffet and fully customized meal plans.",
-          "Herbal beverages, detox drinks, and fresh fruit juices.",
-          "Community feasts, cultural food events, and celebrations.",
-        ],
-        subImages: [
-          "/services/features/nutrition1.jpg",
-          "/services/features/nutrition2.jpg",
-        ],
-        quote: "Food is medicine when prepared with care and intention.",
-        postTags: ["Super Biased Diet", "Nutrition", "Healthy Living"],
-      },
-    },
-    {
-      slug: "recreation",
-      services: {
-        title: "Recreation & Engagement",
-        image: "/services/recreation.jpg",
-        description:
-          "A vibrant calendar of cultural evenings, art workshops, gardening clubs, music, dance, religious prayer, movie nights, and intergenerational programs.",
-        checklist: [
-          "Large social gathering halls",
-          "Art & Craft workshops",
-          "Music, dance, and drama sessions",
-          "Cooking and gardening clubs",
-          "Religious prayer rooms",
-          "Movie nights and storytelling events",
-          "Intergenerational programs with schools and universities",
-        ],
-        subImages: [
-          "/services/features/recreation1.jpg",
-          "/services/features/recreation2.jpg",
-        ],
-        quote: "Joy grows when we create and celebrate together.",
-        postTags: ["Recreation", "Community", "Culture"],
-      },
-    },
-    {
-      slug: "religious-activities",
-      services: {
-        title: "Religious Activities",
-        image: "/services/religious.jpg",
-        description:
-          "Faith and spirituality are integral to holistic well-being. Our community provides inclusive religious spaces and activities for residents of diverse backgrounds.",
-        checklist: [
-          "Dedicated multi-faith prayer halls for residents.",
-          "Daily prayer sessions and weekly congregations.",
-          "Celebration of major religious festivals with community gatherings.",
-          "Spiritual counseling and guidance programs.",
-          "Meditation and mindfulness sessions for inner peace.",
-          "Facilities for private prayer and quiet reflection.",
-        ],
-        subImages: [
-          "/services/features/religious1.jpg",
-          "/services/features/religious2.jpg",
-        ],
-        quote: "Spiritual peace is the foundation of a fulfilling life.",
-        postTags: ["Religious Activities", "Spirituality", "Community Faith"],
-      },
-    },
-    {
-      slug: "seminars",
-      services: {
-        title: "Seminars, Learning & Contribution",
-        image: "/services/seminars.jpg",
-        description:
-          "Lectures, workshops, and senior-led sessions in partnership with universities. Residents can learn, teach, and publish, nurturing lifelong growth.",
-        checklist: [
-          "Senior-led knowledge sessions.",
-          "University partnership programs.",
-          "Lectures on art, history, health, and literature.",
-          "Volunteer opportunities for residents.",
-          "Publication of memoirs and resident-led journals.",
-        ],
-        subImages: [
-          "/services/features/seminar1.jpg",
-          "/services/features/seminar2.jpg",
-        ],
-        quote: "Learning never ends—it grows with age.",
-        postTags: ["Seminars", "Education", "Learning"],
-      },
-    },
-    {
-      slug: "security-safety",
-      services: {
-        title: "Security And Safety",
-        image: "/services/security.jpg",
-        description:
-          "Smart emergency buttons, AI-powered health monitoring, telemedicine, resident wellness app, digital noticeboards, and Wi-Fi in every suite.",
-        checklist: [
-          "24/7 surveillance with over 300 CCTV cameras.",
-          "RFID-based entry systems.",
-          "Emergency response teams.",
-          "Fire and disaster safety protocols.",
-          "Resident tracking and wellness monitoring through smart wristbands.",
-        ],
-        subImages: ["/services/security1.jpeg", "/services/security2.jpg"],
-        quote: "Safety is not optional—it’s essential.",
-        postTags: ["Security", "Safety", "Technology"],
-      },
-    },
-    {
-      slug: "technology",
-      services: {
-        title: "Technology Integration",
-        image: "/services/technology.jpg",
-        description:
-          "Smart emergency buttons, AI-powered health monitoring, telemedicine, resident wellness app, digital noticeboards, and Wi-Fi in every suite.",
-        checklist: [
-          "Resident Wellness App (health updates, appointments, events).",
-          "Telemedicine portals for global consultations.",
-          "Smart emergency buttons in suites and common areas.",
-          "AI-powered health monitoring.",
-          "Digital noticeboards & smart alerts.",
-          " Wi-Fi and IT support in every suite.",
-        ],
-        subImages: [
-          "/services/features/tech1.jpg",
-          "/services/features/tech2.jpg",
-        ],
-        quote: "Smart technology for a smarter lifestyle.",
-        postTags: ["Technology", "Digital Health", "Smart Living"],
-      },
-    },
-    {
-      slug: "community-gardening",
-      services: {
-        title: "Community Gardening & Environment",
-        image: "/services/landscaping.jpg",
-        description:
-          "25 acres of serene community gardens, jogging tracks, swimming pool, open-air pavilions, orchards, koi ponds, and bird-watching zones designed for relaxation and engagement.",
-        checklist: [
-          "Walkways and jogging tracks around gardens and water features.",
-          "Swimming pool with elderly-safe features.",
-          "Open-air pavilions for rest, meditation, and social gatherings.",
-          "Fruit orchards, flower gardens, and community gardening spaces.",
-          "Dedicated park zones for family visits and group activities.",
-          "Bird-watching spots and koi ponds for nature lovers.",
-        ],
-        subImages: [
-          "/services/features/landscape1.jpg",
-          "/services/features/landscape2.jpg",
-        ],
-        quote: "Community with nature creates harmony of body and soul.",
-        postTags: ["Community Gardening", "Nature", "Environment"],
-      },
-    },
-    {
-      slug: "social-gatherings",
-      services: {
-        title: "Social Gatherings & Celebrations",
-        image: "/services/social.jpg",
-        description:
-          "At Anondo Baari, community is at the heart of everything we do. Our social gatherings bring residents together to celebrate life, culture, and togetherness through a vibrant calendar of events. From festive evenings and birthdays to intergenerational programs and cultural nights, every moment is designed to create joy, connection, and cherished memories.",
-        checklist: [
-          "Cultural evenings with music, dance, and theatre performances.",
-          "Festive celebrations including Eid, Durga Puja, Christmas, and New Year.",
-          "Resident birthdays and milestone events celebrated with family and friends.",
-          "Seasonal fairs, picnics, and social luncheons to strengthen community bonds.",
-          "Storytelling, poetry recitations, and open-mic events for residents to express themselves.",
-          "Intergenerational programs involving local schools and universities.",
-          "Special themed nights—Heritage Night, Film Night, and Talent Show.",
-        ],
-        subImages: [
-          "/services/features/social1.jpg",
-          "/services/features/social2.jpg",
+          "/services/features/tour1.jpg",
+          "/services/features/tour2.jpg",
         ],
         quote:
-          "Life becomes more beautiful when it’s shared, celebrated, and remembered together.",
-        postTags: ["Social Gatherings", "Community", "Celebrations"],
-      },
-    },
-    {
-      slug: "admission",
-      services: {
-        title: "Admission & Residency Options",
-        image: "/services/admission.jpg",
-        description:
-          "We offer flexible residency packages – permanent, seasonal, and short-term recovery stays. Begin your journey of healing and harmony with ease.",
-        checklist: [
-          "Inquiry and Virtual Tour.",
-          "Application and Health Evaluation.",
-          "Personal Interview and Suite Selection",
-          "Contract and Onboarding.",
-          "Welcome and Orientation Program.",
-        ],
-        subImages: [
-          "/services/features/admission1.jpg",
-          "/services/features/admission2.jpg",
-        ],
-        quote: "Your journey of care begins with one simple step.",
-        postTags: ["Admission", "Residency", "Options"],
+          "Experience the rhythm of nature — where learning, leisure, and life grow together.",
+        postTags: ["Agro-Tourism", "Eco Travel", "Farm Stay"],
       },
     },
   ],

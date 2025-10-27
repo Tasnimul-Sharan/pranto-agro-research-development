@@ -77,7 +77,7 @@ const LandingPage = () => {
 
   if (!hasMounted) {
     // ✅ move conditional render *after* all hooks
-    return <div className="w-full h-[80vh] bg-black" />; // placeholder to keep SSR markup stable
+    return <div className="w-full h-[80vh] bg-black" />;
   }
 
   const settings = {
@@ -131,31 +131,13 @@ const LandingPage = () => {
               animate={activeIndex === index ? "visible" : "hidden"}
               variants={{ visible: { transition: { staggerChildren: 0.3 } } }}
             >
-              {/* <motion.p
-                className="uppercase tracking-widest text-sm text-emerald-200"
-                variants={textVariants}
-              >
-                {slide.subtitle}
-              </motion.p> */}
-
-              {/* <motion.p
-                className="uppercase tracking-[0.3em] text-sm text-emerald-200 relative inline-block"
-                variants={textVariants}
-              >
-                <span className="relative px-6">
-                  <span className="absolute left-0 top-1/2 w-8 h-[1px] bg-emerald-400 -translate-y-1/2 opacity-70"></span>
-                  {slide.subtitle}
-                  <span className="absolute right-0 top-1/2 w-8 h-[1px] bg-emerald-400 -translate-y-1/2 opacity-70"></span>
-                </span>
-              </motion.p> */}
-
               <motion.p
-                className="uppercase tracking-[0.3em] text-sm text-emerald-200 relative inline-flex items-center gap-3"
+                className="uppercase tracking-[0.3em] text-sm text-emerald-200 relative inline-flex items-center gap-3 border border-emerald-400 rounded-full px-4 py-1 bg-emerald-950/20 backdrop-blur-sm"
                 variants={textVariants}
               >
                 <FaLeaf className="text-emerald-400 text-sm opacity-80" />
                 {slide.subtitle}
-                <FaLeaf className="text-emerald-400 text-sm opacity-80" />
+                {/* <FaLeaf className="text-emerald-400 text-sm opacity-80" /> */}
               </motion.p>
 
               <motion.h1

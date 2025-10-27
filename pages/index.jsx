@@ -31,8 +31,8 @@ export default function Home() {
       <VisionMission />
       <Services />
       <LocationAccessibility />
-      <AgriculturalExcellence />
-      <FisheriesAquaculture />
+      {/* <AgriculturalExcellence /> */}
+      {/* <FisheriesAquaculture /> */}
       {/* <AgroTourism /> */}
       <ResearchEducation />
       <AgroMuseum />
@@ -43,7 +43,7 @@ export default function Home() {
       <HowToVisit />
       <Gallery />
       <FutureGoals />
-      <ConclusionSection />
+      {/* <ConclusionSection /> */}
       {/* <BlogSection /> */}
     </div>
   );

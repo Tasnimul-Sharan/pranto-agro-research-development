@@ -49,7 +49,7 @@ export default function Navbar() {
           showTopbar ? "max-h-16 py-4" : "max-h-0 py-0"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between text-base font-medium">
+        <div className="custom-container mx-auto flex items-center justify-between text-base font-medium">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
               <FaPhoneAlt className="text-white" />
@@ -94,14 +94,14 @@ export default function Navbar() {
 
       {/* ✅ Main Navbar */}
       <nav className="bg-white ">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+        <div className="custom-container mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <Link href="/">
               <Image
                 src="/logo/logo.png"
                 alt="Pranto Agro Logo"
-                width={80}
-                height={80}
+                width={100}
+                height={100}
                 className="cursor-pointer w-full h-full object-cover"
               />
             </Link>
