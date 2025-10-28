@@ -21,8 +21,6 @@
 //   );
 // }
 
-
-
 "use client";
 import { FaLeaf, FaUsers, FaCamera, FaGlobe, FaBookOpen } from "react-icons/fa";
 

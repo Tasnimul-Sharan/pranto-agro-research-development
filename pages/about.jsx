@@ -127,7 +127,7 @@ export default function AboutPage() {
           backgroundImage: "/about-bg.jpg",
         }}
       />
-      {/* <AboutUsSection /> */}
+      <AboutUsSection />
       <VisionMission />
       <TargetAudience />
       <FutureGoals />

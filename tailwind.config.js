@@ -9,7 +9,7 @@ module.exports = {
     extend: {
       colors: {
         primary: "#5b8c51",
-        Secound_primary: "#0e4e96",
+        Secound_primary: "#eddd5e",
         secondary: "#000000",
         secondary_two: "#757576",
         border_color: "#e5e7eb",
@@ -25,7 +25,7 @@ module.exports = {
           boxShadow: "inset 0 0 0 15px rgba(91, 140, 81, 0)",
         },
         "100%": {
-          boxShadow: "inset 0 0 0 0 rgba(91, 140, 81, 0)", 
+          boxShadow: "inset 0 0 0 0 rgba(91, 140, 81, 0)",
         },
       },
     },

@@ -1,93 +1,155 @@
+// "use client";
+// import Image from "next/image";
+// import { FaLeaf, FaSeedling, FaFish, FaCampground } from "react-icons/fa";
+// import SectionHeader from "@/components/SectionHeader"; // ✅ reuse your reusable header
+
+// export default function AboutSection() {
+//   return (
+//     <section className="py-20 bg-gradient-to-b from-white via-green-50/50 to-white text-gray-800">
+//       <div className="max-w-6xl mx-auto px-6">
+//         {/* 🌿 Section Header */}
+//         <SectionHeader
+//           icon={<FaLeaf className="text-xl text-primary" />}
+//           subtitle="About Us"
+//           title="Pranto Agro Research & Development Initiatives"
+//           description="A pioneering agro-fisheries and tourism project combining sustainable farming, scientific research, and immersive agro-tourism on the banks of the Meghna River, Comilla."
+//         />
+
+//         {/* 🌾 Two-column layout */}
+//         <div className="grid md:grid-cols-2 gap-10 items-center mt-12">
+//           {/* Left Side - Image */}
+//           <div className="relative rounded-2xl overflow-hidden shadow-lg">
+//             <Image
+//               src="/images/about/agro-farm.jpg"
+//               alt="Pranto Agro Farm View"
+//               width={600}
+//               height={400}
+//               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+//             />
+//             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+//           </div>
+
+//           {/* Right Side - Content */}
+//           <div>
+//             <h3 className="text-2xl font-semibold text-primary mb-4">
+//               Cultivating Sustainability, Innovation & Experience
+//             </h3>
+//             <p className="text-gray-700 leading-relaxed mb-4">
+//               Located in Horipur village of Meghna Upazila, Comilla, Pranto Agro
+//               stands as Bangladesh’s first integrated agro-tourism and research
+//               hub. Surrounded by the Meghna River, it offers a one-of-a-kind
+//               destination where agriculture meets adventure.
+//             </p>
+
+//             <p className="text-gray-700 leading-relaxed mb-4">
+//               From cultivating high-value crops like melons, capsicums, and
+//               grapes, to managing large-scale fisheries and hosting hands-on
+//               farming activities — every aspect of Pranto Agro is designed to
+//               connect people with nature and innovation.
+//             </p>
+
+//             <div className="grid sm:grid-cols-3 gap-4 mt-6">
+//               <div className="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-all border-t-4 border-primary/60">
+//                 <FaSeedling className="text-3xl text-primary mb-2" />
+//                 <p className="font-medium text-sm">High-Value Agriculture</p>
+//               </div>
+//               <div className="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-all border-t-4 border-primary/60">
+//                 <FaFish className="text-3xl text-primary mb-2" />
+//                 <p className="font-medium text-sm">Fisheries & Aquaculture</p>
+//               </div>
+//               <div className="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-all border-t-4 border-primary/60">
+//                 <FaCampground className="text-3xl text-primary mb-2" />
+//                 <p className="font-medium text-sm">Agro-Tourism Experience</p>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
 "use client";
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { FaLeaf, FaSeedling, FaFish, FaCampground } from "react-icons/fa";
+import SectionHeader from "@/components/SectionHeader";
 
-export default function AboutUsSection() {
-  const sectionRef = useRef(null);
-  const [count, setCount] = useState(0);
-  const [startCount, setStartCount] = useState(false);
-
-  const targetValue = 25;
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setStartCount(true);
-      },
-      { threshold: 0.3 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-
-    return () => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!startCount) return;
-
-    const duration = 2000;
-    const start = performance.now();
-
-    const animate = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      setCount(Math.floor(progress * targetValue));
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-
-    requestAnimationFrame(animate);
-  }, [startCount]);
-
+export default function AboutSection() {
   return (
-    <section
-      ref={sectionRef}
-      className="py-24 custom-container mx-auto bg-white flex flex-col lg:flex-row items-center justify-between gap-12"
-    >
-      <div className="relative w-full lg:w-1/2 h-[500px] rounded-2xl mx-auto">
-        <Image
-          src="/01.jpg"
-          alt="Anondo Baari Wellness"
-          fill
-          className="object-cover"
-          priority
+    <section className="py-24 bg-gradient-to-b from-white via-green-50/50 to-white text-gray-800">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        {/* 🌿 Section Header */}
+        <SectionHeader
+          icon={<FaLeaf className="text-xl text-primary" />}
+          subtitle="About Us"
+          title="Pranto Agro Research & Development Initiatives"
+          description="A pioneering agro-fisheries and tourism project combining sustainable farming, scientific research, and immersive agro-tourism on the banks of the Meghna River, Comilla."
         />
 
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-primary text-white px-6 py-4 sm:px-12 sm:py-6 rounded-2xl flex flex-col items-center justify-center gap-3 z-20 shadow-xl text-center">
-          {/* <span className="text-4xl sm:text-6xl font-bold leading-none">
-            {count}+
-          </span> */}
-          <div className="text-sm md:text-xl leading-snug font-medium">
-            {/* <span className="block">Acres of</span> */}
-            <span className="block">Sustainable Green Living</span>
+        {/* 🌾 Two-column layout */}
+        <div className="grid md:grid-cols-2 gap-12 items-center mt-16">
+          {/* Left Image */}
+          <div className="relative rounded-xl h-[32rem] overflow-hidden group">
+            <Image
+              src="/about.jpg"
+              alt="Pranto Agro Farm View"
+              width={1200}
+              height={1200}
+              priority
+              className="w-full h-full object-cover group-hover:scale-105 transition-all transform duration-700 ease-out"
+            />
+            {/* <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div> */}
+          </div>
+
+          {/* Right Content */}
+          <div className="space-y-6">
+            <h3 className="text-2xl md:text-3xl font-semibold text-primary">
+              Cultivating Sustainability, Innovation & Experience
+            </h3>
+
+            <p className="text-gray-700 leading-relaxed">
+              Located in Horipur village of Meghna Upazila, Comilla, Pranto Agro
+              stands as Bangladesh’s first integrated agro-tourism and research
+              hub. Surrounded by the Meghna River, it offers a one-of-a-kind
+              destination where agriculture meets innovation and learning.
+            </p>
+
+            <p className="text-gray-700 leading-relaxed">
+              From cultivating high-value crops like melons, capsicums, and
+              grapes to managing large-scale fisheries and hosting hands-on
+              farming activities — every aspect of Pranto Agro is designed to
+              connect people with sustainability and progress.
+            </p>
+
+            {/* Feature Cards */}
+            <div className="grid sm:grid-cols-3 gap-5 pt-4">
+              {[
+                {
+                  icon: <FaSeedling className="text-3xl text-primary mb-2" />,
+                  title: "High-Value Agriculture",
+                },
+                {
+                  icon: <FaFish className="text-3xl text-primary mb-2" />,
+                  title: "Fisheries & Aquaculture",
+                },
+                {
+                  icon: <FaCampground className="text-3xl text-primary mb-2" />,
+                  title: "Agro-Tourism Experience",
+                },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col items-center text-center p-6 bg-white rounded-2xl shadow-sm hover:shadow-md transition-all border border-t-4 border-primary/60 duration-300"
+                >
+                  {item.icon}
+                  <p className="font-semibold text-gray-800 text-sm mt-1">
+                    {item.title}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className="flex-1 max-w-xl">
-        <p className="text-primary font-medium tracking-widest uppercase mb-3">
-          About Us
-        </p>
-        <h2 className="md:text-4xl text-2xl font-bold mb-4 leading-tight text-secondary">
-          Anondo Baari – A Sanctuary of Wellness & Dignity
-        </h2>
-
-        <p className="text-gray-600 mb-6 leading-relaxed">
-          We are the entrepreneurs behind <strong>Anondo Baari</strong>, a
-          world-class senior wellness centre in Purbachal, just 20 minutes from
-          Hazrat Shahjalal International Airport. Aging is not a limitation—it
-          is a beautiful phase of life that deserves respect, care, and
-          celebration. Nestled on the south bank of the River Turag and spread
-          across 25 acres, Anondo Baari is not just a residence—it is a vibrant
-          community, a holistic wellness hub, and above all, a second home.
-        </p>
-
-        <Link href="/contact">
-          <button className="bg-primary hover:bg-secondary text-white px-6 py-3 rounded font-semibold transition-all transform duration-500 w-fit">
-            Explore More
-          </button>
-        </Link>
       </div>
     </section>
   );

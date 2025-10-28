@@ -140,9 +140,31 @@ const LandingPage = () => {
                 {/* <FaLeaf className="text-emerald-400 text-sm opacity-80" /> */}
               </motion.p>
 
-              <motion.h1
+              {/* <motion.h1
                 className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight break-words"
                 style={{ wordBreak: "break-word" }}
+                variants={textVariants}
+              >
+                {slide.title}
+              </motion.h1> */}
+
+              {/* <motion.h1
+                className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight text-balance break-words text-center"
+                style={{
+                  maxWidth: "900px",
+                  lineHeight: 1.2,
+                }}
+                variants={textVariants}
+              >
+                {slide.title}
+              </motion.h1> */}
+
+              <motion.h1
+                className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight text-balance break-words text-center first-line:text-Secound_primary"
+                style={{
+                  maxWidth: "900px",
+                  lineHeight: 1.2,
+                }}
                 variants={textVariants}
               >
                 {slide.title}
