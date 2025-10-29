@@ -305,7 +305,7 @@ export default function Services() {
   ];
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-white via-green-50 to-white text-gray-800 py-24 px-6 relative overflow-hidden">
+    <section className="min-h-screen bg-gradient-to-b from-white via-primary/30 to-white text-gray-800 py-24 px-6 relative overflow-hidden">
       <div className="max-w-7xl mx-auto text-center relative z-10">
         {/* 🌿 Subtitle */}
         <SectionHeader
@@ -321,7 +321,7 @@ export default function Services() {
           {services.map((service, index) => (
             <div
               key={index}
-              className="group relative rounded-xl shadow-lg overflow-hidden bg-white transition-all duration-500 hover:shadow-2xl"
+              className="group relative rounded-xl overflow-hidden bg-white transition-all duration-500 hover:shadow-2xl"
             >
               {/* 🖼️ Top Image */}
               <div className="overflow-hidden">

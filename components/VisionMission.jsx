@@ -7,7 +7,7 @@
 //   return (
 //     <section className="py-16 px-6 bg-white">
 //       <div className="max-w-5xl mx-auto">
-//         <h2 className="text-3xl font-semibold text-green-800 mb-4">
+//         <h2 className="text-3xl font-semibold text-primary mb-4">
 //           {t("vision_mission_title")}
 //         </h2>
 
@@ -41,7 +41,7 @@ export default function VisionMission() {
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-green-800 mb-2">
+          <h2 className="md:text-5xl font-bold text-primary mb-2">
             {t("vision_mission_title")}
           </h2>
           <div className="h-1 w-20 bg-primary mx-auto rounded-full"></div>
@@ -54,7 +54,7 @@ export default function VisionMission() {
             <div className="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full blur-3xl opacity-40 -z-10"></div>
             <div className="flex items-center gap-3 mb-4">
               <FaEye className="text-green-600 text-2xl" />
-              <h3 className="text-2xl font-semibold text-green-800">
+              <h3 className="text-2xl font-semibold text-primary">
                 {t("vision")}
               </h3>
             </div>
@@ -66,7 +66,7 @@ export default function VisionMission() {
             <div className="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full blur-3xl opacity-40 -z-10"></div>
             <div className="flex items-center gap-3 mb-4">
               <FaBullseye className="text-green-600 text-2xl" />
-              <h3 className="text-2xl font-semibold text-green-800">
+              <h3 className="text-2xl font-semibold text-primary">
                 {t("mission")}
               </h3>
             </div>

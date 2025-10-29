@@ -46,46 +46,12 @@ export default function ServicesDetails({ service }) {
 
         {/* 🌿 Sections (if available) */}
 
-        {/* {sections && sections.length > 0 && (
-          <div className="space-y-8 mb-14">
-            {sections.map((section, idx) => (  
-              <div
-                key={idx}
-                className="border border-green-100 rounded-xl p-6 hover:shadow-md transition"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  {icons[section.icon]}
-                  <h3 className="text-xl font-semibold text-green-800">
-                    {section.title}
-                  </h3>
-                </div>
-
-                {section.crops && (
-                  <ul className="list-disc list-inside text-gray-700 space-y-1 pl-6">
-                    {section.crops.map((crop, i) => (
-                      <li key={i}>{crop}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {section.details && (
-                  <ul className="list-disc list-inside text-gray-700 space-y-1 pl-6">
-                    {section.details.map((detail, i) => (
-                      <li key={i}>{detail}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </div>
-        )} */}
-
         {sections && sections.length > 0 && (
           <div className="grid md:grid-cols-2 gap-6 mb-14">
             {sections.map((section, idx) => (
               <div
                 key={idx}
-                className="border border-green-100 rounded-xl p-6 hover:shadow-md transition"
+                className="border border-green-100 rounded-xl p-6 hover:shadow-lg hover:border-primary transition-all transform duration-500"
               >
                 <div className="flex items-center gap-3 mb-3">
                   {icons[section.icon]}

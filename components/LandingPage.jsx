@@ -121,7 +121,7 @@ const LandingPage = () => {
               style={{ backgroundImage: `url(${slide.image})` }}
             ></motion.div>
 
-            <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+            <div className="absolute inset-0 bg-secondary bg-opacity-50"></div>
 
             <motion.div
               ref={(el) => (textRefs.current[index] = el)}
@@ -132,32 +132,12 @@ const LandingPage = () => {
               variants={{ visible: { transition: { staggerChildren: 0.3 } } }}
             >
               <motion.p
-                className="uppercase tracking-[0.3em] text-sm text-emerald-200 relative inline-flex items-center gap-3 border border-emerald-400 rounded-full px-4 py-1 bg-emerald-950/20 backdrop-blur-sm"
+                className="uppercase tracking-[0.3em] text-sm text-green-200 relative inline-flex items-center gap-3 border border-primary rounded-full px-4 py-1 bg-emerald-950/20 backdrop-blur-sm"
                 variants={textVariants}
               >
-                <FaLeaf className="text-emerald-400 text-sm opacity-80" />
+                <FaLeaf className="text-primary text-sm" />
                 {slide.subtitle}
-                {/* <FaLeaf className="text-emerald-400 text-sm opacity-80" /> */}
               </motion.p>
-
-              {/* <motion.h1
-                className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight break-words"
-                style={{ wordBreak: "break-word" }}
-                variants={textVariants}
-              >
-                {slide.title}
-              </motion.h1> */}
-
-              {/* <motion.h1
-                className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight text-balance break-words text-center"
-                style={{
-                  maxWidth: "900px",
-                  lineHeight: 1.2,
-                }}
-                variants={textVariants}
-              >
-                {slide.title}
-              </motion.h1> */}
 
               <motion.h1
                 className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight text-balance break-words text-center first-line:text-Secound_primary"

@@ -37,26 +37,22 @@ import {
   FaChalkboardTeacher,
   FaPhotoVideo,
 } from "react-icons/fa";
+import SectionHeader from "./SectionHeader";
 
 export default function AgroMuseum() {
   return (
     <section className="py-20 px-6 bg-white">
       <div className="max-w-6xl mx-auto text-center">
-        <p className="text-green-700 uppercase tracking-[0.15em] border border-green-600 rounded-full text-xs sm:text-sm font-semibold inline-block px-5 py-1 mb-4">
-             Agro Museum
-        </p>
-
-        <h2 className="text-3xl font-semibold text-green-800 mb-6">
-          A Heritage Project
-        </h2>
-
-        <p className="text-gray-700 max-w-3xl mx-auto mb-12">
-          The Agro-Museum at Pranto Agro proudly showcases the rich legacy of
+        <SectionHeader
+          icon={<FaSeedling className="text-3xl text-green-600" />}
+          subtitle="Agro Museum"
+          title="A Heritage Project"
+          description="The Agro-Museum at Pranto Agro proudly showcases the rich legacy of
           Bangladeshi agriculture—from ancient hand tools to modern
           mechanization. It serves as a bridge between the past and present,
           offering visitors a hands-on educational experience about the
-          evolution of farming and rural life.
-        </p>
+          evolution of farming and rural life."
+        />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
           {/* Traditional & Modern Tools */}

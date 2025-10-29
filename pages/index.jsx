@@ -22,6 +22,7 @@ import nextI18nextConfig from "@/next-i18next.config.cjs";
 import Services from "@/components/Services";
 import BlogSection from "@/components/BlogSection";
 import Gallery from "@/components/Gallery";
+import ProductsSection from "@/components/ProductsSection";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
       <LandingPage />
       <VisionMission />
       <Services />
+      <ProductsSection />
       <LocationAccessibility />
       {/* <AgriculturalExcellence /> */}
       {/* <FisheriesAquaculture /> */}
@@ -38,7 +40,6 @@ export default function Home() {
       <AgroMuseum />
       <InfrastructureAmenities />
       <EnvironmentSustainability />
-      {/* <InvestmentExpansion /> */}
       <TargetAudience />
       <HowToVisit />
       <Gallery />

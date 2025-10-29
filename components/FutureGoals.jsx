@@ -115,6 +115,7 @@
 // }
 
 import Image from "next/image";
+import { FaSeedling } from "react-icons/fa";
 
 export default function FutureGoals() {
   const goals = [
@@ -136,9 +137,17 @@ export default function FutureGoals() {
       {/* Top Title Section */}
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between md:items-center mb-16">
         <div className="md:w-1/2">
-          <span className="bg-white text-primary px-3 py-1 rounded-full text-sm font-semibold">
+          {/* <span className="bg-white text-primary px-3 py-1 rounded-full text-sm font-semibold">
             Our Goals
-          </span>
+          </span> */}
+          <div className="flex items-center w-max gap-2 border-2 border-primary text-primary px-3 py-2 rounded-full bg-white shadow-sm hover:shadow-md transition">
+            <span className="text-xl">
+              <FaSeedling />
+            </span>
+            <p className="uppercase tracking-[0.2em] text-sm font-semibold">
+              Our Goals
+            </p>
+          </div>
           <h2 className="text-3xl md:text-4xl font-bold mt-3 leading-tight">
             Future Goals for Agricultural Excellence
           </h2>

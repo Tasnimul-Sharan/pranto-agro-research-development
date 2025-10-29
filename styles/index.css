@@ -110,16 +110,6 @@ h3 {
   width: 100%;
 }
 
-.hover-lines {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background-color: #333333;
-  width: 0;
-  transition: width 0.3s ease-out;
-}
-
 .custom-dots {
   display: flex;
   justify-content: center;
@@ -169,11 +159,11 @@ h3 {
 }
 
 .slick-list {
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 
 .slick-slide {
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 
 /* .slick-slide > div {

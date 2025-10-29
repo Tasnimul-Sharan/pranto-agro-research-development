@@ -11,6 +11,8 @@ import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
+import { FaSeedling } from "react-icons/fa";
+import SectionHeader from "./SectionHeader";
 
 export default function Gallery() {
   const gallery = [
@@ -49,24 +51,16 @@ export default function Gallery() {
       scale: 1,
       transition: { duration: 0.7, ease: "easeOut" },
     },
-  }; 
+  };
 
   return (
     <div className="custom-container mx-auto py-16">
-      <motion.div
-        className="text-center mb-12"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        <p className="uppercase font-medium text-primary tracking-[0.15em] text-sm">
-          {subtitle}
-        </p>
-        <h2 className="text-secondary text-3xl md:text-4xl font-bold mt-2">
-          {title}
-        </h2>
-      </motion.div>
+      <SectionHeader
+        icon={<FaSeedling className="text-3xl text-green-600" />}
+        subtitle={subtitle}
+        title={title}
+        description="A curated collection of moments capturing the essence and beauty of our agricultural projects and initiatives."
+      />
 
       <motion.div
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
