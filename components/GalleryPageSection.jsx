@@ -21,33 +21,59 @@ export default function GalleryPageSection() {
   const gallery = [
     {
       img: "/gallery/gallery1.jpg",
-      title: "View from the balcony",
-      slug: "balcony-view",
     },
     {
       img: "/gallery/gallery2.jpg",
-      title: "Balcony view of the project",
-      slug: "project-balcony",
     },
     {
       img: "/gallery/gallery3.jpg",
-      title: "Interior view of the project",
-      slug: "interior-view",
     },
     {
       img: "/gallery/gallery4.jpg",
-      title: "Project Top View",
-      slug: "project-top-view",
     },
     {
       img: "/gallery/gallery5.jpg",
-      title: "Project building view",
-      slug: "project-building-view",
     },
     {
       img: "/gallery/gallery6.jpg",
+    },
+    {
+      img: "/gallery/gallery7.jpg",
+    },
+    {
+      img: "/gallery/gallery8.jpg",
+    },
+    {
+      img: "/gallery/gallery9.jpg",
       title: "Ground view",
       slug: "ground-view",
+    },
+    {
+      img: "/gallery/gallery10.jpg",
+    },
+    {
+      img: "/gallery/gallery11.jpg",
+    },
+    {
+      img: "/gallery/gallery12.jpg",
+    },
+    {
+      img: "/gallery/gallery13.jpg",
+    },
+    {
+      img: "/gallery/gallery14.jpg",
+    },
+    {
+      img: "/gallery/gallery15.jpg",
+    },
+    {
+      img: "/gallery/gallery16.jpg",
+    },
+    {
+      img: "/gallery/gallery17.jpg",
+    },
+    {
+      img: "/gallery/gallery18.jpg",
     },
   ];
 
@@ -88,7 +114,7 @@ export default function GalleryPageSection() {
   return (
     <div className="custom-container mx-auto py-16">
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6"
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
         variants={container}
         initial="hidden"
         whileInView="show"

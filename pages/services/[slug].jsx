@@ -6,6 +6,8 @@ import HeroSection from "@/components/HeroSection";
 import { servicesDetailsData } from "@/data/serviceDetailsData";
 import ServicesDetails from "@/components/ServicesDetails";
 import Navbar from "@/components/Navbar";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import nextI18nextConfig from "@/next-i18next.config.cjs";
 
 export default function ServicesDetailsPage() {
   const router = useRouter();
@@ -21,7 +23,6 @@ export default function ServicesDetailsPage() {
   }
 
   const { serviceDetails } = servicesDetailsData;
-
   const service = serviceDetails.find((item) => item.slug === slug);
 
   if (!service) {
@@ -34,17 +35,18 @@ export default function ServicesDetailsPage() {
     );
   }
 
+  // 🔹 SEO Meta Setup for Pranto ARDI
   const meta = {
-    title: `${service.services.title} | Anondo Baari - Senior Wellness & Assisted Living in Bangladesh`,
+    title: `${service.services.title} | Pranto Agro Research & Development Initiatives`,
     description:
       service.services.description ||
-      `Learn more about our ${service.services.title} at Anondo Baari. Located in Purbachal, Dhaka, we provide holistic senior wellness including assisted living, 24/7 healthcare, yoga, meditation, nutrition counseling, and compassionate care in a vibrant community.`,
-    keywords: `${service.services.title}, Anondo Baari services, senior wellness Bangladesh, assisted living Dhaka, elderly care, therapeutic programs, yoga meditation, nutrition counseling, holistic wellness center, retirement home Bangladesh`,
-    author: "Anondo Baari",
-    url: `https://www.anondobari.com/services/${service.slug}`,
+      `Explore ${service.services.title} — part of Pranto Agro Research & Development Initiatives, a pioneering agro-tourism and agricultural research project in Bangladesh. Experience sustainable farming, fisheries, innovation, and eco-friendly rural tourism on a scenic island in the Meghna River delta.`,
+    keywords: `${service.services.title}, Pranto Agro, Pranto ARDI, agro research Bangladesh, sustainable farming, agro-tourism, fisheries, Meghna river, eco-tourism Bangladesh, agricultural innovation, organic farming, farm stay Bangladesh, agricultural education`,
+    author: "Pranto Agro Research & Development Initiatives",
+    url: `https://www.prantoardi.com/services/${service.slug}`,
     image:
       service.services.image ||
-      "https://www.anondobari.com/services/services-og.jpg",
+      "https://www.prantoardi.com/assets/services-og.jpg",
   };
 
   return (
@@ -55,17 +57,25 @@ export default function ServicesDetailsPage() {
         <meta name="keywords" content={meta.keywords} />
         <meta name="author" content={meta.author} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        {/* Open Graph */}
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={meta.url} />
         <meta property="og:image" content={meta.image} />
+
+        {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
+
+        {/* Canonical */}
+        <link rel="canonical" href={meta.url} />
       </Head>
-      <Navbar hasBackground={true} />
+
+      {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
           title: service.services.title,
@@ -75,4 +85,27 @@ export default function ServicesDetailsPage() {
       <ServicesDetails service={service} />
     </div>
   );
+}
+
+// ✅ Static Paths
+export async function getStaticPaths() {
+  const { serviceDetails } = servicesDetailsData;
+
+  const paths = serviceDetails.map((item) => ({
+    params: { slug: item.slug },
+  }));
+
+  return {
+    paths,
+    fallback: true, // SEO-safe fallback
+  };
+}
+
+// ✅ Localized props
+export async function getStaticProps({ locale }) {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
+    },
+  };
 }

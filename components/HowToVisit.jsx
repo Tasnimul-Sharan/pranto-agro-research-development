@@ -3,7 +3,7 @@ export default function HowToVisit() {
     <section
       id="visit"
       className="relative py-20 px-6 bg-fixed bg-center bg-cover"
-      style={{ backgroundImage: "url('/local-bg.jpg')" }}
+      style={{ backgroundImage: "url('/visit-bg.jpg')" }}
     >
       {/* Overlay for readability */}
       <div className="absolute inset-0 bg-secondary/50"></div>

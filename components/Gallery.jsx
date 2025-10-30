@@ -13,15 +13,16 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 import { FaSeedling } from "react-icons/fa";
 import SectionHeader from "./SectionHeader";
+import Link from "next/link";
 
 export default function Gallery() {
   const gallery = [
-    { img: "/gallery/gallery1.jpg", title: "View from the balcony" },
-    { img: "/gallery/gallery2.jpg", title: "Balcony view of the project" },
-    { img: "/gallery/gallery3.jpg", title: "Interior view of the project" },
-    { img: "/gallery/gallery4.jpg", title: "Project Top View" },
-    { img: "/gallery/gallery5.jpg", title: "Project building view" },
-    { img: "/gallery/gallery6.jpg", title: "Ground view" },
+    { img: "/gallery/gallery1.jpg" },
+    { img: "/gallery/gallery2.jpg" },
+    { img: "/gallery/gallery3.jpg" },
+    { img: "/gallery/gallery4.jpg" },
+    { img: "/gallery/gallery5.jpg" },
+    { img: "/gallery/gallery6.jpg" },
   ];
 
   const subtitle = "Our Works";
@@ -97,6 +98,14 @@ export default function Gallery() {
           </motion.div>
         ))}
       </motion.div>
+      <div className="text-center mt-12">
+        <Link
+          href="/gallery"
+          className="inline-block bg-primary hover:bg-primary/0 text-white px-8 py-4 rounded-md text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg"
+        >
+          See All Gallery
+        </Link>
+      </div>
 
       {isOpen && (
         <Lightbox

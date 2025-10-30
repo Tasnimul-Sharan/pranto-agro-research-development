@@ -35,7 +35,7 @@ export default function BlogsPage() {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
       </Head>
-      <Navbar hasBackground={true} />
+      {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
           title: "Blogs",

@@ -42,8 +42,6 @@ export default function Custom404() {
         />
       </Head>
 
-      <Navbar />
-
       <div className="min-h-screen flex flex-col items-center justify-center text-center text-gray-900 px-4">
         <h1 className="text-6xl font-extrabold mb-3">404</h1>
         <p className="text-2xl font-semibold mb-2">Page Not Found</p>

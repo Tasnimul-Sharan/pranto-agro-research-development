@@ -286,21 +286,21 @@ export default function Services() {
       title: t("service_1_title"),
       description: t("service_1_desc"),
       slug: "high-value-agriculture",
-      image: "/services/service1.jpg",
+      image: "/services/agriculture.jpg",
     },
     {
       icon: <FaFish />,
       title: t("service_2_title"),
       description: t("service_2_desc"),
       slug: "fisheries-aquaculture",
-      image: "/services/service2.jpg",
+      image: "/services/fisheries.jpg",
     },
     {
       icon: <FaCampground />,
       title: t("service_3_title"),
       description: t("service_3_desc"),
       slug: "agro-tourism-experience",
-      image: "/services/service3.jpeg",
+      image: "/services/agrotourism.jpg",
     },
   ];
 

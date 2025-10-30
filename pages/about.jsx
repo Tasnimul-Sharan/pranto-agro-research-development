@@ -2,7 +2,6 @@ import AboutUsSection from "@/components/AboutUsSection";
 import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
 import FAQ from "@/components/FAQ";
-import Navbar from "@/components/Navbar";
 import VisionMission from "@/components/VisionMission";
 import nextI18nextConfig from "@/next-i18next.config.cjs";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -120,7 +119,6 @@ export default function AboutPage() {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
       </Head>
-      <Navbar hasBackground={true} />
       <HeroSection
         hero={{
           title: "About",

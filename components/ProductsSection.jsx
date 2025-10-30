@@ -196,18 +196,67 @@ export default function ProductsSection() {
         description:
           "Bright red, juicy tomatoes grown organically throughout the year — known for their superior flavor, high lycopene content, and freshness.",
       },
+      {
+        img: "/products/calabash.jpg",
+        title: "Calabash (Lau)",
+        description:
+          "Nutritious calabash gourds cultivated using eco-friendly methods — delivering tender texture and mild flavor, perfect for a variety of culinary dishes.",
+      },
+      {
+        img: "/products/cucumber.jpg",
+        title: "Cucumber",
+        description:
+          "Crisp and refreshing cucumbers grown with sustainable practices — ideal for salads and hydration, packed with vitamins and minerals.",
+      },
+      {
+        img: "/products/watermelon.jpg",
+        title: "Watermelon",
+        description:
+          "Sweet and juicy watermelons cultivated using advanced irrigation techniques — ensuring optimal sweetness, high water content, and a refreshing taste for hot climates.",
+      },
+      {
+        img: "/products/guava.jpg",
+        title: "Guava",
+        description:
+          "Tropical guavas grown organically to ensure rich flavor and high vitamin C content — perfect for fresh consumption and juicing.",
+      },
+      {
+        img: "/products/radish.jpg",
+        title: "Radish",
+        description:
+          "Crisp radishes cultivated using sustainable farming methods — delivering a peppery flavor and crunchy texture, ideal for salads and garnishes.",
+      },
+      {
+        img: "/products/cabbage.jpg",
+        title: "Cabbage",
+        description:
+          "Fresh cabbages grown with eco-friendly practices — ensuring dense heads, tender leaves, and rich nutritional value for various culinary uses.",
+      },
+      {
+        img: "/products/cauli-flower.jpg",
+        title: "Cauli flower",
+        description:
+          "Nutritious cauliflower cultivated using sustainable methods — providing firm heads and a mild flavor, perfect for roasting, steaming, and adding to various dishes.",
+      },
+      {
+        img: "/products/green-chilli.jpg",
+        title: "Green Chilli",
+        description:
+          "Spicy green chillies grown organically to ensure vibrant color and intense heat — ideal for enhancing the flavor of a wide range of dishes.",
+      },
     ],
   };
 
   const [activeIndex, setActiveIndex] = useState(0);
 
   const settings = {
+    // arrows: false,
     dots: false,
     infinite: true,
     autoplay: true,
-    autoplaySpeed: 3500,
+    autoplaySpeed: 3000,
     pauseOnHover: true,
-    speed: 700,
+    speed: 600,
     slidesToShow: 3,
     slidesToScroll: 1,
     responsive: [
@@ -218,14 +267,14 @@ export default function ProductsSection() {
   };
 
   return (
-    <section className="py-20 bg-[#fafafa] relative overflow-hidden">
-      <div className="custom-container mx-auto px-4">
+    <section className="py-20 bg-gradient-to-tr from-primary/50 via-Secound_primary/50 relative overflow-hidden">
+      <div className="custom-container mx-auto">
         <SectionHeader
           subtitle={productsData.productsHeader.subtitle}
           title={productsData.productsHeader.title}
           description={productsData.productsHeader.description}
           icon={<FaSeedling />}
-          align="left"
+          // align="left"
         />
 
         <Slider {...settings}>
@@ -239,9 +288,9 @@ export default function ProductsSection() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
               <div
-                className="group relative bg-white border border-[#e4e4e4] 
-                rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] 
-                transition-all duration-700"
+                className="group relative bg-white border border-border_color
+                rounded-2xl overflow-hidden 
+                transition-all transform duration-700"
               >
                 <div className="overflow-hidden rounded-t-2xl">
                   <img
@@ -252,7 +301,7 @@ export default function ProductsSection() {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-semibold text-[#1a3b25] mb-3 group-hover:text-[#2e6b3f] transition-colors">
+                  <h3 className="text-xl font-semibold text-secondary mb-3 group-hover:text-primary transition-colors transform duration-500">
                     {product.title}
                   </h3>
                   <p className="text-[#5b5b5b] text-sm leading-relaxed">
@@ -268,23 +317,23 @@ export default function ProductsSection() {
         </Slider>
 
         {/* Navigation Arrows */}
-        <div className="flex justify-center mt-10 gap-6">
+        {/* <div className="flex justify-center mt-6 gap-6">
           <button
             onClick={() => document.querySelector(".slick-prev")?.click()}
-            className="p-3 border border-[#c0a153] rounded-full text-[#c0a153] 
-            hover:bg-[#c0a153] hover:text-white shadow-sm transition-all duration-300"
+            className="p-3 border border-primary rounded-full text-primary 
+            hover:bg-primary hover:text-white shadow-sm transition-all transform duration-500"
           >
             <FiArrowLeft className="w-5 h-5" />
           </button>
 
           <button
             onClick={() => document.querySelector(".slick-next")?.click()}
-            className="p-3 border border-[#c0a153] rounded-full text-[#c0a153] 
-            hover:bg-[#c0a153] hover:text-white shadow-sm transition-all duration-300"
+            className="p-3 border border-primary rounded-full text-primary 
+            hover:bg-primary hover:text-white shadow-sm transition-all transform duration-500"
           >
             <FiArrowRight className="w-5 h-5" />
           </button>
-        </div>
+        </div> */}
       </div>
     </section>
   );

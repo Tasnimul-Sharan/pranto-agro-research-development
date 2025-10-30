@@ -9,7 +9,7 @@ export default function SectionHeader({
   return (
     <div
       className={`text-${align} mb-10 ${
-        align === "center" ? "max-w-3xl mx-auto" : ""
+        align === "center" ? "max-w-3xl mx-auto" : "max-w-3xl mx-auto"
       }`}
     >
       {/* Subtitle */}
