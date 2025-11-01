@@ -25,7 +25,7 @@
         "secondaryButton": { "text": "Visit Us", "link": "/contact" }
       },
       {
-        "image": "/slider/agro3.jpg",
+        "image": "/slider/agro2.jpg",
         "subtitle": "Innovation in Agriculture",
         "title": "Growing the Future, Sustainably",
         "description": "Experience the harmony of modern science and nature. At Pranto Agro, we blend research, technology, and tradition to build a smarter, greener future for Bangladesh’s agriculture.",
@@ -33,7 +33,7 @@
         "secondaryButton": { "text": "Our Research", "link": "/research" }
       },
       {
-        "image": "/slider/agro4.jpg",
+        "image": "/slider/agro3.jpg",
         "subtitle": "Environment & Sustainability",
         "title": "A Greener Future for All",
         "description": "We follow eco-friendly practices — organic composting, solar energy, rainwater harvesting, and biocontrol pest management — creating a sanctuary for both people and wildlife.",
@@ -74,10 +74,10 @@
   "location_title": "Location & Accessibility",
   "location_heading": "A Scenic Island Escape within the Meghna River",
   "location_text": "The project is located on an island within the Meghna River system at Horipur village, Meghna Upazila, Comilla District. Access combines road travel to the Meghna ghat and a scenic riverboat ride, offering a memorable arrival experience.",
-  "location_road": "Option One - Road:",
-  "location_road_text": "Reach the Meghna ghat by road.",
-  "location_river": "Option Two - River:",
+  "location_river": "Option One - River:",
   "location_river_text": "Cross via speedboat or launch for picturesque views and an adventurous introduction.",
+  "location_road": "Option Two - Road:",
+  "location_road_text": "Reach by bus to omrakanda bridge (Dhaka Megna Root). Our boat will receive you to reach the destination.",
 
   "agriculture": {
     "title": "Agricultural Excellence",

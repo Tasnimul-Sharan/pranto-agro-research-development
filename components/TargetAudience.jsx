@@ -35,7 +35,7 @@ export default function TargetAudience() {
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-green-50 via-white to-emerald-50 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/images/leaf-pattern.svg')] opacity-10 bg-cover bg-center"></div>
+      <div className="absolute inset-0 bg-[url('/leaf-pattern.jpg')] opacity-10 bg-cover bg-center"></div>
       <div className="relative max-w-6xl mx-auto px-6 text-center">
         <h2 className="text-4xl font-bold text-green-800 mb-10">
           Target Audience

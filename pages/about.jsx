@@ -79,11 +79,6 @@ export default function AboutPage() {
           "The project practices organic composting, uses solar power, collects rainwater, avoids synthetic pesticides, and runs tree plantation programs to increase biodiversity and support eco-tourism.",
       },
       {
-        question: "Are there investment or partnership opportunities?",
-        answer:
-          "Yes. Pranto Agro welcomes partners to develop eco-resorts, sponsor research facilities, create farm-to-market retail chains, and organize corporate retreats or wellness programs.",
-      },
-      {
         question: "Who can visit Pranto Agro?",
         answer:
           "Families seeking eco-friendly vacations, students and researchers, photographers, agro-enthusiasts, and NGOs involved in agriculture and sustainability are all welcome.",
@@ -91,7 +86,7 @@ export default function AboutPage() {
       {
         question: "How can visitors contact or book a visit?",
         answer:
-          "📍 Address: Horipur Village, Meghna Upazila, Comilla District, Bangladesh\n📞 +880-XXX-XXXXXXX\n📧 info@prantoagro.com\n🌐 www.prantoagro.com\nBookings can be made online, by phone, or at the Dhaka liaison office.",
+          "📍 Address: Horipur Village, Meghna Upazila, Comilla District, Bangladesh\n📞 +88 01318 252029\n📧 info@prantoagro.com\n🌐 www.prantoagro.com\nBookings can be made online, by phone, or at the Dhaka liaison office.",
       },
       {
         question: "What are Pranto Agro’s future goals?",

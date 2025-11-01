@@ -27,13 +27,33 @@ export default function Footer() {
             <span>Products</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 mt-2 md:mt-0 text-lg">
+          {/* <div className="flex flex-wrap items-center gap-4 mt-2 md:mt-0 text-lg">
             <div className="flex items-center gap-2">
               <div className="bg-white p-3 rounded-full">
                 <FaPhoneAlt className="text-primary text-xl" />
               </div>
               <span>+88 01318 252029</span>
             </div>
+            <div className="flex items-center gap-2">
+              <div className="bg-white p-3 rounded-full">
+                <IoMail className="text-primary text-xl" />
+              </div>
+              <span>prantoardi@gmail.com</span>
+            </div>
+          </div> */}
+          <div className="flex flex-wrap items-center gap-4 mt-2 md:mt-0 text-lg">
+            {/* 📞 Phone Numbers */}
+            <div className="flex items-center gap-2">
+              <div className="bg-white p-3 rounded-full">
+                <FaPhoneAlt className="text-primary text-xl" />
+              </div>
+              <div className="flex flex-col leading-snug">
+                <span>+88 01324 711849, +88 01324 711846</span>
+                <span>+88 01324 412968, +88 01318 202066</span>
+              </div>
+            </div>
+
+            {/* 📧 Email */}
             <div className="flex items-center gap-2">
               <div className="bg-white p-3 rounded-full">
                 <IoMail className="text-primary text-xl" />
@@ -86,14 +106,17 @@ export default function Footer() {
               Useful Link
             </h3>
             <ul className="space-y-2 text-base text-gray-700">
+              <li className="hover:text-primary cursor-pointer">Home</li>
               <li className="hover:text-primary cursor-pointer">Services</li>
               <li className="hover:text-primary cursor-pointer">About Us</li>
-              <li className="hover:text-primary cursor-pointer">Products</li>
+              <li className="hover:text-primary cursor-pointer">Gallery</li>
+              <li className="hover:text-primary cursor-pointer">Blogs</li>
+              <li className="hover:text-primary cursor-pointer">Contact Us</li>
             </ul>
           </div>
 
           {/* 3️⃣ Our Address */}
-          <div>
+          {/* <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Our Address
             </h3>
@@ -101,6 +124,25 @@ export default function Footer() {
               <li>Pranto ARDI</li>
               <li>Haripur, Meghna</li>
               <li>Comilla, Bangladesh</li>
+            </ul>
+          </div> */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">
+              Our Address
+            </h3>
+            <ul className="text-base text-gray-700 space-y-1 mb-4">
+              <li>Pranto ARDI</li>
+              <li>Haripur, Meghna</li>
+              <li>Comilla, Bangladesh</li>
+            </ul>
+
+            <h4 className="text-lg font-semibold text-gray-800 mb-2">
+              Corporate Office
+            </h4>
+            <ul className="text-base text-gray-700 space-y-1">
+              <li>Printers Building</li>
+              <li>12–14th Floor, 5 Rajuk Avenue</li>
+              <li>Motijheel, Dhaka</li>
             </ul>
           </div>
 

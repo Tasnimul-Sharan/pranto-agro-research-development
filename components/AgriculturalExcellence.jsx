@@ -31,7 +31,7 @@ export default function AgriculturalExcellence() {
       className="relative py-20 px-6 bg-gradient-to-b from-white to-green-50 overflow-hidden"
     >
       {/* Decorative background */}
-      <div className="absolute inset-0 bg-[url('/leaf-pattern.svg')] bg-center bg-cover opacity-5 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[url('/leaf-pattern.jpg')] bg-center bg-cover opacity-5 pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto relative z-10 text-center">
         <h2 className="text-4xl md:text-5xl font-bold text-green-800 mb-4">

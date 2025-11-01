@@ -41,8 +41,8 @@ import SectionHeader from "./SectionHeader";
 
 export default function AgroMuseum() {
   return (
-    <section className="py-20 px-6 bg-white">
-      <div className="max-w-6xl mx-auto text-center">
+    <section className="py-20 px-6 md:px-0 bg-white">
+      <div className="max-w-7xl mx-auto text-center">
         <SectionHeader
           icon={<FaSeedling className="text-3xl text-green-600" />}
           subtitle="Agro Museum"

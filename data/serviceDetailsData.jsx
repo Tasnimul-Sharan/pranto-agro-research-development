@@ -11,7 +11,6 @@ export const servicesDetailsData = {
   },
 
   serviceDetails: [
-    // 🌾 1. High-Value Agriculture
     {
       slug: "high-value-agriculture",
       services: {
@@ -73,8 +72,6 @@ export const servicesDetailsData = {
         postTags: ["Agriculture", "High-Value Crops", "Sustainability"],
       },
     },
-
-    // 🐟 2. Fisheries & Aquaculture
     {
       slug: "fisheries-aquaculture",
       services: {
@@ -99,8 +96,6 @@ export const servicesDetailsData = {
         postTags: ["Fisheries", "Aquaculture", "Eco Balance"],
       },
     },
-
-    // 🏕️ 3. Agro-Tourism
     {
       slug: "agro-tourism-experience",
       services: {
@@ -152,8 +147,10 @@ export const servicesDetailsData = {
         subImages: [
           "/services/features/tour1.jpeg",
           "/services/features/tour2.jpeg",
-          "/services/features/tour3.jpeg",
-          "/services/features/tour4.jpeg",
+          "/services/features/tour3.jpg",
+          "/services/features/tour4.jpg",
+          "/services/features/tour5.jpeg",
+          "/services/features/tour6.jpeg",
         ],
         quote:
           "Experience the rhythm of nature — where learning, leisure, and life grow together.",
