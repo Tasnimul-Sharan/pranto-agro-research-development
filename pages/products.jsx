@@ -1,19 +1,19 @@
 import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
-import Navbar from "@/components/Navbar";
-import GalleryPageSection from "@/components/GalleryPageSection";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import nextI18nextConfig from "@/next-i18next.config.cjs";
+import ProductsPageSection from "@/components/ProductsPageSection";
+
 export default function ProductsPage() {
   const meta = {
-    title: "Gallery | Pranto Agro Research & Development Initiatives",
+    title: "Products | Pranto Agro Research & Development Initiatives",
     description:
-      "Explore the Pranto Agro Gallery showcasing our high-value crop cultivation, fisheries ponds, greenhouses, orchards, agro-tourism activities, and the serene beauty of the Meghna River island in Comilla, Bangladesh.",
+      "Discover Pranto Agro’s premium agricultural products including high-value crops, organic produce, aquaculture, greenhouse vegetables, and more — grown sustainably on our Meghna River island in Comilla, Bangladesh.",
     keywords:
-      "Pranto Agro gallery, agro tourism Bangladesh, sustainable farming photos, fisheries Bangladesh, greenhouse images, eco-tourism gallery, high-value crops, Meghna river island, agricultural research Bangladesh, rural tourism photos",
+      "Pranto Agro products, organic farming Bangladesh, aquaculture, greenhouse crops, sustainable agriculture, high-value crops, eco-friendly produce, Meghna river island farming, agricultural innovation Bangladesh, agro products",
     author: "Pranto Agro Research & Development Initiatives",
-    url: "https://www.prantoardi.com/gallery",
-    image: "https://www.prantoardi.com/gallery/gallery-og.jpg",
+    url: "https://www.prantoardi.com/products",
+    image: "https://www.prantoardi.com/products/products-og.jpg",
   };
 
   return (
@@ -34,14 +34,15 @@ export default function ProductsPage() {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
       </Head>
+
       {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
-          title: "Products Gallery",
-          backgroundImage: "/gallery/gallery-bg.jpg",
+          title: "Our Products",
+          backgroundImage: "/products/products-bg.jpg",
         }}
       />
-      <GalleryPageSection />
+      <ProductsPageSection />
     </div>
   );
 }
