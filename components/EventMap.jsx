@@ -58,7 +58,7 @@ export default function EventMap() {
         center={[23.65, 90.6]}
         zoom={9}
         className="!z-[0]"
-        scrollWheelZoom={true}
+        scrollWheelZoom={false}
         style={{ height: "100%", width: "100%" }}
       >
         <TileLayer

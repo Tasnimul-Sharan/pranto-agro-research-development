@@ -67,7 +67,6 @@ export default function AgroMuseum() {
             </p>
           </div>
 
-          {/* Indigenous Seed Banks */}
           <div className="bg-emerald-50 rounded-2xl shadow p-6 hover:shadow-lg transition">
             <FaSeedling className="text-green-700 w-8 h-8 mb-3" />
             <h4 className="font-semibold text-lg mb-2">
@@ -79,7 +78,6 @@ export default function AgroMuseum() {
             </p>
           </div>
 
-          {/* Educational Exhibits */}
           <div className="bg-emerald-50 rounded-2xl shadow p-6 hover:shadow-lg transition">
             <FaChalkboardTeacher className="text-green-700 w-8 h-8 mb-3" />
             <h4 className="font-semibold text-lg mb-2">
@@ -91,7 +89,6 @@ export default function AgroMuseum() {
             </p>
           </div>
 
-          {/* Photography & Research */}
           <div className="bg-emerald-50 rounded-2xl shadow p-6 hover:shadow-lg transition">
             <FaPhotoVideo className="text-green-700 w-8 h-8 mb-3" />
             <h4 className="font-semibold text-lg mb-2">

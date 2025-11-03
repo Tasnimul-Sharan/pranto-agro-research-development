@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-google-maps/api": "^2.20.7",
     "@studio-freight/lenis": "^1.0.42",
     "file-saver": "^2.0.5",
     "framer-motion": "^12.19.1",

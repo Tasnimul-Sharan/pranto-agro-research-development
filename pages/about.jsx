@@ -8,6 +8,7 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import TargetAudience from "@/components/TargetAudience";
 import FutureGoals from "@/components/FutureGoals";
 import HowToVisit from "@/components/HowToVisit";
+import ConclusionSection from "@/components/ConclusionSection";
 export default function AboutPage() {
   const meta = {
     title: "About Us | Pranto Agro Research & Development Initiatives",
@@ -126,6 +127,7 @@ export default function AboutPage() {
       <FutureGoals />
       <HowToVisit />
       <FAQ faqData={faqData} />
+      <ConclusionSection />
     </div>
   );
 }

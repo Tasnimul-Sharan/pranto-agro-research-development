@@ -13,10 +13,8 @@ import { IoMail } from "react-icons/io5";
 export default function Footer() {
   return (
     <footer className="w-full font-sans">
-      {/* 🔶 Top Yellow Bar */}
       <div className="bg-[#eddd5e]">
         <div className="custom-container mx-auto flex flex-col md:flex-row justify-between items-center px-6 py-8 text-gray-800 text-sm font-medium">
-          {/* Left Bengali Text */}
           <div className="flex gap-2 md:gap-4 items-center text-lg">
             <span>Farmers</span>
             <span>•</span>
@@ -27,22 +25,7 @@ export default function Footer() {
             <span>Products</span>
           </div>
 
-          {/* <div className="flex flex-wrap items-center gap-4 mt-2 md:mt-0 text-lg">
-            <div className="flex items-center gap-2">
-              <div className="bg-white p-3 rounded-full">
-                <FaPhoneAlt className="text-primary text-xl" />
-              </div>
-              <span>+88 01318 252029</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="bg-white p-3 rounded-full">
-                <IoMail className="text-primary text-xl" />
-              </div>
-              <span>prantoardi@gmail.com</span>
-            </div>
-          </div> */}
           <div className="flex flex-wrap items-center gap-4 mt-2 md:mt-0 text-lg">
-            {/* 📞 Phone Numbers */}
             <div className="flex items-center gap-2">
               <div className="bg-white p-3 rounded-full">
                 <FaPhoneAlt className="text-primary text-xl" />
@@ -100,32 +83,31 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 2️⃣ Useful Links */}
           <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Useful Link
             </h3>
             <ul className="space-y-2 text-base text-gray-700">
-              <li className="hover:text-primary cursor-pointer">Home</li>
-              <li className="hover:text-primary cursor-pointer">Services</li>
-              <li className="hover:text-primary cursor-pointer">About Us</li>
-              <li className="hover:text-primary cursor-pointer">Gallery</li>
-              <li className="hover:text-primary cursor-pointer">Blogs</li>
-              <li className="hover:text-primary cursor-pointer">Contact Us</li>
+              {[
+                "Home",
+                "Services",
+                "About Us",
+                "Gallery",
+                "Blogs",
+                "Contact Us",
+              ].map((item, index) => (
+                <li
+                  key={index}
+                  className="relative group cursor-pointer text-gray-700 hover:text-primary transition w-fit"
+                >
+                  {item}
+                  {/* Underline animation */}
+                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-primary transition-all duration-500 group-hover:w-full"></span>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* 3️⃣ Our Address */}
-          {/* <div>
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">
-              Our Address
-            </h3>
-            <ul className="text-base text-gray-700 space-y-1">
-              <li>Pranto ARDI</li>
-              <li>Haripur, Meghna</li>
-              <li>Comilla, Bangladesh</li>
-            </ul>
-          </div> */}
           <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Our Address
@@ -146,7 +128,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* 4️⃣ Working Time */}
           <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Working Time
@@ -163,7 +144,6 @@ export default function Footer() {
         <div className="flex justify-center mt-10 pt-6 text-center text-sm text-gray-600">
           <div className="w-[90%] md:w-[70%] border-t border-gray-200 pt-6">
             <div className="flex flex-col md:flex-row justify-center items-center gap-4">
-              {/* <p>Terms & Conditions | Privacy Policy</p> */}
               <p>Copyright © 2025 Pranto. All rights reserved.</p>
             </div>
           </div>

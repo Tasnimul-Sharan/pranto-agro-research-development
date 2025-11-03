@@ -145,12 +145,12 @@ export const servicesDetailsData = {
           "Cultural evenings and local craftsmanship showcases.",
         ],
         subImages: [
-          "/services/features/tour1.jpeg",
-          "/services/features/tour2.jpeg",
+          "/services/features/tour1.jpg",
+          "/services/features/tour2.jpg",
           "/services/features/tour3.jpg",
           "/services/features/tour4.jpg",
-          "/services/features/tour5.jpeg",
-          "/services/features/tour6.jpeg",
+          "/services/features/tour5.jpg",
+          "/services/features/tour6.jpg",
         ],
         quote:
           "Experience the rhythm of nature — where learning, leisure, and life grow together.",
