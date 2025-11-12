@@ -93,7 +93,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* ✅ Main Navbar */}
       <nav className="bg-white shadow-sm">
         <div className="custom-container mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2">
@@ -101,7 +100,7 @@ export default function Navbar() {
               <Image
                 src="/logo/logo.png"
                 alt="Pranto Agro Logo"
-                width={100}
+                width={90}
                 height={100}
                 className="cursor-pointer w-full h-full object-cover"
               />

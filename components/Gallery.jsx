@@ -101,7 +101,7 @@ export default function Gallery() {
       <div className="text-center mt-12">
         <Link
           href="/gallery"
-          className="inline-block bg-primary hover:bg-primary/0 text-white px-8 py-4 rounded-md text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg"
+          className="inline-block bg-primary hover:bg-primary/80 text-white px-8 py-4 rounded-md text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg"
         >
           See All Gallery
         </Link>
