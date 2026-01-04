@@ -51,16 +51,16 @@ export default function HomePage() {
 
       <LandingPage />
       <VisionMission />
-      <Services />
+      {/* <Services /> */}
       <ProductsSection />
-      <LocationAccessibility />
       <ResearchEducation />
-      <AgroMuseum />
-      <InfrastructureAmenities />
+      {/* <AgroMuseum /> */}
+      {/* <InfrastructureAmenities /> */}
       <EnvironmentSustainability />
-      <TargetAudience />
-      <HowToVisit />
+      {/* <TargetAudience /> totally removed */}
       <Gallery />
+      <LocationAccessibility />
+      <HowToVisit />
       <FutureGoals />
     </div>
   );
