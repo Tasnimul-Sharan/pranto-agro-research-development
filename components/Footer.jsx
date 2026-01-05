@@ -6,6 +6,7 @@ import {
   FaInstagram,
   FaTwitter,
   FaPhoneAlt,
+  FaYoutube,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { IoMail } from "react-icons/io5";
@@ -71,14 +72,26 @@ export default function Footer() {
             </p>
 
             <div className="flex gap-4 mt-5 text-primary">
-              <a href="https://facebook.com" target="_blank" rel="noreferrer">
+              <a
+                href="https://www.facebook.com/PrantoAgroRDI/"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <FaFacebookF className="hover:scale-110 text-xl transition cursor-pointer" />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer">
+              <a
+                href="https://www.instagram.com/pranto_ardi/"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <FaInstagram className="hover:scale-110 text-xl transition cursor-pointer" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noreferrer">
-                <FaXTwitter className="hover:scale-110 text-xl transition cursor-pointer" />
+              <a
+                href="https://www.youtube.com/@PrantoARDI-BD"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FaYoutube className="hover:scale-110 text-xl transition cursor-pointer" />
               </a>
             </div>
           </div>
