@@ -50,9 +50,8 @@ export default function HomePage() {
       <ProductsSection />
       <ResearchEducation />
       {/* <AgroMuseum /> */}
-      <InfrastructureAmenities />
+      {/* <InfrastructureAmenities /> */}
       <EnvironmentSustainability />
-      {/* <TargetAudience /> totally removed */}
       <Gallery />
       <LocationAccessibility />
       <HowToVisit />
