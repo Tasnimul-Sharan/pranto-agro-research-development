@@ -157,7 +157,11 @@ export default function Footer() {
         <div className="flex justify-center mt-10 pt-6 text-center text-sm text-gray-600">
           <div className="w-[90%] md:w-[70%] border-t border-gray-200 pt-6">
             <div className="flex flex-col md:flex-row justify-center items-center gap-4">
-              <p>Copyright © 2025 Pranto. All rights reserved.</p>
+              <p>
+                Copyright © {new Date().getFullYear()}{" "}
+                <span className="font-semibold text-primary">Pranto ARDI</span>.
+                All rights reserved.
+              </p>
             </div>
           </div>
         </div>

@@ -1,0 +1,74 @@
+import {
+  FaFish,
+  FaCampground,
+  FaFlask,
+  FaHandsHelping,
+  FaSeedling,
+} from "react-icons/fa";
+
+export const servicesData = {
+  header: {
+    subtitle: "Cultivating Experience & Innovation",
+    title: "Our Services",
+    description:
+      "At Pranto Agro Research & Development Initiatives, we blend sustainable farming, education, and tourism to create a complete agro-living experience.",
+  },
+
+  cta: {
+    label: "Get in Touch to Collaborate",
+    href: "/contact",
+  },
+
+  seeDetails: "See Details",
+
+  services: [
+    {
+      icon: <FaSeedling />,
+      title: "High-Value Agriculture",
+      description:
+        "Advanced cultivation of premium crops including Rock Melon, Honeydew Melon, Capsicum, and commercial grapevines under controlled environment farming with drip irrigation and bio-organic soil treatment.",
+      slug: "high-value-agriculture",
+      image: "/services/agriculture.jpg",
+    },
+    {
+      icon: <FaFish />,
+      title: "Fisheries & Aquaculture",
+      description:
+        "Nine large ponds hosting native and exotic fish species like Rui, Katla, Silver Carp, and Shrimp — where visitors can participate in feeding and harvesting.",
+      slug: "fisheries-aquaculture",
+      image: "/services/fisheries.jpg",
+    },
+    {
+      icon: <FaCampground />,
+      title: "Agro-Tourism Experience",
+      description:
+        "Agro-tourism is the crown jewel of Pranto Agro’s offerings. Designed for tourists, students, families, and international visitors.",
+      slug: "agro-tourism-experience",
+      image: "/services/agrotourism.jpg",
+    },
+    // {
+    //   icon: <FaFlask />,
+    //   title: "Research & Development",
+    //   description:
+    //     "A living research hub offering land, facilities, and technical support for agricultural and fisheries research, pilot projects, and innovation in collaboration with students, universities, and institutions.",
+    //   slug: "research-and-development",
+    //   image: "/services/research.jpg",
+    // },
+    // {
+    //   icon: <FaHandsHelping />,
+    //   title: "Dissemination & Support",
+    //   description:
+    //     "Knowledge dissemination, farmer training, field demonstrations, and continuous technical support to spread sustainable farming practices and empower the next generation of agro-entrepreneurs.",
+    //   slug: "dissemination-and-support",
+    //   image: "/services/dissemination.jpg",
+    // },
+    // {
+    //   icon: <FaSeedling />,
+    //   title: "Agro Museum",
+    //   description:
+    //     "A heritage-focused project preserving and showcasing Bangladesh’s agricultural legacy through tools, seeds, and interactive learning.",
+    //   slug: "agro-museum",
+    //   image: "/services/agro-museum.jpg",
+    // },
+  ],
+};

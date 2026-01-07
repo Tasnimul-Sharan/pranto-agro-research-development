@@ -1,50 +1,26 @@
 "use client";
-import { useTranslation } from "next-i18next";
 import Link from "next/link";
-import { FaSeedling, FaFish, FaCampground } from "react-icons/fa";
-import SectionHeader from "./SectionHeader";
 import { FiArrowRight } from "react-icons/fi";
+import { FaSeedling } from "react-icons/fa";
+import SectionHeader from "./SectionHeader";
+import { servicesData } from "@/data/servicesData";
 
 export default function Services() {
-  const { t } = useTranslation("common");
-
-  const services = [
-    {
-      icon: <FaSeedling />,
-      title: t("service_1_title"),
-      description: t("service_1_desc"),
-      slug: "high-value-agriculture",
-      image: "/services/agriculture.jpg",
-    },
-    {
-      icon: <FaFish />,
-      title: t("service_2_title"),
-      description: t("service_2_desc"),
-      slug: "fisheries-aquaculture",
-      image: "/services/fisheries.jpg",
-    },
-    {
-      icon: <FaCampground />,
-      title: t("service_3_title"),
-      description: t("service_3_desc"),
-      slug: "agro-tourism-experience",
-      image: "/services/agrotourism.jpg",
-    },
-  ];
+  const { header, services, cta, seeDetails } = servicesData;
 
   return (
     <section className="relative py-28 px-6 overflow-hidden bg-gradient-to-b from-white via-primary/30 to-white">
       <div className="absolute inset-0">
-        <div className="absolute -top-20 -left-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-200/20 rounded-full blur-2xl"></div>
+        <div className="absolute -top-20 -left-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-200/20 rounded-full blur-2xl" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10 text-center">
         <SectionHeader
           icon={<FaSeedling className="text-xl text-primary" />}
-          subtitle={t("services_subtitle")}
-          title={t("services_title")}
-          description={t("services_description")}
+          subtitle={header.subtitle}
+          title={header.title}
+          description={header.description}
           align="center"
         />
 
@@ -62,7 +38,6 @@ export default function Services() {
                 border border-gray-100
               "
             >
-              {/* Image */}
               <div className="overflow-hidden h-56">
                 <img
                   src={service.image}
@@ -70,10 +45,7 @@ export default function Services() {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1500ms]"
                 />
               </div>
-
-              {/* Content */}
               <div className="p-8 text-left relative">
-                {/* Floating Icon */}
                 <div className="absolute -top-8 left-6 w-14 h-14 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
                   <div className="text-3xl">{service.icon}</div>
                 </div>
@@ -86,29 +58,15 @@ export default function Services() {
                   {service.description}
                 </p>
 
-                <div className="inline-flex items-center font-semibold text-primary group-hover:text-primary transition-all duration-500">
-                  {t("see_details")}
+                <div className="inline-flex items-center font-semibold text-primary">
+                  {seeDetails}
                   <FiArrowRight className="ml-2 text-lg transform group-hover:translate-x-2 transition-transform duration-500" />
                 </div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+              <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </Link>
           ))}
-        </div>
-
-        <div className="mt-20">
-          <Link
-            href="/contact"
-            className="
-              inline-block bg-gradient-to-r from-primary to-Secound_primary text-white 
-              font-semibold px-12 py-4 rounded-lg 
-              shadow-lg hover:shadow-xl 
-              hover:scale-105 active:scale-95
-              transition-all duration-300
-            "
-          >
-            {t("services_cta")}
-          </Link>
         </div>
       </div>
     </section>

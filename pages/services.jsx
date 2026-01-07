@@ -36,7 +36,6 @@ export default function Location() {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
       </Head>
-      {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
           title: "Our Services",

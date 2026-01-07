@@ -45,8 +45,6 @@ export default function GalleryPageSection() {
     },
     {
       img: "/gallery/gallery9.jpg",
-      title: "Ground view",
-      slug: "ground-view",
     },
     {
       img: "/gallery/gallery10.jpg",

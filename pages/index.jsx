@@ -1,16 +1,11 @@
 import Head from "next/head";
-import HeroSection from "@/components/HeroSection";
 import VisionMission from "@/components/VisionMission";
 import LocationAccessibility from "@/components/LocationAccessibility";
 import ResearchEducation from "@/components/ResearchEducation";
-import AgroMuseum from "@/components/AgroMuseum";
-import InfrastructureAmenities from "@/components/InfrastructureAmenities";
 import EnvironmentSustainability from "@/components/EnvironmentSustainability";
-import TargetAudience from "@/components/TargetAudience";
 import HowToVisit from "@/components/HowToVisit";
 import FutureGoals from "@/components/FutureGoals";
 import LandingPage from "@/components/LandingPage";
-import Services from "@/components/Services";
 import ProductsSection from "@/components/ProductsSection";
 import Gallery from "@/components/Gallery";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -55,7 +50,7 @@ export default function HomePage() {
       <ProductsSection />
       <ResearchEducation />
       {/* <AgroMuseum /> */}
-      {/* <InfrastructureAmenities /> */}
+      <InfrastructureAmenities />
       <EnvironmentSustainability />
       {/* <TargetAudience /> totally removed */}
       <Gallery />

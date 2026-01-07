@@ -5,9 +5,10 @@ import { RiLoader2Fill } from "react-icons/ri";
 import HeroSection from "@/components/HeroSection";
 import { servicesDetailsData } from "@/data/serviceDetailsData";
 import ServicesDetails from "@/components/ServicesDetails";
-import Navbar from "@/components/Navbar";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
+import InfrastructureAmenities from "@/components/InfrastructureAmenities";
+// import Navbar from "@/components/Navbar";
+// import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+// import nextI18nextConfig from "@/next-i18next.config.cjs";
 
 export default function ServicesDetailsPage() {
   const router = useRouter();
@@ -35,7 +36,6 @@ export default function ServicesDetailsPage() {
     );
   }
 
-  // 🔹 SEO Meta Setup for Pranto ARDI
   const meta = {
     title: `${service.services.title} | Pranto Agro Research & Development Initiatives`,
     description:
@@ -58,24 +58,18 @@ export default function ServicesDetailsPage() {
         <meta name="author" content={meta.author} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        {/* Open Graph */}
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={meta.url} />
         <meta property="og:image" content={meta.image} />
 
-        {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
-
-        {/* Canonical */}
         <link rel="canonical" href={meta.url} />
       </Head>
-
-      {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
           title: service.services.title,
@@ -83,29 +77,9 @@ export default function ServicesDetailsPage() {
         }}
       />
       <ServicesDetails service={service} />
+      {service.slug === "agro-tourism-experience" && (
+        <InfrastructureAmenities />
+      )}
     </div>
   );
-}
-
-// ✅ Static Paths
-export async function getStaticPaths() {
-  const { serviceDetails } = servicesDetailsData;
-
-  const paths = serviceDetails.map((item) => ({
-    params: { slug: item.slug },
-  }));
-
-  return {
-    paths,
-    fallback: true, // SEO-safe fallback
-  };
-}
-
-// ✅ Localized props
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
 }

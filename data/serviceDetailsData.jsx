@@ -1,3 +1,15 @@
+import {
+  FaSeedling,
+  FaLeaf,
+  FaCarrot,
+  FaAppleAlt,
+  FaHome,
+  FaHandsHelping,
+  FaMusic,
+  FaChalkboardTeacher,
+  FaPhotoVideo,
+} from "react-icons/fa";
+
 export const servicesDetailsData = {
   meta: {
     title: "Service Details | Pranto Agro Research & Development Initiatives",
@@ -21,7 +33,7 @@ export const servicesDetailsData = {
         sections: [
           {
             title: "High-Value Foreign Crops",
-            icon: "FaSeedling",
+            icon: FaSeedling,
             crops: [
               "Rock Melon (Cantaloupe)",
               "Honeydew Melon",
@@ -32,12 +44,12 @@ export const servicesDetailsData = {
           },
           {
             title: "Year-Round Farming",
-            icon: "FaLeaf",
+            icon: FaLeaf,
             crops: ["Tomatoes", "Green Chilies", "Rock Melon (Cantaloupe)"],
           },
           {
             title: "Local Vegetables",
-            icon: "FaCarrot",
+            icon: FaCarrot,
             crops: [
               "Radish",
               "Cauliflower",
@@ -52,7 +64,7 @@ export const servicesDetailsData = {
           },
           {
             title: "Fruit Orchards",
-            icon: "FaAppleAlt",
+            icon: FaAppleAlt,
             crops: ["Mango", "Guava", "Papaya", "Lemon", "Kul Boroi (Jujube)"],
           },
         ],
@@ -106,7 +118,7 @@ export const servicesDetailsData = {
         sections: [
           {
             title: "Stay-in-the-Farm Experience",
-            icon: "FaHome",
+            icon: FaHome,
             details: [
               "Accommodation for individuals, families, and research groups.",
               "Traditional meals prepared with farm-fresh ingredients.",
@@ -123,7 +135,7 @@ export const servicesDetailsData = {
           },
           {
             title: "Natural Exploration",
-            icon: "FaLeaf",
+            icon: FaLeaf,
             details: [
               "Boat rides around the island.",
               "Bird watching in the surrounding wetlands.",
@@ -132,7 +144,7 @@ export const servicesDetailsData = {
           },
           {
             title: "Cultural Immersion",
-            icon: "FaMusic",
+            icon: FaMusic,
             details: [
               "Evening bonfires with folk music.",
               "Traditional Bengali cooking classes.",
@@ -155,6 +167,62 @@ export const servicesDetailsData = {
         quote:
           "Experience the rhythm of nature — where learning, leisure, and life grow together.",
         postTags: ["Agro-Tourism", "Eco Travel", "Farm Stay"],
+      },
+    },
+    {
+      slug: "agro-museum",
+      services: {
+        title: "Agro Museum",
+        image: "/services/agro-museum.jpg",
+        description:
+          "The Agro-Museum at Pranto Agro proudly showcases the rich legacy of Bangladeshi agriculture—from ancient hand tools to modern mechanization. It bridges the past and present through preservation, education, and immersive learning.",
+
+        sections: [
+          {
+            title: "Traditional & Modern Tools",
+            icon: FaHandsHelping,
+            details: [
+              "Exhibits showcasing farming tools from hand-crafted ploughs to modern agricultural machinery.",
+            ],
+          },
+          {
+            title: "Indigenous Seed Banks",
+            icon: FaSeedling,
+            details: [
+              "Preserving Bangladesh’s traditional seed varieties and promoting sustainable farming practices.",
+            ],
+          },
+          {
+            title: "Educational & Interactive Displays",
+            icon: FaChalkboardTeacher,
+            details: [
+              "Interactive exhibits designed for students and children to learn through hands-on experiences and models.",
+            ],
+          },
+          {
+            title: "For Researchers & Photographers",
+            icon: FaPhotoVideo,
+            details: [
+              "A nostalgic and educational space for school groups, researchers, and photographers exploring rural heritage.",
+            ],
+          },
+        ],
+
+        checklist: [
+          "Hands-on learning environment for students and visitors.",
+          "Preservation of agricultural heritage and rural traditions.",
+          "Educational tours for schools, universities, and researchers.",
+        ],
+
+        subImages: [
+          "/services/features/museum1.jpg",
+          "/services/features/museum2.jpg",
+        ],
+
+        quote:
+          "Preserving the past is the foundation for cultivating a sustainable future.",
+
+        postTags: ["Agro Museum", "Agricultural Heritage", "Education"],
       },
     },
   ],
