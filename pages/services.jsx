@@ -1,9 +1,8 @@
 "use client";
 import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
-import Navbar from "@/components/Navbar";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+// import nextI18nextConfig from "@/next-i18next.config.cjs";
+// import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import Services from "@/components/Services";
 export default function Location() {
   const meta = {
@@ -47,10 +46,10 @@ export default function Location() {
   );
 }
 
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
-}
+// export async function getStaticProps({ locale }) {
+//   return {
+//     props: {
+//       ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
+//     },
+//   };
+// }

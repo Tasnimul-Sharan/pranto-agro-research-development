@@ -10,6 +10,7 @@ import ProductsSection from "@/components/ProductsSection";
 import Gallery from "@/components/Gallery";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import nextI18nextConfig from "@/next-i18next.config.cjs";
+import DocumentaryVideo from "@/components/DocumentaryVideo";
 
 export default function HomePage() {
   const meta = {
@@ -45,6 +46,7 @@ export default function HomePage() {
       </Head>
 
       <LandingPage />
+      <DocumentaryVideo />
       <VisionMission />
       {/* <Services /> */}
       <ProductsSection />
