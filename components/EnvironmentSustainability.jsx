@@ -39,7 +39,7 @@ export default function EnvironmentSustainability() {
       <div className="absolute top-10 left-10 w-40 h-40 bg-primary/10 opacity-25 rounded-full blur-3xl"></div>
       <div className="absolute bottom-10 right-10 w-48 h-48 bg-primary/10 opacity-20 rounded-full blur-3xl"></div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-0 relative z-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-0 relative z-10">
         <SectionHeader
           icon={<FaSeedling className="text-3xl text-green-600" />}
           subtitle="Agro Environment"
