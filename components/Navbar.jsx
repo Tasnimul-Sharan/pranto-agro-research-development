@@ -129,19 +129,19 @@ export default function Navbar() {
 
             <a
               href="https://www.facebook.com/PrantoAgroRDI/"
-              className="hover:text-gray-200 text-base md:text-lg"
+              className="hover:text-Secound_primary text-base md:text-xl"
             >
               <FaFacebookF />
             </a>
             <a
               href="https://www.instagram.com/pranto_ardi/"
-              className="hover:text-gray-200 text-base md:text-lg"
+              className="hover:text-Secound_primary text-base md:text-xl"
             >
               <FaInstagram />
             </a>
             <a
               href="https://www.youtube.com/@PrantoARDI-BD"
-              className="hover:text-gray-200 text-base md:text-lg"
+              className="hover:text-Secound_primary text-base md:text-xl"
             >
               <FaYoutube />
             </a>
@@ -149,7 +149,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Nav */}
       <nav className="bg-white shadow-sm">
         <div className="custom-container mx-auto flex items-center justify-between">
           <Link href="/" className="w-20 md:w-28">
@@ -186,7 +185,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {open && (
           <ul className="md:hidden bg-white border-t px-6 py-4 space-y-3 font-medium">
             {links.map((link) => (
