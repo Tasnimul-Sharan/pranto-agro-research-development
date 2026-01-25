@@ -58,7 +58,7 @@ export default function Navbar() {
           includedLanguages: "en,bn",
           autoDisplay: false,
         },
-        "google_translate_element"
+        "google_translate_element",
       );
     };
 
@@ -152,12 +152,13 @@ export default function Navbar() {
       {/* Main Nav */}
       <nav className="bg-white shadow-sm">
         <div className="custom-container mx-auto flex items-center justify-between">
-          <Link href="/">
+          <Link href="/" className="w-20 md:w-28">
             <Image
               src="/logo/logo.png"
               alt="Pranto Agro Logo"
-              width={90}
-              height={100}
+              width={1200}
+              height={1200}
+              className="w-full h-auto"
             />
           </Link>
 
