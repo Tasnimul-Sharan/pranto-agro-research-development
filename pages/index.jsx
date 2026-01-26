@@ -11,6 +11,7 @@ import Gallery from "@/components/Gallery";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import nextI18nextConfig from "@/next-i18next.config.cjs";
 import DocumentaryVideo from "@/components/DocumentaryVideo";
+import AgroInnovationVideo from "@/components/AgroInnovationVideo";
 
 export default function HomePage() {
   const meta = {
@@ -50,6 +51,7 @@ export default function HomePage() {
       <VisionMission />
       {/* <Services /> */}
       <ProductsSection />
+      <AgroInnovationVideo />
       <ResearchEducation />
       {/* <AgroMuseum /> */}
       {/* <InfrastructureAmenities /> */}

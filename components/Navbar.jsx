@@ -151,7 +151,7 @@ export default function Navbar() {
 
       <nav className="bg-white shadow-sm">
         <div className="custom-container mx-auto flex items-center justify-between">
-          <Link href="/" className="w-20 md:w-28">
+          <Link href="/" className="w-20 md:w-24">
             <Image
               src="/logo/logo.png"
               alt="Pranto Agro Logo"
@@ -161,7 +161,6 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop Menu */}
           <ul className="hidden md:flex items-center gap-8 text-gray-800 font-medium">
             {links.map((link) => (
               <li key={link.name} className="relative group">

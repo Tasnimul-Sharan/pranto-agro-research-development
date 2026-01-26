@@ -13,7 +13,7 @@ export default function DocumentaryVideo() {
           align="center"
         />
 
-        <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow border border-gray-200 z-0">
+        <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow border border-gray-200 z-0 pointer-events-none">
           <iframe
             className="absolute inset-0 w-full h-full"
             src="https://www.youtube.com/embed/zqslyTDy9eQ?autoplay=1&mute=1&loop=1&playlist=zqslyTDy9eQ&controls=1&rel=0&modestbranding=1"
