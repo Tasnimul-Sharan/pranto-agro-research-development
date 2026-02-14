@@ -3,19 +3,9 @@
 import Image from "next/image";
 import { FaCheckCircle } from "react-icons/fa";
 
-// const icons = {
-//   FaSeedling: <FaSeedling className="text-green-600 w-5 h-5" />,
-//   FaLeaf: <FaLeaf className="text-green-600 w-5 h-5" />,
-//   FaCarrot: <FaCarrot className="text-green-600 w-5 h-5" />,
-//   FaAppleAlt: <FaAppleAlt className="text-green-600 w-5 h-5" />,
-//   FaHome: <FaHome className="text-green-600 w-5 h-5" />,
-//   FaHandsHelping: <FaHandsHelping className="text-green-600 w-5 h-5" />,
-//   FaMusic: <FaMusic className="text-green-600 w-5 h-5" />,
-// };
-
-export default function ServicesDetails({ service }) {
+export default function CategoriesDetails({ category }) {
   const { image, description, checklist, quote, subImages, title, sections } =
-    service.services;
+    category.categories;
 
   return (
     <section className="py-20 bg-white text-gray-800">

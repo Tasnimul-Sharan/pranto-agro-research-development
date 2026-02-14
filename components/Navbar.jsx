@@ -16,7 +16,7 @@ import Link from "next/link";
 const navbarData = {
   home: "Home",
   about: "About Us",
-  services: "Services",
+  services: "Category",
   products: "Products",
   gallery: "Gallery",
   // blogs: "Blogs",
@@ -40,7 +40,7 @@ export default function Navbar() {
   const links = [
     { name: navbarData.home, href: "/" },
     { name: navbarData.about, href: "/about" },
-    { name: navbarData.services, href: "/services" },
+    { name: navbarData.services, href: "/category" },
     { name: navbarData.products, href: "/products" },
     { name: navbarData.gallery, href: "/gallery" },
     { name: navbarData.location, href: "/location" },

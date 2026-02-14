@@ -1,13 +1,11 @@
 "use client";
 import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
-// import nextI18nextConfig from "@/next-i18next.config.cjs";
-// import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Services from "@/components/Services";
-export default function Location() {
+import Category from "@/components/Category";
+export default function CategoryPage() {
   const meta = {
     title:
-      "Services | Pranto Agro - Farming, Fisheries & Agro-Tourism in Bangladesh",
+      "Category | Pranto Agro - Farming, Fisheries & Agro-Tourism in Bangladesh",
     description:
       "Discover the wide range of services offered by Pranto Agro Research and Development Initiatives — from sustainable crop cultivation and advanced aquaculture to educational programs, research support, and agro-tourism experiences in the Meghna River delta.",
     keywords:
@@ -37,11 +35,11 @@ export default function Location() {
       </Head>
       <HeroSection
         hero={{
-          title: "Our Services",
+          title: "Our Category",
           backgroundImage: "/location-bg.jpg",
         }}
       />
-      <Services />
+      <Category />
     </div>
   );
 }

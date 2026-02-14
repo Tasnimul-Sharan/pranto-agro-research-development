@@ -10,24 +10,24 @@ import {
   FaPhotoVideo,
 } from "react-icons/fa";
 
-export const servicesDetailsData = {
+export const categoryDetailsData = {
   meta: {
-    title: "Service Details | Pranto Agro Research & Development Initiatives",
+    title: "Category Details | Pranto Agro Research & Development Initiatives",
     description:
       "Explore detailed information about Pranto Agro’s sustainable farming, aquaculture, and agro-tourism experiences — integrating innovation, education, and eco-living in harmony with nature.",
     keywords:
       "Pranto Agro, agriculture, aquaculture, agro-tourism, farming Bangladesh, sustainable farming, eco tourism, greenhouse cultivation, fish farming, organic crops",
     author: "Pranto Agro Research & Development Initiatives",
-    url: "https://www.prantoagro.com/services/details",
+    url: "https://www.prantoagro.com/categories/details",
     image: "https://www.prantoagro.com/og/service-details.jpg",
   },
 
-  serviceDetails: [
+  categoryDetails: [
     {
       slug: "high-value-agriculture",
-      services: {
+      categories: {
         title: "High-Value Agriculture",
-        image: "/services/agriculture.jpg",
+        image: "/categories/agriculture.jpg",
         description:
           "Pranto Agro is built upon agricultural innovation and high-yield cultivation practices, blending modern techniques with eco-friendly solutions to ensure sustainable growth and quality production throughout the year.",
         sections: [
@@ -74,10 +74,10 @@ export const servicesDetailsData = {
           "Multiple harvest cycles per year for sustainable productivity.",
         ],
         subImages: [
-          "/services/features/farming1.jpg",
-          "/services/features/farming2.jpg",
-          "/services/features/farming3.jpg",
-          "/services/features/farming4.jpg",
+          "/categories/features/farming1.jpg",
+          "/categories/features/farming2.jpg",
+          "/categories/features/farming3.jpg",
+          "/categories/features/farming4.jpg",
         ],
         quote:
           "Innovation in agriculture begins where nature meets technology.",
@@ -86,9 +86,9 @@ export const servicesDetailsData = {
     },
     {
       slug: "fisheries-aquaculture",
-      services: {
+      categories: {
         title: "Fisheries & Aquaculture",
-        image: "/services/fisheries.jpg",
+        image: "/categories/fisheries.jpg",
         description:
           "Pranto Agro’s fisheries and aquaculture unit is a vital ecosystem of nine large ponds housing diverse native and exotic fish species. The semi-intensive polyculture model ensures ecological balance while delivering high yield and educational experiences for visitors.",
         checklist: [
@@ -100,8 +100,8 @@ export const servicesDetailsData = {
           "Demonstrations on sustainable fish breeding and pond ecology.",
         ],
         subImages: [
-          "/services/features/fish1.jpg",
-          "/services/features/fish2.jpg",
+          "/categories/features/fish1.jpg",
+          "/categories/features/fish2.jpg",
         ],
         quote:
           "Sustainability in water mirrors sustainability on land — nurture both, and life flourishes.",
@@ -110,9 +110,9 @@ export const servicesDetailsData = {
     },
     {
       slug: "agro-tourism-experience",
-      services: {
+      categories: {
         title: "Agro-Tourism Experience",
-        image: "/services/agrotourism.jpg",
+        image: "/categories/agrotourism.jpg",
         description:
           "Agro-tourism is the crown jewel of Pranto Agro — an immersive rural experience combining education, recreation, and sustainability. Perfect for tourists, families, students, and international visitors seeking an authentic farm-to-nature lifestyle.",
         sections: [
@@ -157,12 +157,12 @@ export const servicesDetailsData = {
           "Cultural evenings and local craftsmanship showcases.",
         ],
         subImages: [
-          "/services/features/tour1.jpg",
-          "/services/features/tour2.jpg",
-          "/services/features/tour3.jpg",
-          "/services/features/tour4.jpg",
-          "/services/features/tour5.jpg",
-          "/services/features/tour6.jpg",
+          "/categories/features/tour1.jpg",
+          "/categories/features/tour2.jpg",
+          "/categories/features/tour3.jpg",
+          "/categories/features/tour4.jpg",
+          "/categories/features/tour5.jpg",
+          "/categories/features/tour6.jpg",
         ],
         quote:
           "Experience the rhythm of nature — where learning, leisure, and life grow together.",
@@ -171,9 +171,9 @@ export const servicesDetailsData = {
     },
     {
       slug: "agro-museum",
-      services: {
+      categories: {
         title: "Agro Museum",
-        image: "/services/agro-museum.jpg",
+        image: "/categories/agro-museum.jpg",
         description:
           "The Agro-Museum at Pranto Agro proudly showcases the rich legacy of Bangladeshi agriculture—from ancient hand tools to modern mechanization. It bridges the past and present through preservation, education, and immersive learning.",
 
@@ -215,8 +215,8 @@ export const servicesDetailsData = {
         ],
 
         subImages: [
-          "/services/features/museum1.jpg",
-          "/services/features/museum2.jpg",
+          "/categories/features/museum1.jpg",
+          "/categories/features/museum2.jpg",
         ],
 
         quote:

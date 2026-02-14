@@ -3,14 +3,10 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import { RiLoader2Fill } from "react-icons/ri";
 import HeroSection from "@/components/HeroSection";
-import { servicesDetailsData } from "@/data/serviceDetailsData";
-import ServicesDetails from "@/components/ServicesDetails";
+import { categoryDetailsData } from "@/data/categoryDetailsData";
 import InfrastructureAmenities from "@/components/InfrastructureAmenities";
-// import Navbar from "@/components/Navbar";
-// import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-// import nextI18nextConfig from "@/next-i18next.config.cjs";
-
-export default function ServicesDetailsPage() {
+import CategoriesDetails from "@/components/CategoriesDetails";
+export default function CategoryDetailsPage() {
   const router = useRouter();
   const { slug } = router.query;
 
@@ -23,30 +19,30 @@ export default function ServicesDetailsPage() {
     );
   }
 
-  const { serviceDetails } = servicesDetailsData;
-  const service = serviceDetails.find((item) => item.slug === slug);
+  const { categoryDetails } = categoryDetailsData;
+  const category = categoryDetails.find((item) => item.slug === slug);
 
-  if (!service) {
+  if (!category) {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <p className="text-secondary font-medium text-xl">
-          Service detail not found.
+          category detail not found.
         </p>
       </div>
     );
   }
 
   const meta = {
-    title: `${service.services.title} | Pranto Agro Research & Development Initiatives`,
+    title: `${category.categories.title} | Pranto Agro Research & Development Initiatives`,
     description:
-      service.services.description ||
-      `Explore ${service.services.title} — part of Pranto Agro Research & Development Initiatives, a pioneering agro-tourism and agricultural research project in Bangladesh. Experience sustainable farming, fisheries, innovation, and eco-friendly rural tourism on a scenic island in the Meghna River delta.`,
-    keywords: `${service.services.title}, Pranto Agro, Pranto ARDI, agro research Bangladesh, sustainable farming, agro-tourism, fisheries, Meghna river, eco-tourism Bangladesh, agricultural innovation, organic farming, farm stay Bangladesh, agricultural education`,
+      category.categories.description ||
+      `Explore ${category.categories.title} — part of Pranto Agro Research & Development Initiatives, a pioneering agro-tourism and agricultural research project in Bangladesh. Experience sustainable farming, fisheries, innovation, and eco-friendly rural tourism on a scenic island in the Meghna River delta.`,
+    keywords: `${category.categories.title}, Pranto Agro, Pranto ARDI, agro research Bangladesh, sustainable farming, agro-tourism, fisheries, Meghna river, eco-tourism Bangladesh, agricultural innovation, organic farming, farm stay Bangladesh, agricultural education`,
     author: "Pranto Agro Research & Development Initiatives",
-    url: `https://www.prantoardi.com/services/${service.slug}`,
+    url: `https://www.prantoardi.com/categories/${category.slug}`,
     image:
-      service.services.image ||
-      "https://www.prantoardi.com/assets/services-og.jpg",
+      category.categories.image ||
+      "https://www.prantoardi.com/assets/categories-og.jpg",
   };
 
   return (
@@ -57,13 +53,11 @@ export default function ServicesDetailsPage() {
         <meta name="keywords" content={meta.keywords} />
         <meta name="author" content={meta.author} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={meta.url} />
         <meta property="og:image" content={meta.image} />
-
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
@@ -72,12 +66,12 @@ export default function ServicesDetailsPage() {
       </Head>
       <HeroSection
         hero={{
-          title: service.services.title,
-          backgroundImage: "/services/services-bg.jpg",
+          title: category.categories.title,
+          backgroundImage: "/categories/categories-bg.jpg",
         }}
       />
-      <ServicesDetails service={service} />
-      {service.slug === "agro-tourism-experience" && (
+      <CategoriesDetails category={category} />
+      {category.slug === "agro-tourism-experience" && (
         <InfrastructureAmenities />
       )}
     </div>
