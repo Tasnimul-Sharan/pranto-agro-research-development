@@ -46,29 +46,29 @@ export const categoryData = {
       slug: "agro-tourism-experience",
       image: "/categories/agrotourism.jpg",
     },
-    // {
-    //   icon: <FaFlask />,
-    //   title: "Research & Development",
-    //   description:
-    //     "A living research hub offering land, facilities, and technical support for agricultural and fisheries research, pilot projects, and innovation in collaboration with students, universities, and institutions.",
-    //   slug: "research-and-development",
-    //   image: "/categories/research.jpg",
-    // },
-    // {
-    //   icon: <FaHandsHelping />,
-    //   title: "Dissemination & Support",
-    //   description:
-    //     "Knowledge dissemination, farmer training, field demonstrations, and continuous technical support to spread sustainable farming practices and empower the next generation of agro-entrepreneurs.",
-    //   slug: "dissemination-and-support",
-    //   image: "/categories/dissemination.jpg",
-    // },
-    // {
-    //   icon: <FaSeedling />,
-    //   title: "Agro Museum",
-    //   description:
-    //     "A heritage-focused project preserving and showcasing Bangladesh’s agricultural legacy through tools, seeds, and interactive learning.",
-    //   slug: "agro-museum",
-    //   image: "/categories/agro-museum.jpg",
-    // },
+    {
+      icon: <FaFlask />,
+      title: "Research & Development",
+      description:
+        "A living research hub offering land, facilities, and technical support for agricultural and fisheries research, pilot projects, and innovation in collaboration with students, universities, and institutions.",
+      slug: "research-and-development",
+      image: "/categories/research.jpg",
+    },
+    {
+      icon: <FaHandsHelping />,
+      title: "Dissemination & Support",
+      description:
+        "Knowledge dissemination, farmer training, field demonstrations, and continuous technical support to spread sustainable farming practices and empower the next generation of agro-entrepreneurs.",
+      slug: "dissemination-and-support",
+      image: "/categories/dissemination.jpg",
+    },
+    {
+      icon: <FaSeedling />,
+      title: "Agro Museum",
+      description:
+        "A heritage-focused project preserving and showcasing Bangladesh’s agricultural legacy through tools, seeds, and interactive learning.",
+      slug: "agro-museum",
+      image: "/categories/agro-museum.jpg",
+    },
   ],
 };

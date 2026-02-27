@@ -1,165 +1,155 @@
-"use client";
-import { useState } from "react";
-import Image from "next/image";
-import "yet-another-react-lightbox/styles.css";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
-import "yet-another-react-lightbox/plugins/captions.css";
-import { FiEye } from "react-icons/fi";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
-import Lightbox from "yet-another-react-lightbox";
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import Captions from "yet-another-react-lightbox/plugins/captions";
-import Zoom from "yet-another-react-lightbox/plugins/zoom";
-import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
-import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
-import "yet-another-react-lightbox/styles.css";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
+import SectionHeader from "./SectionHeader";
+import { FaSeedling } from "react-icons/fa";
 
 export default function ProductsPageSection() {
-  const router = useRouter();
-  const gallery = [
-    {
-      img: "/products/gallery/gallery1.jpg",
+  const productsData = {
+    productsHeader: {
+      subtitle: "Products",
+      title: "Our Core Agro Products",
+      description:
+        "At Pranto Agro, we combine innovation with sustainability — offering a range of products designed to enhance agricultural productivity, environmental health, and community well-being.",
     },
-    {
-      img: "/products/gallery/gallery2.jpg",
-    },
-    {
-      img: "/products/gallery/gallery3.jpg",
-    },
-    {
-      img: "/products/gallery/gallery4.jpg",
-    },
-    {
-      img: "/products/gallery/gallery5.jpg",
-    },
-    {
-      img: "/products/gallery/gallery6.jpg",
-    },
-    {
-      img: "/products/gallery/gallery7.jpg",
-    },
-    {
-      img: "/products/gallery/gallery8.jpg",
-    },
-    {
-      img: "/products/gallery/gallery9.jpg",
-    },
-    {
-      img: "/products/gallery/gallery10.jpg",
-    },
-    {
-      img: "/products/gallery/gallery11.jpg",
-    },
-    {
-      img: "/products/gallery/gallery12.jpg",
-    },
-    {
-      img: "/products/gallery/gallery13.jpg",
-    },
-    {
-      img: "/products/gallery/gallery14.jpg",
-    },
-    {
-      img: "/products/gallery/gallery15.jpg",
-    },
-    {
-      img: "/products/gallery/gallery16.jpg",
-    },
-    {
-      img: "/products/gallery/gallery17.jpg",
-    },
-    {
-      img: "/products/gallery/gallery18.jpg",
-    },
-  ];
-
-  const subtitle = "Our Works";
-  const title = "Explore Our Gallery";
-
-  const [isOpen, setIsOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const handleOpen = (idx) => {
-    setCurrentIndex(idx);
-    setIsOpen(true);
-  };
-
-  const handleImageClick = (idx) => {
-    setCurrentIndex(idx);
-    setIsOpen(true);
-  };
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 50, scale: 0.9 },
-    show: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: { duration: 0.7, ease: "easeOut" },
-    },
+    products: [
+      {
+        img: "/products/rock-melon.jpg",
+        title: "Rock Melon (Cantaloupe)",
+        description:
+          "Cultivation of premium rock melons using modern greenhouse technology for consistent quality, high yield, and export-ready sweetness throughout the year.",
+      },
+      {
+        img: "/products/honeydew-melon.jpg",
+        title: "Honeydew Melon",
+        description:
+          "Fresh, juicy honeydew melons grown under controlled environments — ensuring uniform ripening, superior taste, and extended shelf life for both local and export markets.",
+      },
+      {
+        img: "/products/capsicum.jpg",
+        title: "Capsicum (Bell Peppers)",
+        description:
+          "Vibrant and crispy bell peppers cultivated using organic practices — available in red, yellow, and green varieties with high vitamin content and great taste.",
+      },
+      {
+        img: "/products/zucchini.jpg",
+        title: "Squash (Zucchini)",
+        description:
+          "Fresh zucchini grown through sustainable irrigation and soil enrichment — ensuring soft texture, rich flavor, and excellent nutritional value.",
+      },
+      {
+        img: "/products/grape.jpg",
+        title: "Commercial Grapevines",
+        description:
+          "High-quality grapevines cultivated using advanced trellis systems for improved sunlight exposure, stronger yields, and sweet-tasting grapes ideal for fresh consumption.",
+      },
+      {
+        img: "/products/tomato.jpg",
+        title: "Tomatoes",
+        description:
+          "Bright red, juicy tomatoes grown organically throughout the year — known for their superior flavor, high lycopene content, and freshness.",
+      },
+      {
+        img: "/products/calabash.jpg",
+        title: "Calabash (Lau)",
+        description:
+          "Nutritious calabash gourds cultivated using eco-friendly methods — delivering tender texture and mild flavor, perfect for a variety of culinary dishes.",
+      },
+      {
+        img: "/products/cucumber.jpg",
+        title: "Cucumber",
+        description:
+          "Crisp and refreshing cucumbers grown with sustainable practices — ideal for salads and hydration, packed with vitamins and minerals.",
+      },
+      {
+        img: "/products/watermelon.jpg",
+        title: "Watermelon",
+        description:
+          "Sweet and juicy watermelons cultivated using advanced irrigation techniques — ensuring optimal sweetness, high water content, and a refreshing taste for hot climates.",
+      },
+      {
+        img: "/products/guava.jpg",
+        title: "Guava",
+        description:
+          "Tropical guavas grown organically to ensure rich flavor and high vitamin C content — perfect for fresh consumption and juicing.",
+      },
+      {
+        img: "/products/radish.jpg",
+        title: "Radish",
+        description:
+          "Crisp radishes cultivated using sustainable farming methods — delivering a peppery flavor and crunchy texture, ideal for salads and garnishes.",
+      },
+      {
+        img: "/products/cabbage.jpg",
+        title: "Cabbage",
+        description:
+          "Fresh cabbages grown with eco-friendly practices — ensuring dense heads, tender leaves, and rich nutritional value for various culinary uses.",
+      },
+      {
+        img: "/products/cauli-flower.jpg",
+        title: "Cauli flower",
+        description:
+          "Nutritious cauliflower cultivated using sustainable methods — providing firm heads and a mild flavor, perfect for roasting, steaming, and adding to various dishes.",
+      },
+      {
+        img: "/products/green-chilli.jpg",
+        title: "Green Chilli",
+        description:
+          "Spicy green chillies grown organically to ensure vibrant color and intense heat — ideal for enhancing the flavor of a wide range of dishes.",
+      },
+      {
+        img: "/products/kol-boroi.jpg",
+        title: "Kul Boroi (Jujube)",
+        description:
+          "Sweet and tangy kul boroi fruits cultivated using eco-friendly practices — rich in vitamins and antioxidants, perfect for fresh eating and traditional remedies.",
+      },
+    ],
   };
 
   return (
-    <div className="custom-container mx-auto py-16">
-      <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
-        variants={container}
-        initial="hidden"
-        animate="show"
-      >
-        {gallery.map((itemData, idx) => (
-          <motion.div
-            key={idx}
-            variants={item}
-            className="relative overflow-hidden rounded-md group cursor-pointer"
-            // onClick={() => router.push(`/products/gallery/${itemData.slug}`)}
-            onClick={() => handleImageClick(idx)}
-          >
-            <Image
-              src={itemData.img}
-              alt={itemData.title}
-              width={1200}
-              height={1200}
-              className="w-full h-full object-cover transition-all transform duration-1000 ease-in group-hover:scale-125"
-            />
-
-            {/* Hover Overlay */}
-            <div className="absolute inset-0 flex items-end justify-center p-4">
-              <button
-                className="opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0
-                transition-all duration-500 ease-out bg-primary text-white px-6 py-4 rounded-md
-                flex items-center gap-2"
-              >
-                <FiEye className="text-lg" />
-                See Photo
-              </button>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
-      {isOpen && (
-        <Lightbox
-          open={isOpen}
-          close={() => setIsOpen(false)}
-          slides={gallery.map((g) => ({ src: g.img, description: g.title }))}
-          index={currentIndex}
-          plugins={[Thumbnails, Captions, Zoom, Fullscreen, Slideshow]}
-          thumbnails={{ position: "bottom" }}
-          captions={{ position: "below" }}
-          zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
-          slideshow={{ autoplay: false }}
+    <section className="py-20 bg-gradient-to-tr from-primary/50 via-Secound_primary/50">
+      <div className="custom-container mx-auto">
+        <SectionHeader
+          subtitle={productsData.productsHeader.subtitle}
+          title={productsData.productsHeader.title}
+          description={productsData.productsHeader.description}
+          icon={<FaSeedling />}
         />
-      )}
-    </div>
+
+        {/* Grid Layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+          {productsData.products.map((product, index) => (
+            <motion.div
+              key={index}
+              className="group relative bg-white border border-border_color
+              rounded-2xl overflow-hidden
+              transition-all duration-500 hover:-translate-y-2 hover:shadow-xl"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.05 }}
+            >
+              <div className="overflow-hidden rounded-t-2xl">
+                <img
+                  src={product.img}
+                  alt={product.title}
+                  className="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+
+              <div className="p-6">
+                <h3 className="text-lg font-semibold text-secondary mb-3 group-hover:text-primary transition-colors duration-300">
+                  {product.title}
+                </h3>
+
+                <p className="text-[#5b5b5b] text-sm leading-relaxed">
+                  {product.description}
+                </p>
+
+                <div className="mt-4 h-[2px] w-12 bg-gradient-to-r from-[#2e6b3f] to-[#c0a153] rounded-full group-hover:w-20 transition-all duration-500"></div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
