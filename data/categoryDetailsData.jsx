@@ -174,7 +174,7 @@ export const categoryDetailsData = {
       slug: "research-and-development",
       categories: {
         title: "Research & Development",
-        image: "/categories/research.jpg",
+        image: "/research/research1.jpg",
         description:
           "Pranto Agro’s Research & Development division functions as a living innovation laboratory — integrating applied agricultural science, fisheries experimentation, climate-smart practices, and collaborative academic research to shape the future of sustainable agro-ecosystems in Bangladesh.",
 
@@ -224,11 +224,7 @@ export const categoryDetailsData = {
           "Climate-smart and sustainability-focused experimentation.",
         ],
 
-        subImages: [
-          "/categories/features/research1.jpg",
-          "/categories/features/research2.jpg",
-          "/categories/features/research3.jpg",
-        ],
+        subImages: ["/research/research2.jpg", "/research/research3.jpg"],
 
         quote:
           "Research transforms agriculture from tradition into intelligent sustainability.",
@@ -294,6 +290,7 @@ export const categoryDetailsData = {
           "/categories/features/support1.jpg",
           "/categories/features/support2.jpg",
           "/categories/features/support3.jpg",
+          "/categories/features/support4.jpg",
         ],
 
         quote:
@@ -306,7 +303,7 @@ export const categoryDetailsData = {
       slug: "agro-museum",
       categories: {
         title: "Agro Museum",
-        image: "/categories/agro-museum.jpg",
+        image: "/categories/agro-museum.png",
         description:
           "The Agro-Museum at Pranto Agro proudly showcases the rich legacy of Bangladeshi agriculture—from ancient hand tools to modern mechanization. It bridges the past and present through preservation, education, and immersive learning.",
 
@@ -348,8 +345,8 @@ export const categoryDetailsData = {
         ],
 
         subImages: [
-          "/categories/features/museum1.jpg",
-          "/categories/features/museum2.jpg",
+          "/categories/features/museum1.png",
+          "/categories/features/museum2.png",
         ],
 
         quote:

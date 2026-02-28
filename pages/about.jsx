@@ -123,7 +123,7 @@ export default function AboutPage() {
       />
       <AboutUsSection />
       <VisionMission />
-      <TargetAudience />
+      {/* <TargetAudience /> */}
       <FutureGoals />
       <HowToVisit />
       <FAQ faqData={faqData} />

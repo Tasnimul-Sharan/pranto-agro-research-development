@@ -52,7 +52,7 @@ export const categoryData = {
       description:
         "A living research hub offering land, facilities, and technical support for agricultural and fisheries research, pilot projects, and innovation in collaboration with students, universities, and institutions.",
       slug: "research-and-development",
-      image: "/categories/research.jpg",
+      image: "/research/research1.jpg",
     },
     {
       icon: <FaHandsHelping />,
@@ -68,7 +68,7 @@ export const categoryData = {
       description:
         "A heritage-focused project preserving and showcasing Bangladesh’s agricultural legacy through tools, seeds, and interactive learning.",
       slug: "agro-museum",
-      image: "/categories/agro-museum.jpg",
+      image: "/categories/agro-museum.png",
     },
   ],
 };

@@ -23,7 +23,36 @@
 //   }, []);
 // };
 
-"use client";
+// "use client";
+
+// import { useEffect } from "react";
+// import Lenis from "@studio-freight/lenis";
+
+// export const useLenis = () => {
+//   useEffect(() => {
+//     const lenis = new Lenis({
+//       smooth: true,
+//       duration: 1.2,
+//       lerp: 0.08,
+//       smoothWheel: true,
+//       normalizeWheel: true,
+//     });
+
+//     let rafId;
+
+//     const raf = (time) => {
+//       lenis.raf(time);
+//       rafId = requestAnimationFrame(raf);
+//     };
+
+//     rafId = requestAnimationFrame(raf);
+
+//     return () => {
+//       cancelAnimationFrame(rafId);
+//       lenis.destroy();
+//     };
+//   }, []);
+// };
 
 import { useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
@@ -31,24 +60,21 @@ import Lenis from "@studio-freight/lenis";
 export const useLenis = () => {
   useEffect(() => {
     const lenis = new Lenis({
-      smooth: true,
       duration: 1.2,
-      lerp: 0.08,
       smoothWheel: true,
-      normalizeWheel: true,
     });
 
-    let rafId;
+    let animationFrameId;
 
-    const raf = (time) => {
+    function raf(time) {
       lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
+      animationFrameId = requestAnimationFrame(raf);
+    }
 
-    rafId = requestAnimationFrame(raf);
+    animationFrameId = requestAnimationFrame(raf);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(animationFrameId);
       lenis.destroy();
     };
   }, []);

@@ -19,60 +19,37 @@ import "yet-another-react-lightbox/plugins/thumbnails.css";
 export default function GalleryPageSection() {
   const router = useRouter();
   const gallery = [
-    {
-      img: "/gallery/gallery1.jpg",
-    },
-    {
-      img: "/gallery/gallery2.jpg",
-    },
-    {
-      img: "/gallery/gallery3.jpg",
-    },
-    {
-      img: "/gallery/gallery4.jpg",
-    },
-    {
-      img: "/gallery/gallery5.jpg",
-    },
-    {
-      img: "/gallery/gallery6.jpg",
-    },
-    {
-      img: "/gallery/gallery7.jpg",
-    },
-    {
-      img: "/gallery/gallery8.jpg",
-    },
-    {
-      img: "/gallery/gallery9.jpg",
-    },
-    {
-      img: "/gallery/gallery10.jpg",
-    },
-    {
-      img: "/gallery/gallery11.jpg",
-    },
-    {
-      img: "/gallery/gallery12.jpg",
-    },
-    {
-      img: "/gallery/gallery13.jpg",
-    },
-    {
-      img: "/gallery/gallery14.jpg",
-    },
-    {
-      img: "/gallery/gallery15.jpg",
-    },
-    {
-      img: "/gallery/gallery16.jpg",
-    },
-    // {
-    //   img: "/gallery/gallery17.jpg",
-    // },
-    // {
-    //   img: "/gallery/gallery18.jpg",
-    // },
+    { img: "/gallery/gallery1.jpg", date: "01 Jan 2026" },
+    { img: "/gallery/gallery2.jpg", date: "03 Jan 2026" },
+    { img: "/gallery/gallery3.jpg", date: "05 Jan 2026" },
+    { img: "/gallery/gallery4.jpg", date: "07 Jan 2026" },
+    { img: "/gallery/gallery5.jpg", date: "09 Jan 2026" },
+    { img: "/gallery/gallery6.jpg", date: "11 Jan 2026" },
+    { img: "/gallery/gallery7.jpg", date: "13 Jan 2026" },
+    { img: "/gallery/gallery8.jpg", date: "15 Jan 2026" },
+    { img: "/gallery/gallery9.jpg", date: "17 Jan 2026" },
+    { img: "/gallery/gallery10.jpg", date: "19 Jan 2026" },
+    { img: "/gallery/gallery11.jpg", date: "21 Jan 2026" },
+    { img: "/gallery/gallery12.jpg", date: "23 Jan 2026" },
+    { img: "/gallery/gallery13.jpg", date: "25 Jan 2026" },
+    { img: "/gallery/gallery14.jpg", date: "27 Jan 2026" },
+    { img: "/gallery/gallery15.jpeg", date: "29 Jan 2026" },
+    { img: "/gallery/gallery16.jpg", date: "31 Jan 2026" },
+    { img: "/gallery/gallery17.jpeg", date: "02 Feb 2026" },
+    { img: "/gallery/gallery18.jpeg", date: "04 Feb 2026" },
+    { img: "/gallery/gallery19.jpeg", date: "06 Feb 2026" },
+    { img: "/gallery/gallery20.jpeg", date: "08 Feb 2026" },
+    { img: "/gallery/gallery21.jpeg", date: "10 Feb 2026" },
+    { img: "/gallery/gallery22.jpg", date: "12 Feb 2026" },
+
+    // Farming Images
+    { img: "/categories/features/farming2.jpg", date: "14 Feb 2026" },
+    { img: "/categories/features/farming3.jpg", date: "16 Feb 2026" },
+    { img: "/categories/features/farming4.jpg", date: "18 Feb 2026" },
+
+    // Tour Images
+    { img: "/categories/features/tour5.jpg", date: "20 Feb 2026" },
+    { img: "/categories/features/tour6.jpg", date: "22 Feb 2026" },
   ];
 
   const subtitle = "Our Works";
@@ -151,13 +128,14 @@ export default function GalleryPageSection() {
         <Lightbox
           open={isOpen}
           close={() => setIsOpen(false)}
-          slides={gallery.map((g) => ({ src: g.img, description: g.title }))}
           index={currentIndex}
+          slides={gallery.map((g) => ({
+            src: g.img,
+            title: `Date: ${g.date}`,
+          }))}
           plugins={[Thumbnails, Captions, Zoom, Fullscreen, Slideshow]}
-          thumbnails={{ position: "bottom" }}
-          captions={{ position: "below" }}
-          zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
-          slideshow={{ autoplay: false }}
+          captions={{ titleTextAlign: "center" }}
+          thumbnails={{ position: "bottom", width: 100, height: 70 }}
         />
       )}
     </div>

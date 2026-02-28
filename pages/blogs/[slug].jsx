@@ -40,7 +40,7 @@ export default function BlogDetailsDataPage() {
       blog.blogPost.description ||
       `Read "${blog.blogPost.title}" – an insightful article from Anondo Baari on senior care, wellness, healthy aging, and holistic living.`,
     keywords: `${blog.blogPost.postTags.join(
-      ", "
+      ", ",
     )}, Anondo Baari blog, senior wellness Bangladesh, healthy aging tips, elderly care, wellness lifestyle`,
     author: blog.blogPost.author || "Anondo Baari",
     url: `https://www.anondobari.com/blog/${blog.slug}`,
@@ -66,7 +66,6 @@ export default function BlogDetailsDataPage() {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
       </Head>
-      {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
           title: blog.blogPost.title,
