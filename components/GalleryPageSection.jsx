@@ -89,7 +89,7 @@ export default function GalleryPageSection() {
   return (
     <div className="custom-container mx-auto py-16">
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6"
         variants={container}
         initial="hidden"
         animate="show"
