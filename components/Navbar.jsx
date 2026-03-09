@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 
 const navbarData = {
+  preOrder: "Pre-Order",
   home: "Home",
   about: "About Us",
   services: "Category",
@@ -39,6 +40,7 @@ export default function Navbar() {
 
   const links = [
     { name: navbarData.home, href: "/" },
+    { name: navbarData.preOrder, href: "/preOrder" },
     { name: navbarData.about, href: "/about" },
     { name: navbarData.services, href: "/category" },
     { name: navbarData.products, href: "/products" },
