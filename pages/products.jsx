@@ -3,6 +3,7 @@ import Head from "next/head";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import nextI18nextConfig from "@/next-i18next.config.cjs";
 import ProductsPageSection from "@/components/ProductsPageSection";
+import PreOrderSection from "@/components/PreOrderSection";
 
 export default function ProductsPage() {
   const meta = {
@@ -43,6 +44,7 @@ export default function ProductsPage() {
         }}
       />
       <ProductsPageSection />
+      <PreOrderSection />
     </div>
   );
 }

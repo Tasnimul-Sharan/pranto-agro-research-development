@@ -303,7 +303,7 @@ export const categoryDetailsData = {
       slug: "agro-museum",
       categories: {
         title: "Agro Museum",
-        image: "/categories/agro-museum.png",
+        image: "/categories/agro-museum.jpg",
         description:
           "The Agro-Museum at Pranto Agro proudly showcases the rich legacy of Bangladeshi agriculture—from ancient hand tools to modern mechanization. It bridges the past and present through preservation, education, and immersive learning.",
 
@@ -345,8 +345,8 @@ export const categoryDetailsData = {
         ],
 
         subImages: [
-          "/categories/features/museum1.png",
-          "/categories/features/museum2.png",
+          "/categories/features/museum1.jpg",
+          "/categories/features/museum2.jpg",
         ],
 
         quote:
