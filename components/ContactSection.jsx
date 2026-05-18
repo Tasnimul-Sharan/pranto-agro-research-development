@@ -128,7 +128,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className="font-semibold">Email</h4>
-                  <p className="text-sm opacity-90">info@prantoagro.com</p>
+                  <p className="text-sm opacity-90">info@prantoardi.com</p>
                 </div>
               </div>
             </div>
