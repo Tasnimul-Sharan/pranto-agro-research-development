@@ -12,7 +12,6 @@ export default function SectionHeader({
         align === "center" ? "max-w-3xl mx-auto" : "max-w-3xl mx-auto"
       }`}
     >
-      {/* Subtitle */}
       {subtitle && (
         <div
           className={`flex ${

@@ -1,56 +1,70 @@
 "use client";
-import { useTranslation } from "next-i18next";
-import { FaMapMarkerAlt, FaRoad, FaWater, FaLeaf } from "react-icons/fa";
+
+import { FaMapMarkerAlt, FaRoad, FaWater } from "react-icons/fa";
 import SectionHeader from "@/components/SectionHeader";
 
+const locationData = {
+  subtitle: "Location & Accessibility",
+  title: "A Scenic Island Escape within the Meghna River",
+  description:
+    "The project is located on an island within the Meghna River system at Horipur village, Meghna Upazila, Comilla District. Access combines road travel to the Meghna ghat and a scenic riverboat ride, offering a memorable arrival experience.",
+
+  accessOptions: [
+    {
+      id: 1,
+      title: "Option One - Road:",
+      description:
+        "Reach by bus to Omrakanda Bridge (Dhaka Meghna Route). Our boat will receive you to reach the destination.",
+      icon: FaRoad,
+    },
+    {
+      id: 2,
+      title: "Option Two - River:",
+      description:
+        "Cross via speedboat or launch for picturesque views and an adventurous introduction.",
+      icon: FaWater,
+    },
+  ],
+};
+
 export default function LocationAccessibility() {
-  const { t } = useTranslation("common");
-
   return (
-    <section className="relative py-20 bg-gradient-to-b from-emerald-50 via-white to-emerald-50 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/leaf-pattern.jpg')] opacity-5 bg-cover bg-center"></div>
+    <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50 via-white to-emerald-50 py-20">
+      <div className="absolute inset-0 bg-[url('/leaf-pattern.jpg')] bg-cover bg-center opacity-5" />
 
-      <div className="relative max-w-6xl mx-auto px-6 lg:px-12">
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-12">
         <SectionHeader
           icon={<FaMapMarkerAlt className="text-xl text-primary" />}
-          subtitle={t("location_title") || "Location & Accessibility"}
-          title={t("location_heading") || "Easily Reachable by Road and River"}
-          description={
-            t("location_text") ||
-            "Located on an island within the Meghna River, the site offers both road and river access—ensuring a scenic, adventurous, and convenient journey for all visitors."
-          }
+          subtitle={locationData.subtitle}
+          title={locationData.title}
+          description={locationData.description}
         />
 
-        <div className="grid md:grid-cols-2 gap-8 mt-12">
-          <div className="bg-white rounded-2xl p-8 hover:shadow-xl transition-shadow duration-500 border border-primary/60">
-            <div className="flex items-center mb-4">
-              <div className="p-3 bg-emerald-100 rounded-full text-emerald-600">
-                <FaRoad size={22} />
-              </div>
-              <h3 className="text-xl font-semibold text-emerald-800 ml-4">
-                {t("location_road") || "Road Access"}
-              </h3>
-            </div>
-            <p className="text-gray-700 leading-relaxed">
-              {t("location_road_text") ||
-                "Travelers can reach Meghna ghat (port) by road, where the journey continues toward the island destination."}
-            </p>
-          </div>
-          <div className="bg-white rounded-2xl p-8 hover:shadow-xl transition-shadow duration-300 border border-primary/60">
-            <div className="flex items-center mb-4">
-              <div className="p-3 bg-emerald-100 rounded-full text-emerald-600">
-                <FaWater size={22} />
-              </div>
-              <h3 className="text-xl font-semibold text-emerald-800 ml-4">
-                {t("location_river") || "River Journey"}
-              </h3>
-            </div>
-            <p className="text-gray-700 leading-relaxed">
-              {t("location_river_text") ||
-                "From the ghat, visitors enjoy a picturesque speedboat or launch ride across the Meghna River—a truly enchanting start to their visit."}
-            </p>
-          </div>
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          {locationData.accessOptions.map((item) => {
+            const Icon = item.icon;
 
+            return (
+              <div
+                key={item.id}
+                className="rounded-2xl border border-primary/60 bg-white p-8 transition-shadow duration-500 hover:shadow-xl"
+              >
+                <div className="mb-4 flex items-center">
+                  <div className="rounded-full bg-emerald-100 p-3 text-emerald-600">
+                    <Icon size={22} />
+                  </div>
+
+                  <h3 className="ml-4 text-xl font-semibold text-emerald-800">
+                    {item.title}
+                  </h3>
+                </div>
+
+                <p className="leading-relaxed text-gray-700">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
