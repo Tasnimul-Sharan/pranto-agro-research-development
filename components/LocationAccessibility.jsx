@@ -21,7 +21,7 @@ const locationData = {
       id: 2,
       title: "Option Two - River:",
       description:
-        "Cross via speedboat or launch for picturesque views and an adventurous introduction.",
+        "From the ghat, guests take an exciting speedboat or launch ride across the river, offering picturesque views and an exhilarating introduction to the journey.",
       icon: FaWater,
     },
   ],

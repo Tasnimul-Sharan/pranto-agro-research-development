@@ -41,6 +41,9 @@ export default function GalleryPageSection() {
     { img: "/gallery/gallery20.jpeg", date: "08 Feb 2026" },
     { img: "/gallery/gallery21.jpeg", date: "10 Feb 2026" },
     { img: "/gallery/gallery22.jpg", date: "12 Feb 2026" },
+    { img: "/gallery/gallery23.png", date: "13 Feb 2026" },
+    { img: "/gallery/gallery24.png", date: "14 Feb 2026" },
+    { img: "/gallery/gallery25.png", date: "15 Feb 2026" },
 
     // Farming Images
     { img: "/categories/features/farming2.jpg", date: "14 Feb 2026" },

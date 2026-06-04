@@ -175,6 +175,18 @@ h3 {
   padding-bottom: 0;
 }
 
+.products-slider .slick-track {
+  display: flex;
+}
+
+.products-slider .slick-slide {
+  height: auto;
+}
+
+.products-slider .slick-slide > div {
+  height: 100%;
+}
+
 .service-item:hover .font-outline {
   -webkit-text-stroke: 1.5px #5b8c51;
 }

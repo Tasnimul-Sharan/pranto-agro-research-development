@@ -51,12 +51,9 @@ export default function HomePage() {
       <AvailableVegetables />
       <DocumentaryVideo />
       <VisionMission />
-      {/* <Services /> */}
       <ProductsSection />
       <AgroInnovationVideo />
       <ResearchEducation />
-      {/* <AgroMuseum /> */}
-      {/* <InfrastructureAmenities /> */}
       <EnvironmentSustainability />
       <Gallery />
       <LocationAccessibility />

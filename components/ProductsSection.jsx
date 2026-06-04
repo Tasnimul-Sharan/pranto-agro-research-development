@@ -4,13 +4,15 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { motion } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import SectionHeader from "./SectionHeader";
 import { FaSeedling } from "react-icons/fa";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
-const NextArrow = ({ onClick }) => (
+const NextArrow = ({ onClick, ariaLabel = "Next product" }) => (
   <button
+    type="button"
+    aria-label={ariaLabel}
     onClick={onClick}
     className="p-3 border border-primary rounded-full text-primary
     hover:bg-primary hover:text-white shadow-sm transition-all duration-500"
@@ -19,8 +21,10 @@ const NextArrow = ({ onClick }) => (
   </button>
 );
 
-const PrevArrow = ({ onClick }) => (
+const PrevArrow = ({ onClick, ariaLabel = "Previous product" }) => (
   <button
+    type="button"
+    aria-label={ariaLabel}
     onClick={onClick}
     className="p-3 border border-primary rounded-full text-primary
     hover:bg-primary hover:text-white shadow-sm transition-all duration-500"
@@ -69,7 +73,7 @@ export default function ProductsSection() {
           "High-quality grapevines cultivated using advanced trellis systems for improved sunlight exposure, stronger yields, and sweet-tasting grapes ideal for fresh consumption.",
       },
       {
-        img: "/products/tomato.jpg",
+        img: "/products/tomato-1.jpg",
         title: "Tomatoes",
         description:
           "Bright red, juicy tomatoes grown organically throughout the year — known for their superior flavor, high lycopene content, and freshness.",
@@ -133,12 +137,8 @@ export default function ProductsSection() {
 
   const sliderRef = useRef(null);
 
-  const [activeIndex, setActiveIndex] = useState(0);
-
   const settings = {
     arrows: false,
-    nextArrow: <NextArrow />,
-    prevArrow: <PrevArrow />,
     dots: false,
     infinite: true,
     autoplay: true,
@@ -151,7 +151,6 @@ export default function ProductsSection() {
       { breakpoint: 1024, settings: { slidesToShow: 2 } },
       { breakpoint: 640, settings: { slidesToShow: 1 } },
     ],
-    beforeChange: (_, next) => setActiveIndex(next),
   };
 
   return (
@@ -165,11 +164,11 @@ export default function ProductsSection() {
           // align="left"
         />
 
-        <Slider ref={sliderRef} {...settings}>
+        <Slider ref={sliderRef} {...settings} className="products-slider">
           {productsData.products.map((product, index) => (
             <motion.div
               key={index}
-              className="p-4"
+              className="h-full p-4"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -177,7 +176,7 @@ export default function ProductsSection() {
             >
               <div
                 className="group relative bg-white border border-border_color
-                rounded-2xl overflow-hidden
+                rounded-2xl overflow-hidden h-full flex flex-col
                 transition-all transform duration-700"
               >
                 <div className="overflow-hidden rounded-t-2xl">
@@ -188,7 +187,7 @@ export default function ProductsSection() {
                   />
                 </div>
 
-                <div className="p-6">
+                <div className="p-6 flex flex-1 flex-col">
                   <h3 className="text-xl font-semibold text-secondary mb-3 group-hover:text-primary transition-colors transform duration-500">
                     {product.title}
                   </h3>
@@ -197,7 +196,9 @@ export default function ProductsSection() {
                   </p>
 
                   {/* Accent Line */}
-                  <div className="mt-4 h-[2px] w-12 bg-gradient-to-r from-[#2e6b3f] to-[#c0a153] rounded-full group-hover:w-20 transition-all duration-500"></div>
+                  <div className="mt-auto pt-4">
+                    <div className="h-[2px] w-12 bg-gradient-to-r from-[#2e6b3f] to-[#c0a153] rounded-full group-hover:w-20 transition-all duration-500"></div>
+                  </div>
                 </div>
               </div>
             </motion.div>
