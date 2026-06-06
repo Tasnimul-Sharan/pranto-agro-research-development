@@ -1,15 +1,34 @@
 "use client";
-import Image from "next/image";
 import { FiMail, FiMapPin, FiPhoneCall } from "react-icons/fi";
 import { FaRegPaperPlane, FaSeedling } from "react-icons/fa";
 import { AiFillCheckCircle } from "react-icons/ai";
 import { FiXCircle } from "react-icons/fi";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 
-export default function ContactSection() {
-  const buttonRef = useRef(null);
+const contactDetails = [
+  {
+    icon: FiMapPin,
+    label: "Address",
+    content: "Horipur Village, Meghna Upazila, Comilla District, Bangladesh",
+  },
+  {
+    icon: FiPhoneCall,
+    label: "Phone",
+    content: "+88 01324-711849, +88 01324-711846",
+    subContent: "+88 01324-412968, +88 01318-202066",
+  },
+  {
+    icon: FiMail,
+    label: "Email",
+    content: "info@prantoardi.com",
+  },
+];
 
+const inputClass =
+  "w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 transition duration-300 placeholder:text-gray-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10";
+
+export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -63,75 +82,67 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="relative py-20 bg-primary/5">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-primary/5 to-white py-20">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+
+      <div className="custom-container relative mx-auto grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="flex flex-col justify-between rounded-lg bg-white h-full shadow-sm p-8"
+          className="relative flex h-full flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-[#234d2e] via-primary to-[#7b842f] p-8 text-white shadow-xl"
         >
-          <div>
-            <div className="flex items-center gap-2 border-2 border-primary text-primary w-max mb-4 px-5 py-2 rounded-full bg-white shadow-sm hover:shadow-md transition">
-              <span className="text-xl">
-                <FaSeedling className="text-primary" />
+          <div className="relative">
+            <div className="mb-5 flex items-center gap-3 text-Secound_primary">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15">
+                <FaSeedling className="text-lg" />
               </span>
-              <p className="uppercase tracking-[0.2em] text-sm font-semibold">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em]">
                 How to Visit
               </p>
             </div>
-            <h2 className="md:text-4xl text-3xl font-bold text-secondary mb-4 leading-snug">
-              Visit <span className="text-primary">Pranto Agro</span> <br /> or
-              contact us anytime
+
+            <h2 className="mb-5 text-3xl font-bold leading-tight text-white md:text-4xl">
+              Visit Pranto Agro or contact us anytime
             </h2>
-            <p className="text-gray-500 mb-10 max-w-md">
+
+            <p className="mb-10 max-w-md text-sm leading-7 text-white/80">
               We welcome visitors to our agro village in Meghna Upazila, Comilla
               District. You can reach us directly or book a visit online or at
               our Dhaka liaison office.
             </p>
           </div>
 
-          <div className="bg-primary/90 rounded-lg p-8 text-white relative overflow-hidden">
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="text-white bg-primary p-3 rounded-full text-xl">
-                  <FiMapPin />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Address</h4>
-                  <p className="text-sm opacity-90">
-                    Horipur Village, Meghna Upazila, Comilla District,
-                    Bangladesh
-                  </p>
-                </div>
-              </div>
+          <div className="relative space-y-4">
+            {contactDetails.map((item) => {
+              const Icon = item.icon;
 
-              <div className="flex items-start gap-4">
-                <div className="text-white bg-primary p-3 rounded-full text-xl">
-                  <FiPhoneCall />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Phone</h4>
-                  <p className="text-sm opacity-90">
-                    +88 01324-711849, +88 01324-711846
-                  </p>
-                  <p className="text-sm opacity-90">
-                    +88 01324-412968, +88 01318-202066
-                  </p>
-                </div>
-              </div>
+              return (
+                <div
+                  key={item.label}
+                  className="flex items-start gap-4 border-t border-white/15 pt-4"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-lg text-primary">
+                    <Icon />
+                  </span>
 
-              <div className="flex items-start gap-4">
-                <div className="text-white bg-primary p-3 rounded-full text-xl">
-                  <FiMail />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      {item.label}
+                    </h4>
+                    <p className="mt-1 text-sm leading-6 text-white/80">
+                      {item.content}
+                    </p>
+                    {item.subContent && (
+                      <p className="text-sm leading-6 text-white/80">
+                        {item.subContent}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold">Email</h4>
-                  <p className="text-sm opacity-90">info@prantoardi.com</p>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -140,81 +151,126 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
           viewport={{ once: true }}
-          className="bg-white border rounded-lg px-6 py-12 flex flex-col justify-between h-full shadow-sm"
+          className="flex h-full flex-col justify-between rounded-lg border border-gray-100 bg-white p-6 shadow-xl shadow-primary/10 md:p-8"
         >
+          <div className="mb-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+              Send a Message
+            </p>
+            <h3 className="mt-2 text-2xl font-bold text-secondary">
+              Tell us about your visit
+            </h3>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-gray-500">
+              Share your contact details and preferred message. Our team will
+              get back to you as soon as possible.
+            </p>
+          </div>
+
           <form
             onSubmit={handleSubmit}
-            className="space-y-6 flex-1 flex flex-col"
+            className="flex flex-1 flex-col space-y-5"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium mb-2">Name</label>
+                <label
+                  htmlFor="name"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                  Name
+                </label>
                 <input
+                  id="name"
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Full Name"
-                  className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none"
+                  className={inputClass}
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2">Phone</label>
+                <label
+                  htmlFor="phone"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                  Phone
+                </label>
                 <input
+                  id="phone"
                   type="text"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Phone Number"
-                  className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none"
+                  className={inputClass}
                   required
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2">
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-semibold text-gray-700"
+              >
                 Email address
               </label>
               <input
+                id="email"
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Email Address"
-                className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none"
+                className={inputClass}
                 required
               />
             </div>
-            <div className="flex-1 mb-4">
-              <label className="block text-sm font-medium mb-2">
-                Your message*
+            <div className="flex-1">
+              <label
+                htmlFor="message"
+                className="mb-2 block text-sm font-semibold text-gray-700"
+              >
+                Your message
               </label>
-              {/* <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Your Message"
-                rows={4}
-                className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none h-full min-h-[150px] resize-none"
-                required
-              /> */}
               <textarea
+                id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Your Message"
                 rows={4}
-                className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none h-full min-h-[150px] resize-none mb-5"
+                className={`${inputClass} h-full min-h-[170px] resize-none`}
                 required
               />
             </div>
 
+            {status === "success" && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700"
+              >
+                <AiFillCheckCircle className="h-5 w-5 shrink-0" />
+                <span>Your message has been sent successfully!</span>
+              </motion.div>
+            )}
+
+            {status === "error" && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700"
+              >
+                <FiXCircle className="h-5 w-5 shrink-0" />
+                <span>Oops! Something went wrong. Please try again.</span>
+              </motion.div>
+            )}
+
             <button
-              ref={buttonRef}
               type="submit"
               disabled={loading}
-              className="bg-primary hover:bg-primary/80 text-white font-semibold rounded-md px-6 py-3 w-full transition-all transform duration-500 flex items-center justify-center gap-2"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-500 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
             >
               <FaRegPaperPlane className="text-lg" />
               {loading ? "Sending..." : "Send Message"}
@@ -222,28 +278,6 @@ export default function ContactSection() {
           </form>
         </motion.div>
       </div>
-
-      {status === "success" && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mt-6 flex items-center gap-2 p-4 bg-green-100 border border-green-400 text-green-700 rounded-md transition-all max-w-2xl mx-auto"
-        >
-          <AiFillCheckCircle className="w-5 h-5" />
-          <span>Your message has been sent successfully!</span>
-        </motion.div>
-      )}
-
-      {status === "error" && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mt-6 flex items-center gap-2 p-4 bg-red-100 border border-red-400 text-red-700 rounded-md transition-all max-w-2xl mx-auto"
-        >
-          <FiXCircle className="w-5 h-5" />
-          <span>Oops! Something went wrong. Please try again.</span>
-        </motion.div>
-      )}
     </section>
   );
 }

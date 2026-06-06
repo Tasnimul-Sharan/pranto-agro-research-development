@@ -36,7 +36,7 @@ export default function GalleryPageSection() {
     { img: "/gallery/gallery15.jpeg", date: "29 Jan 2026" },
     { img: "/gallery/gallery16.jpg", date: "31 Jan 2026" },
     { img: "/gallery/gallery17.jpeg", date: "02 Feb 2026" },
-    { img: "/gallery/gallery18.jpeg", date: "04 Feb 2026" },
+    { img: "/gallery/gallery18.jpg", date: "04 Feb 2026" },
     { img: "/gallery/gallery19.jpeg", date: "06 Feb 2026" },
     { img: "/gallery/gallery20.jpeg", date: "08 Feb 2026" },
     { img: "/gallery/gallery21.jpeg", date: "10 Feb 2026" },

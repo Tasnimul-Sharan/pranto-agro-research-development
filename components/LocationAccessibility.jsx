@@ -14,7 +14,7 @@ const locationData = {
       id: 1,
       title: "Option One - Road:",
       description:
-        "Reach by bus to Omrakanda Bridge (Dhaka Meghna Route). Our boat will receive you to reach the destination.",
+        "From Gulistan Stadium, take a bus to Meghna Ghat or Omrakanda Bridge. From there, our boat will receive you to reach the destination.",
       icon: FaRoad,
     },
     {

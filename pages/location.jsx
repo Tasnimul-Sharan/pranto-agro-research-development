@@ -1,9 +1,7 @@
 "use client";
-import ContactSection from "@/components/ContactSection";
 import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
 import EventMap from "@/components/EventMap";
-import Navbar from "@/components/Navbar";
 import LocationInfo from "@/components/LocationAccessibility";
 import nextI18nextConfig from "@/next-i18next.config.cjs";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -37,7 +35,6 @@ export default function Location() {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
       </Head>
-      {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
           title: "Our Location",
