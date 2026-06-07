@@ -126,7 +126,7 @@ export default function Navbar() {
             </div>
             <div className="flex items-center gap-2">
               <FaEnvelope />
-              <span>prantoardi@gmail.com</span>
+              <span>prantoagrobd@gmail.com</span>
             </div>
             <div className="flex items-center gap-2">
               <FaClock />

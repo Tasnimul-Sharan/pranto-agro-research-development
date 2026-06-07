@@ -42,7 +42,7 @@ export default function ProductsPageSection() {
           "High-quality grapevines cultivated using advanced trellis systems for improved sunlight exposure, stronger yields, and sweet-tasting grapes ideal for fresh consumption.",
       },
       {
-        img: "/products/tomato.jpg",
+        img: "/products/tomato-1.jpg",
         title: "Tomatoes",
         description:
           "Bright red, juicy tomatoes grown organically throughout the year — known for their superior flavor, high lycopene content, and freshness.",

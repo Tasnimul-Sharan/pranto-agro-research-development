@@ -44,8 +44,11 @@ export default function GalleryPageSection() {
     { img: "/gallery/gallery23.png", date: "13 Feb 2026" },
     { img: "/gallery/gallery24.png", date: "14 Feb 2026" },
     { img: "/gallery/gallery25.png", date: "15 Feb 2026" },
+    { img: "/gallery/research-1.jpg", date: "25 Feb 2026" },
+    { img: "/gallery/research-2.jpg", date: "25 Feb 2026" },
 
     // Farming Images
+    { img: "/categories/features/farming1.jpg", date: "13 Feb 2026" },
     { img: "/categories/features/farming2.jpg", date: "14 Feb 2026" },
     { img: "/categories/features/farming3.jpg", date: "16 Feb 2026" },
     { img: "/categories/features/farming4.jpg", date: "18 Feb 2026" },

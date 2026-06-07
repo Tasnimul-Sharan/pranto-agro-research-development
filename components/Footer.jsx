@@ -42,7 +42,7 @@ export default function Footer() {
               <div className="bg-white p-3 rounded-full">
                 <IoMail className="text-primary text-xl" />
               </div>
-              <span>prantoardi@gmail.com</span>
+              <span>prantoagrobd@gmail.com</span>
             </div>
           </div>
         </div>

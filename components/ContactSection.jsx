@@ -28,6 +28,8 @@ const contactDetails = [
 const inputClass =
   "w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 transition duration-300 placeholder:text-gray-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10";
 
+const WEB3FORMS_ACCESS_KEY = "0bd796bc-7d59-419f-b574-9f6fc5bdf102";
+
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
@@ -51,18 +53,15 @@ export default function ContactSection() {
     setStatus(null);
 
     try {
-      const form = new FormData();
-      Object.entries(formData).forEach(([key, value]) =>
-        form.append(key, value),
-      );
+      const form = new FormData(e.currentTarget);
 
-      const res = await fetch("https://formspree.io/f/xpwlnqjv", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { Accept: "application/json" },
         body: form,
       });
+      const result = await res.json();
 
-      if (res.ok) {
+      if (res.ok && result.success) {
         setStatus("success");
         setFormData({
           name: "",
@@ -71,7 +70,7 @@ export default function ContactSection() {
           message: "",
         });
       } else {
-        throw new Error("Submission failed");
+        throw new Error(result.message || "Submission failed");
       }
     } catch (err) {
       setStatus("error");
@@ -168,8 +167,19 @@ export default function ContactSection() {
 
           <form
             onSubmit={handleSubmit}
-            className="flex flex-1 flex-col space-y-5"
+            className="flex flex-1 flex-col gap-5"
           >
+            <input
+              type="hidden"
+              name="access_key"
+              value={WEB3FORMS_ACCESS_KEY}
+            />
+            <input
+              type="hidden"
+              name="subject"
+              value="New contact message from Pranto Agro website"
+            />
+
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
                 <label
@@ -226,7 +236,7 @@ export default function ContactSection() {
                 required
               />
             </div>
-            <div className="flex-1">
+            <div>
               <label
                 htmlFor="message"
                 className="mb-2 block text-sm font-semibold text-gray-700"
@@ -240,10 +250,19 @@ export default function ContactSection() {
                 onChange={handleChange}
                 placeholder="Your Message"
                 rows={4}
-                className={`${inputClass} h-full min-h-[170px] resize-none`}
+                className={`${inputClass} min-h-[170px] resize-none`}
                 required
               />
             </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-500 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              <FaRegPaperPlane className="text-lg" />
+              {loading ? "Sending..." : "Send Message"}
+            </button>
 
             {status === "success" && (
               <motion.div
@@ -252,7 +271,10 @@ export default function ContactSection() {
                 className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700"
               >
                 <AiFillCheckCircle className="h-5 w-5 shrink-0" />
-                <span>Your message has been sent successfully!</span>
+                <span>
+                  Thank you. Your message has been received, and our team will
+                  contact you shortly.
+                </span>
               </motion.div>
             )}
 
@@ -263,18 +285,12 @@ export default function ContactSection() {
                 className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700"
               >
                 <FiXCircle className="h-5 w-5 shrink-0" />
-                <span>Oops! Something went wrong. Please try again.</span>
+                <span>
+                  We could not submit your message right now. Please try again
+                  or contact us directly.
+                </span>
               </motion.div>
             )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-500 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
-            >
-              <FaRegPaperPlane className="text-lg" />
-              {loading ? "Sending..." : "Send Message"}
-            </button>
           </form>
         </motion.div>
       </div>
