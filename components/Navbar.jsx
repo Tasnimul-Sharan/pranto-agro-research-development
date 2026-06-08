@@ -69,6 +69,7 @@ const categories = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [showTopbar, setShowTopbar] = useState(true);
+  const [showCategory, setShowCategory] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setShowTopbar(window.scrollY <= 20);
@@ -114,22 +115,29 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full">
       <div
-        className={`bg-primary text-white transition-all duration-500 overflow-hidden ${
+        className={`hidden md:block bg-primary text-white transition-all duration-500 overflow-hidden ${
           showTopbar ? "max-h-16 py-4" : "max-h-0 py-0"
         }`}
       >
         <div className="custom-container mx-auto flex items-center justify-between text-sm font-medium">
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2">
-              <FaPhoneAlt />
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/20 transition-all duration-300 hover:scale-110 hover:bg-white/25">
+                <FaPhoneAlt className="text-sm" />
+              </span>
               <span>+88 01318 252029</span>
             </div>
-            <div className="flex items-center gap-2">
-              <FaEnvelope />
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/20 transition-all duration-300 hover:scale-110 hover:bg-white/25">
+                <FaEnvelope className="text-sm" />
+              </span>
               <span>prantoagrobd@gmail.com</span>
             </div>
-            <div className="flex items-center gap-2">
-              <FaClock />
+
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/20 transition-all duration-300 hover:scale-110 hover:bg-white/25">
+                <FaClock className="text-sm" />
+              </span>
               <span>{navbarData.hours}</span>
             </div>
           </div>
@@ -248,6 +256,15 @@ export default function Navbar() {
             ))}
           </ul>
 
+          <div className="hidden md:block">
+            <Link
+              href="/book-now"
+              className="rounded-lg bg-primary px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-primary/90 hover:shadow-lg"
+            >
+              Book Now
+            </Link>
+          </div>
+
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden text-2xl text-primary"
@@ -256,7 +273,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {open && (
+        {/* {open && (
           <ul className="md:hidden bg-white border-t px-6 py-4 space-y-3 font-medium">
             {links.map((link) => (
               <li key={link.name}>
@@ -284,8 +301,268 @@ export default function Navbar() {
                 )}
               </li>
             ))}
+            <li className="pt-3">
+              <Link
+                href="/book-now"
+                onClick={() => setOpen(false)}
+                className="block rounded-lg bg-primary px-4 py-3 text-center font-semibold text-white"
+              >
+                Book Now
+              </Link>
+            </li>
+            <div className="mt-5 border-t pt-5 space-y-3 text-sm text-gray-600">
+              <div className="flex items-center gap-2">
+                <FaPhoneAlt className="text-primary" />
+                <span>+88 01318 252029</span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <FaEnvelope className="text-primary" />
+                <span>prantoagrobd@gmail.com</span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <FaClock className="text-primary" />
+                <span>{navbarData.hours}</span>
+              </div>
+
+              <select
+                className="w-full rounded-md border p-2 text-sm"
+                onChange={(e) => {
+                  const selectedLang = e.target.value;
+                  if (!selectedLang) return;
+
+                  const combo = document.querySelector(".goog-te-combo");
+
+                  if (combo) {
+                    combo.value = selectedLang;
+                    combo.dispatchEvent(new Event("change"));
+                  }
+                }}
+              >
+                <option value="">Language</option>
+                <option value="en">English</option>
+                <option value="bn">Bangla</option>
+              </select>
+
+              <div className="flex items-center justify-center gap-4 pt-2 text-lg">
+                <a
+                  href="https://www.facebook.com/PrantoAgroRDI/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:scale-110 transition"
+                >
+                  <FaFacebookF />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/pranto_ardi/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:scale-110 transition"
+                >
+                  <FaInstagram />
+                </a>
+
+                <a
+                  href="https://www.youtube.com/@PrantoARDI-BD"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:scale-110 transition"
+                >
+                  <FaYoutube />
+                </a>
+              </div>
+            </div>
           </ul>
-        )}
+        )} */}
+        <>
+          {/* Backdrop */}
+          <div
+            onClick={() => setOpen(false)}
+            className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-all duration-500 ${
+              open ? "opacity-100 visible" : "opacity-0 invisible"
+            }`}
+          />
+
+          {/* Drawer */}
+          <div
+            className={`fixed top-0 right-0 z-50 h-screen w-[85%] max-w-[380px] bg-white shadow-2xl transition-all duration-500 ease-out ${
+              open ? "translate-x-0" : "translate-x-full"
+            }`}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between border-b px-4 py-1">
+              <Image src="/logo/logo.png" alt="Logo" width={80} height={80} />
+
+              <button
+                onClick={() => setOpen(false)}
+                className="rounded-full bg-gray-100 p-2 text-xl text-primary"
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            {/* Menu */}
+            <div className="h-[calc(100vh-90px)] overflow-y-auto px-6 py-5">
+              <div className="space-y-2">
+                <Link
+                  href="/"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
+                >
+                  Home
+                </Link>
+
+                <Link
+                  href="/about"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
+                >
+                  About Us
+                </Link>
+
+                {/* Category Accordion */}
+                <div className="overflow-hidden rounded-xl border">
+                  <button
+                    onClick={() => setShowCategory(!showCategory)}
+                    className="flex w-full items-center justify-between px-4 py-3 font-medium"
+                  >
+                    Category
+                    <FaChevronDown
+                      className={`transition duration-300 ${
+                        showCategory ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <div
+                    className={`overflow-hidden transition-all duration-500 ${
+                      showCategory ? "max-h-[500px]" : "max-h-0"
+                    }`}
+                  >
+                    <div className="space-y-1 p-3">
+                      {categories.map((category) => {
+                        const Icon = category.icon;
+
+                        return (
+                          <Link
+                            key={category.slug}
+                            href={`/category/${category.slug}`}
+                            onClick={() => setOpen(false)}
+                            className="flex items-center gap-3 rounded-lg p-3 text-sm transition hover:bg-primary/10"
+                          >
+                            <Icon className="text-primary" />
+                            {category.title}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <Link
+                  href="/products"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
+                >
+                  Products
+                </Link>
+
+                <Link
+                  href="/gallery"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
+                >
+                  Gallery
+                </Link>
+
+                <Link
+                  href="/location"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
+                >
+                  Location
+                </Link>
+
+                <Link
+                  href="/contact"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
+                >
+                  Contact Us
+                </Link>
+              </div>
+
+              {/* CTA */}
+              <Link
+                href="/book-now"
+                onClick={() => setOpen(false)}
+                className="mt-6 block rounded-lg bg-primary py-4 text-center font-semibold text-white shadow-xl transition hover:scale-[1.02]"
+              >
+                Book Now
+              </Link>
+
+              {/* Contact Card */}
+              <div className="mt-6 rounded-3xl bg-gradient-to-br from-primary to-green-700 p-5 text-white shadow-2xl">
+                <h3 className="mb-4 text-lg font-bold">Contact Information</h3>
+
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <FaPhoneAlt />
+                    <span>+88 01318 252029</span>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <FaEnvelope />
+                    <span>prantoagrobd@gmail.com</span>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <FaClock />
+                    <span>Mon - Fri: 9:00 - 19:00</span>
+                  </div>
+                </div>
+
+                <select className="mt-4 w-full rounded-xl border-0 bg-white/20 p-3 text-white outline-none">
+                  <option className="text-black">Language</option>
+                  <option value="en" className="text-black">
+                    English
+                  </option>
+                  <option value="bn" className="text-black">
+                    Bangla
+                  </option>
+                </select>
+
+                <div className="mt-5 flex justify-center gap-5 text-xl">
+                  <a
+                    href="https://www.facebook.com/PrantoAgroRDI/"
+                    target="_blank"
+                    className="transition hover:scale-125"
+                  >
+                    <FaFacebookF />
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/pranto_ardi/"
+                    target="_blank"
+                    className="transition hover:scale-125"
+                  >
+                    <FaInstagram />
+                  </a>
+
+                  <a
+                    href="https://www.youtube.com/@PrantoARDI-BD"
+                    target="_blank"
+                    className="transition hover:scale-125"
+                  >
+                    <FaYoutube />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
       </nav>
 
       <div id="google_translate_element" style={{ display: "none" }} />

@@ -18,7 +18,7 @@ const sliderData = [
     description:
       "Located in the heart of the Meghna River delta, Pranto Agro combines sustainable farming, research, and agro-tourism — offering visitors a unique opportunity to learn, explore, and experience rural innovation.",
     primaryButton: { text: "Learn More", link: "/about" },
-    secondaryButton: { text: "Visit Us", link: "/contact" },
+    secondaryButton: { text: "Contact Us", link: "/contact" },
   },
   {
     image: "/slider/agro2.jpg",
@@ -36,7 +36,7 @@ const sliderData = [
     description:
       "We follow eco-friendly practices — organic composting, solar energy, rainwater harvesting, and biocontrol pest management — creating a sanctuary for both people and wildlife.",
     primaryButton: { text: "See Products", link: "/products" },
-    secondaryButton: { text: "Contact Us", link: "/contact" },
+    secondaryButton: { text: "Book Now", link: "/book-now" },
   },
 ];
 
