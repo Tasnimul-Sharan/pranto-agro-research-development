@@ -23,10 +23,12 @@ const productOptions = [
   {
     name: "Mango",
     variants: [
-      "Himsagar mango",
-      "Amrapali mango",
-      //   "Langra mango",
-      //   "Fazli mango",
+      "Himsagar (120 BDT/kg)",
+      "Amrapali (80 BDT/kg)",
+      "Alphonso (100 BDT/kg)",
+      "BARI (100 BDT/kg)",
+      "Miyazaki (150 BDT/kg)",
+      "Deshi Sweet (60 BDT/kg)",
     ],
   },
   { name: "Rock Melon (Cantaloupe)" },
