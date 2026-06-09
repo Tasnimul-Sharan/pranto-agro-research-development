@@ -132,6 +132,12 @@ export default function ProductsSection() {
         description:
           "Sweet and tangy kul boroi fruits cultivated using eco-friendly practices — rich in vitamins and antioxidants, perfect for fresh eating and traditional remedies.",
       },
+      {
+        img: "/products/yellow-water-melon.jpg",
+        title: "Yellow Watermelon",
+        description:
+          "Sweet and juicy yellow watermelons cultivated using advanced irrigation techniques — ensuring optimal sweetness, high water content, and a refreshing taste for hot climates.",
+      },
     ],
   };
 

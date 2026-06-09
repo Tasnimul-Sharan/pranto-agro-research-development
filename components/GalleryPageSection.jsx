@@ -44,6 +44,11 @@ export default function GalleryPageSection() {
     { img: "/gallery/gallery23.png", date: "13 Feb 2026" },
     { img: "/gallery/gallery24.png", date: "14 Feb 2026" },
     { img: "/gallery/gallery25.png", date: "15 Feb 2026" },
+    { img: "/gallery/gallery26.jpg", date: "15 Feb 2026" },
+    { img: "/gallery/gallery27.jpg", date: "15 Feb 2026" },
+    { img: "/gallery/gallery28.jpg", date: "15 Feb 2026" },
+    { img: "/gallery/gallery29.jpg", date: "15 Feb 2026" },
+    { img: "/gallery/gallery30.jpg", date: "15 Feb 2026" },
     { img: "/gallery/research-1.jpg", date: "25 Feb 2026" },
     { img: "/gallery/research-2.jpg", date: "25 Feb 2026" },
 
@@ -54,8 +59,12 @@ export default function GalleryPageSection() {
     { img: "/categories/features/farming4.jpg", date: "18 Feb 2026" },
 
     // Tour Images
+    { img: "/categories/features/tour1.jpg", date: "20 Feb 2026" },
+    { img: "/categories/features/tour2.jpg", date: "20 Feb 2026" },
     { img: "/categories/features/tour5.jpg", date: "20 Feb 2026" },
     { img: "/categories/features/tour6.jpg", date: "22 Feb 2026" },
+    { img: "/gallery/tent-view-1.jpg", date: "25 Feb 2026" },
+    { img: "/gallery/tent-view-2.jpg", date: "25 Feb 2026" },
   ];
 
   const subtitle = "Our Works";
