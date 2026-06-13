@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   FaFacebookF,
   FaInstagram,
@@ -100,22 +101,25 @@ export default function Footer() {
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Useful Link
             </h3>
+
             <ul className="space-y-2 text-base text-gray-700">
               {[
-                "Home",
-                "Services",
-                "About Us",
-                "Gallery",
-                "Blogs",
-                "Contact Us",
+                { name: "Home", href: "/" },
+                { name: "Services", href: "/services" },
+                { name: "About Us", href: "/about" },
+                { name: "Gallery", href: "/gallery" },
+                // { name: "Blogs", href: "/blogs" },
+                { name: "Contact Us", href: "/contact" },
               ].map((item, index) => (
-                <li
-                  key={index}
-                  className="relative group cursor-pointer text-gray-700 hover:text-primary transition w-fit"
-                >
-                  {item}
-                  {/* Underline animation */}
-                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-primary transition-all duration-500 group-hover:w-full"></span>
+                <li key={index} className="w-fit">
+                  <Link
+                    href={item.href}
+                    className="relative group text-gray-700 hover:text-primary transition w-fit inline-block"
+                  >
+                    {item.name}
+
+                    <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-primary transition-all duration-500 group-hover:w-full"></span>
+                  </Link>
                 </li>
               ))}
             </ul>

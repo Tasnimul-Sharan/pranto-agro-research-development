@@ -1,7 +1,5 @@
 import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
 import ProductsPageSection from "@/components/ProductsPageSection";
 import PreOrderSection from "@/components/PreOrderSection";
 
@@ -36,23 +34,16 @@ export default function ProductsPage() {
         <meta name="twitter:image" content={meta.image} />
       </Head>
 
-      {/* <Navbar hasBackground={true} /> */}
       <HeroSection
         hero={{
           title: "Our Products",
           backgroundImage: "/products/products-bg.jpg",
         }}
       />
+      
       <ProductsPageSection />
       <PreOrderSection />
     </div>
   );
 }
 
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
-}

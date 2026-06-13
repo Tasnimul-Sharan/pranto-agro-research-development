@@ -4,8 +4,6 @@ import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
 import EventMap from "@/components/EventMap";
 import Navbar from "@/components/Navbar";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
 import BookNowSection from "@/components/BookNowSection";
 export default function BookNowPage() {
   const meta = {
@@ -48,10 +46,3 @@ export default function BookNowPage() {
   );
 }
 
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
-}

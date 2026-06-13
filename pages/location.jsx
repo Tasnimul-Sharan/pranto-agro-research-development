@@ -3,8 +3,6 @@ import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
 import EventMap from "@/components/EventMap";
 import LocationInfo from "@/components/LocationAccessibility";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 export default function Location() {
   const meta = {
     title: "Location | Pranto Agro Research & Development Initiatives",
@@ -47,10 +45,3 @@ export default function Location() {
   );
 }
 
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
-}

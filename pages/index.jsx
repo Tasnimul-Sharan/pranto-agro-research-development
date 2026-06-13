@@ -8,8 +8,6 @@ import FutureGoals from "@/components/FutureGoals";
 import LandingPage from "@/components/LandingPage";
 import ProductsSection from "@/components/ProductsSection";
 import Gallery from "@/components/Gallery";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
 import DocumentaryVideo from "@/components/DocumentaryVideo";
 import AgroInnovationVideo from "@/components/AgroInnovationVideo";
 import AvailableVegetables from "@/components/AvailableVegetables";
@@ -63,10 +61,3 @@ export default function HomePage() {
   );
 }
 
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
-}

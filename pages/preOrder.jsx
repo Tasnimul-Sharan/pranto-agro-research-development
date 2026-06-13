@@ -1,12 +1,6 @@
 "use client";
-import ContactSection from "@/components/ContactSection";
 import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
-import EventMap from "@/components/EventMap";
-import Navbar from "@/components/Navbar";
-import LocationInfo from "@/components/LocationAccessibility";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import PreOrderSection from "@/components/PreOrderSection";
 export default function PreOrderPage() {
   const meta = {
@@ -49,10 +43,3 @@ export default function PreOrderPage() {
   );
 }
 
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
-}

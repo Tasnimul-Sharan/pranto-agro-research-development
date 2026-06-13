@@ -44,10 +44,3 @@ export default function CategoryPage() {
   );
 }
 
-// export async function getStaticProps({ locale }) {
-//   return {
-//     props: {
-//       ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-//     },
-//   };
-// }

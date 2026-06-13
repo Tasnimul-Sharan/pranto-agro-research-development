@@ -3,8 +3,6 @@ import HeroSection from "@/components/HeroSection";
 import Head from "next/head";
 import FAQ from "@/components/FAQ";
 import VisionMission from "@/components/VisionMission";
-import nextI18nextConfig from "@/next-i18next.config.cjs";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import TargetAudience from "@/components/TargetAudience";
 import FutureGoals from "@/components/FutureGoals";
 import HowToVisit from "@/components/HowToVisit";
@@ -87,7 +85,7 @@ export default function AboutPage() {
       {
         question: "How can visitors contact or book a visit?",
         answer:
-          "📍 Address: Horipur Village, Meghna Upazila, Comilla District, Bangladesh\n📞 +88 01318 252029\n📧 info@prantoagro.com\n🌐 www.prantoagro.com\nBookings can be made online, by phone, or at the Dhaka liaison office.",
+          "📍 Address: Horipur Village, Meghna Upazila, Comilla District, Bangladesh\n📞 +88 01318 252029\n📧 info@prantoardi.com\n🌐 www.prantoagro.com\nBookings can be made online, by phone, or at the Dhaka liaison office.",
       },
       {
         question: "What are Pranto Agro’s future goals?",
@@ -130,12 +128,4 @@ export default function AboutPage() {
       <ConclusionSection />
     </div>
   );
-}
-
-export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"], nextI18nextConfig)),
-    },
-  };
 }
