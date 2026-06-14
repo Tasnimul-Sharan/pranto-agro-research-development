@@ -117,7 +117,7 @@ Mission: Deliver exceptional wellness services, support, joy, independence, dign
 📍 Correspondence: Printers’ Building, 5 RAJUK Avenue, Dilkusha, Dhaka  
 📞 Phone: +880 1313775333  
 📧 Email: info@anondobari.com 
-🌐 Website: https://www.anondobari.com/ 
+🌐 Website: https://www.prantoardi.com/ 
 
 If you don’t find the answer in the above content, reply: 
 "Sorry, I don’t have information on this topic."
@@ -140,7 +140,7 @@ If you don’t find the answer in the above content, reply:
             { role: "user", content: message },
           ],
         }),
-      }
+      },
     );
 
     const data = await response.json();

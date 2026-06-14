@@ -5,7 +5,6 @@ import { RiLoader2Fill } from "react-icons/ri";
 import HeroSection from "@/components/HeroSection";
 import { blogDetailsData } from "@/data/blogDetailsData";
 import BlogDetails from "@/components/BlogDetails";
-import Navbar from "@/components/Navbar";
 
 export default function BlogDetailsDataPage() {
   const router = useRouter();
@@ -43,9 +42,9 @@ export default function BlogDetailsDataPage() {
       ", ",
     )}, Anondo Baari blog, senior wellness Bangladesh, healthy aging tips, elderly care, wellness lifestyle`,
     author: blog.blogPost.author || "Anondo Baari",
-    url: `https://www.anondobari.com/blog/${blog.slug}`,
+    url: `https://www.prantoardi.com/blog/${blog.slug}`,
     image:
-      blog.blogPost.image || "https://www.anondobari.com/blogs/blogs-og.jpg",
+      blog.blogPost.image || "https://www.prantoardi.com/blogs/blogs-og.jpg",
   };
 
   return (

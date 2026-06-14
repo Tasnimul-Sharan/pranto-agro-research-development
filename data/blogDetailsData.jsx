@@ -1,13 +1,35 @@
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
+const socialIcons = [
+  {
+    icon: FaFacebookF,
+    link: (url) =>
+      `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+  },
+  {
+    icon: FaXTwitter,
+    link: (url, title) =>
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(
+        url,
+      )}&text=${encodeURIComponent(title)}`,
+  },
+  {
+    icon: FaLinkedinIn,
+    link: (url, title) =>
+      `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
+        url,
+      )}&title=${encodeURIComponent(title)}`,
+  },
+];
+
 export const blogDetailsData = {
   meta: {
     title: "Blogs | Pranto Agro Research & Development Initiatives",
     description:
-      "Explore Pranto Agro’s insightful blogs on sustainable farming, aquaculture, agro-tourism, research, and eco-friendly living in Bangladesh.",
+      "Explore Pranto Agro’s detailed blogs on sustainable agro-tourism, high-value farming, fisheries, aquaculture, research, education, agro-museum, and eco-friendly rural experiences in Bangladesh.",
     keywords:
-      "Pranto Agro, agro-tourism Bangladesh, sustainable farming, fisheries, research agriculture, eco-friendly tourism, organic farming, high-value crops",
+      "Pranto Agro, Pranto Agro Research and Development Initiatives, agro-tourism Bangladesh, Meghna River agro tourism, sustainable farming, fisheries Bangladesh, aquaculture, high-value crops, rock melon, honeydew melon, grapevines, agro museum, eco tourism Bangladesh, organic farming, agricultural research Bangladesh",
     author: "Pranto Agro",
     url: "https://www.prantoardi.com/blogs",
     image: "https://www.prantoardi.com/blogs/blogs-og.jpg",
@@ -17,447 +39,370 @@ export const blogDetailsData = {
     {
       slug: "sustainable-agro-tourism-bangladesh",
       blogPost: {
-        title: "A New Era of Sustainable Agro-Tourism in Bangladesh",
+        title: "Pranto Agro: A New Destination for Sustainable Agro-Tourism",
         image: "/blogs/overview/overview-1.jpg",
         author: "Pranto Agro Editorial Team",
         date: "01 AUGUST, 2025",
         description:
-          "Pranto Agro stands as a pioneering agricultural hub where sustainability meets experience. Nestled within the Meghna River delta, it integrates high-value farming, eco-friendly tourism, and educational initiatives into one visionary destination.",
+          "Pranto Agro Research and Development Initiatives is a pioneering agricultural and fisheries project located in the heart of the Meghna River delta. Nestled between two branches of the river on an island in Horipur village, Meghna Upazila, Comilla District, Bangladesh, the project brings together sustainable farming, scientific research, inland fisheries, education, and experiential agro-tourism in one naturally beautiful destination.",
         checklist: [
-          "Combines agriculture, aquaculture, and tourism under one roof.",
-          "Promotes eco-conscious living and community engagement.",
-          "Offers hands-on experiences in farming and research.",
+          "Located on an island within the Meghna River system in Horipur village, Meghna Upazila, Comilla District.",
+          "Combines sustainable agriculture, inland fisheries, scientific research, education, and agro-tourism.",
+          "Offers visitors a memorable journey through both road and river transport.",
+          "Creates hands-on experiences in farming, aquaculture, rural hospitality, and nature exploration.",
         ],
         subImages: [
           "/blogs/overview/overview-2.jpg",
           "/blogs/overview/overview-3.jpg",
         ],
         quote:
-          "Sustainability is not a choice—it’s the foundation of a better tomorrow.",
-        postTags: ["Agro-Tourism", "Sustainability", "Innovation"],
+          "Come for the crops, stay for the experience, and leave with inspiration.",
+        postTags: ["Agro-Tourism", "Sustainability", "Meghna River"],
+        contentSections: [
+          {
+            heading: "Introduction",
+            paragraphs: [
+              "Pranto Agro Research and Development Initiatives is more than a farm. It is a visionary agro-tourism park where agriculture, fisheries, scientific research, education, and rural hospitality work together as one complete ecosystem.",
+              "Located in the heart of the Meghna River delta, the project sits on an island in Horipur village, Meghna Upazila, Comilla District. This location gives visitors a rare opportunity to experience farming, river life, inland fisheries, and nature-based tourism in one destination.",
+              "Surrounded by pristine natural beauty and nourished by the life-giving waters of the Meghna, Pranto Agro offers visitors the chance to witness, learn from, and participate in advanced farming practices, high-value crop cultivation, and sustainable fish production.",
+            ],
+          },
+          {
+            heading: "A Unique Visitor Journey",
+            paragraphs: [
+              "The visitor experience begins before reaching the farm. Guests first travel by road to the Meghna ghat and then continue their journey by speedboat or launch across the river.",
+              "This combination of road and river transport adds adventure, excitement, and visual beauty to the overall experience. The river journey introduces visitors to the natural charm of the Meghna before they arrive at the agro-tourism park.",
+            ],
+          },
+        ],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
+
     {
       slug: "vision-mission-pranto-agro",
       blogPost: {
-        title:
-          "Pranto Agro’s Vision: Blending Research, Education & Eco-Tourism",
+        title: "Our Vision: Research, Education & Eco-Friendly Agro-Tourism",
         image: "/blogs/vision/vision-1.jpg",
         author: "Pranto Agro Management",
         date: "05 AUGUST, 2025",
         description:
-          "Our mission is to promote high-value farming, support young researchers, and create immersive agro-tourism experiences that reconnect people with nature.",
+          "The vision of Pranto Agro is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education, rooted in high-value farming and biodiversity conservation. The project is designed to promote modern agriculture, support young researchers and farmers, offer meaningful agro-tourism experiences, and preserve Bangladesh’s agricultural heritage.",
         checklist: [
-          "Fosters a culture of scientific farming and research.",
-          "Supports students and future agricultural leaders.",
-          "Promotes eco-friendly tourism and biodiversity conservation.",
+          "Aims to become a national center for sustainable agro-tourism, research, and education.",
+          "Promotes high-value agriculture and fisheries through practical demonstration.",
+          "Supports agricultural students, young researchers, scientists, and future farmers.",
+          "Preserves and showcases Bangladesh’s agricultural heritage through learning and experience.",
         ],
         subImages: ["/blogs/vision/vision-2.jpg", "/blogs/vision/vision-3.jpg"],
         quote:
-          "Our vision is rooted in the soil, but our mission reaches the skies.",
-        postTags: ["Vision", "Education", "Research"],
+          "Our vision is rooted in the soil, guided by research, and inspired by the future.",
+        postTags: ["Vision", "Mission", "Research"],
+        contentSections: [
+          {
+            heading: "Vision",
+            paragraphs: [
+              "Pranto Agro’s vision is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education. This vision is rooted in high-value farming, biodiversity conservation, and responsible rural development.",
+              "The project is not designed only as a commercial farm. It is planned as a living educational destination where visitors, students, researchers, and farmers can understand the value of modern agriculture through direct experience.",
+            ],
+          },
+          {
+            heading: "Mission",
+            paragraphs: [
+              "The mission of Pranto Agro is to promote high-value agriculture and fisheries through research and demonstration. The project provides a practical platform where farming methods, fisheries systems, and sustainable technologies can be observed and tested.",
+              "Another major mission is to support the next generation of scientists and farmers. Pranto Agro encourages agricultural students, research teams, and young professionals to work with real land, crops, fisheries ponds, and rural production systems.",
+              "The project also aims to offer agro-tourism experiences that connect people to the land. Visitors can stay at the farm, enjoy traditional food, participate in activities, explore nature, and learn how agriculture shapes life and livelihood.",
+            ],
+          },
+        ],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
+
     {
       slug: "high-value-farming-pranto-agro",
       blogPost: {
-        title: "High-Value Farming: From Rock Melons to Grapevines",
-        image: "/blogs/farming/farming-1.jpg",
+        title: "High-Value Farming: Modern Cultivation for Future Agriculture",
+        image:  "/categories/features/farming1.jpg",
         author: "Pranto Agro Research Division",
         date: "10 AUGUST, 2025",
         description:
-          "Pranto Agro cultivates a diverse range of high-value crops including rock melon, capsicum, squash, and grapes using modern techniques like drip irrigation and greenhouse farming.",
+          "Pranto Agro is built on agricultural innovation and high-yield cultivation practices. The farm focuses on high-value foreign crops such as rock melon, honeydew melon, capsicum, squash, and commercial grapevines, along with year-round tomatoes, green chilies, and fruit orchards including mango, guava, papaya, lemon, and kul boroi.",
         checklist: [
-          "Implements controlled-environment agriculture for year-round yield.",
-          "Focuses on premium crops like rock melon and grapes.",
-          "Uses bio-organic soil and sustainable irrigation systems.",
+          "Cultivates rock melon, honeydew melon, capsicum, squash, and commercial grapevines.",
+          "Maintains year-round production of tomatoes and green chilies.",
+          "Develops fruit orchards with mango, guava, papaya, lemon, and kul boroi.",
+          "Uses greenhouse farming, drip irrigation, controlled environment agriculture, and bio-organic soil treatment.",
         ],
         subImages: [
-          "/blogs/farming/farming-2.jpg",
-          "/blogs/farming/farming-3.jpg",
+          "/categories/features/farming2.jpg",
+          "/categories/features/farming3.jpg",
         ],
-        quote: "Healthy soil grows not just crops—but the future of a nation.",
-        postTags: ["Farming", "Innovation", "Sustainability"],
+        quote:
+          "Healthy soil, smart irrigation, and scientific cultivation create the foundation of future farming.",
+        postTags: ["High-Value Crops", "Greenhouse", "Modern Farming"],
+        contentSections: [
+          {
+            heading: "Agricultural Excellence",
+            paragraphs: [
+              "Agricultural excellence is one of the strongest foundations of Pranto Agro. The project focuses on high-value crops that have strong commercial potential and educational value.",
+              "Major crops include rock melon, also known as cantaloupe, honeydew melon, capsicum or bell peppers, squash including zucchini and other varieties, and commercial grapevines of multiple varieties.",
+              "These crops are selected to demonstrate how modern cultivation systems can improve quality, productivity, and market potential while creating learning opportunities for students, farmers, and visitors.",
+            ],
+          },
+          {
+            heading: "Year-Round Farming",
+            paragraphs: [
+              "Pranto Agro also practices year-round cultivation of tomatoes and green chilies. This continuous farming system creates regular production, practical training opportunities, and better land utilization.",
+              "The project also includes fruit orchards such as mango, guava, papaya, lemon, and kul boroi. These orchards create seasonal diversity, improve visitor experience, and support biodiversity within the farm ecosystem.",
+            ],
+          },
+          {
+            heading: "Modern Farming Systems",
+            paragraphs: [
+              "The farming operations are strategically designed to enable multiple harvests per year through controlled environment agriculture, greenhouses, drip irrigation systems, and bio-organic soil treatment.",
+              "This approach helps improve water efficiency, soil quality, crop health, and production consistency while reducing unnecessary chemical dependency.",
+            ],
+          },
+        ],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
+
     {
       slug: "sustainable-aquaculture-pranto-agro",
       blogPost: {
-        title: "Inside Our Fisheries: Sustainable Aquaculture Practices",
+        title: "Sustainable Fisheries & Aquaculture at Pranto Agro",
         image: "/blogs/fisheries/fisheries-1.jpg",
         author: "Pranto Agro Fisheries Team",
         date: "15 AUGUST, 2025",
         description:
-          "Our nine large ponds house diverse species such as Rui, Katla, Pangas, and Tilapia. We follow semi-intensive polyculture systems that maintain ecological harmony while ensuring high yields.",
+          "Pranto Agro hosts 9 large fisheries ponds, each supporting freshwater fish production and aquaculture education. The ponds include species such as Rui, Katla, Silver Carp, Grass Carp, Bighead Carp, Shrimp, and Golda. The fisheries system follows a semi-intensive polyculture model that maintains ecological balance while improving productivity.",
         checklist: [
-          "Uses eco-balanced aquaculture models.",
-          "Engages visitors in feeding and harvesting activities.",
-          "Promotes native and exotic freshwater species.",
+          "Includes 9 large fisheries ponds across the island project area.",
+          "Cultivates Rui, Katla, Silver Carp, Grass Carp, Bighead Carp, Shrimp, and Golda.",
+          "Follows semi-intensive polyculture methods for ecological balance and better yield.",
+          "Allows visitors to join fish feeding, harvesting activities, and aquaculture learning sessions.",
         ],
         subImages: [
           "/blogs/fisheries/fisheries-2.jpg",
           "/blogs/fisheries/fisheries-3.jpg",
         ],
-        quote: "A thriving pond reflects a thriving planet.",
-        postTags: ["Aquaculture", "Fisheries", "Eco Farming"],
+        quote:
+          "A well-managed pond is not only a source of food; it is a living classroom of water, ecology, and balance.",
+        postTags: ["Fisheries", "Aquaculture", "Polyculture"],
+        contentSections: [
+          {
+            heading: "Fisheries and Aquaculture",
+            paragraphs: [
+              "Fisheries and aquaculture are major components of Pranto Agro’s integrated agricultural model. The island hosts 9 large fisheries ponds, each designed to support freshwater production and practical learning.",
+              "The ponds specialize in different native and exotic freshwater species including Rui, Katla, Silver Carp, Grass Carp, Bighead Carp, Shrimp, and Golda.",
+            ],
+          },
+          {
+            heading: "Semi-Intensive Polyculture Model",
+            paragraphs: [
+              "The fish farming practice follows a semi-intensive polyculture model. This method allows multiple compatible species to grow together in a managed aquatic environment.",
+              "The goal is to maintain ecological balance while maximizing yield. Visitors can also take part in feeding sessions, fish harvesting activities, and learning modules on aquaculture.",
+            ],
+          },
+          {
+            heading: "Learning Through Experience",
+            paragraphs: [
+              "By allowing visitors to observe and participate in fisheries activities, Pranto Agro turns aquaculture into an educational experience.",
+              "Students, families, and researchers can understand how responsible fish farming contributes to food security, rural income, environmental balance, and sustainable production.",
+            ],
+          },
+        ],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
+
     {
       slug: "agro-tourism-experience",
       blogPost: {
-        title: "Agro-Tourism Adventures: Stay, Learn & Experience Nature",
+        title: "Agro-Tourism Experience: Stay, Learn, Explore & Reconnect",
         image: "/blogs/agrotourism/agrotourism-1.jpg",
         author: "Pranto Agro Tourism Team",
         date: "20 AUGUST, 2025",
         description:
-          "Pranto Agro welcomes visitors to live the farm life — from planting crops and feeding fish to enjoying traditional meals, folk music, and serene river rides.",
+          "Agro-tourism is the crown jewel of Pranto Agro’s offerings. Designed for tourists, students, families, and international visitors, the park offers farm-stay accommodation, traditional meals prepared with farm-fresh ingredients, crop planting and harvesting, aquaculture interaction, boat rides, bird watching, nature trails, bonfires, folk music, and traditional Bengali cooking classes.",
         checklist: [
-          "Stay-in-the-farm lodging for families and students.",
-          "Interactive farming and aquaculture activities.",
-          "Cultural evenings with bonfire and folk music.",
+          "Offers farm-stay accommodation for individuals, families, students, and research groups.",
+          "Serves traditional meals prepared with fresh ingredients from the farm.",
+          "Includes crop planting, harvesting, aquaculture interaction, composting, irrigation, and greenhouse workshops.",
+          "Provides boat rides, bird watching, nature trails, bonfires, folk music, and Bengali cooking classes.",
         ],
         subImages: [
           "/blogs/agrotourism/agrotourism-2.jpg",
           "/blogs/agrotourism/agrotourism-3.jpg",
         ],
-        quote: "Come for the crops, stay for the experience.",
-        postTags: ["Agro-Tourism", "Nature", "Culture"],
+        quote:
+          "At Pranto Agro, tourism is not only about visiting a place—it is about living the rhythm of the land.",
+        postTags: ["Agro-Tourism", "Farm Stay", "Nature"],
+        contentSections: [
+          {
+            heading: "Stay-in-the-Farm Experience",
+            paragraphs: [
+              "Agro-tourism is the crown jewel of Pranto Agro’s offerings. The experience is designed for tourists, students, families, research groups, and international visitors who want to reconnect with nature, agriculture, and rural life.",
+              "Guests can stay inside the farm environment with accommodation facilities for individuals, families, and research groups. Traditional meals prepared with farm-fresh ingredients make the experience more authentic and memorable.",
+            ],
+          },
+          {
+            heading: "Activity Participation",
+            paragraphs: [
+              "Visitors can participate in crop planting, harvesting, aquaculture interaction, and hands-on workshops on composting, irrigation, and greenhouse techniques.",
+              "These activities transform a simple visit into a practical learning experience. Guests can understand how crops are grown, how fish ponds are managed, and how sustainable farming works in daily practice.",
+            ],
+          },
+          {
+            heading: "Natural and Cultural Exploration",
+            paragraphs: [
+              "The natural setting of the Meghna River island adds a strong adventure element to the project. Boat rides around the island, bird watching in nearby wetlands, and nature trails along orchards and fields allow visitors to enjoy the beauty of rural Bangladesh.",
+              "Cultural immersion is also part of the experience. Evening bonfires with folk music and traditional Bengali cooking classes create a warm and memorable rural hospitality environment.",
+            ],
+          },
+        ],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
+
     {
       slug: "research-education-pranto-agro",
       blogPost: {
-        title: "Pranto Agro: A Living Laboratory for Future Farmers",
+        title: "A Living Laboratory for Agricultural Students & Researchers",
         image: "/blogs/research/research-1.jpg",
         author: "Research & Development Team",
         date: "25 AUGUST, 2025",
         description:
-          "Our farm is a living classroom, open to students and researchers. We offer free access to land, experiments, and practical training in modern agriculture.",
+          "Pranto Agro is not just a tourism destination; it is a living laboratory. The project supports agricultural students and researchers with free support, land access for pilot experiments, assistance in land preparation, planting, weeding, and harvesting, as well as on-site lodging and meals for research teams.",
         checklist: [
-          "Hands-on research opportunities for students.",
-          "On-site accommodation and support for field studies.",
-          "Collaborations with universities and NGOs.",
+          "Provides free support for agricultural students and researchers.",
+          "Offers land access for pilot experiments and field demonstrations.",
+          "Assists with land preparation, planting, weeding, and harvesting.",
+          "Supports research teams with lodging, meals, and practical field collaboration.",
         ],
         subImages: [
           "/blogs/research/research-2.jpg",
           "/blogs/research/research-3.jpg",
         ],
-        quote: "Knowledge grows best when planted in fertile fields.",
-        postTags: ["Research", "Education", "Agriculture"],
+        quote:
+          "Knowledge grows best when students can touch the soil, observe the crop, and learn from the field.",
+        postTags: ["Research", "Education", "Living Laboratory"],
+        contentSections: [
+          {
+            heading: "Research and Education",
+            paragraphs: [
+              "Pranto Agro is not just a tourism destination. It is a living laboratory where students, researchers, young farmers, and agricultural professionals can learn directly from real field conditions.",
+              "The project’s mission includes fostering agricultural innovation and education by giving learners access to land, farming systems, fisheries ponds, orchards, and modern cultivation techniques.",
+            ],
+          },
+          {
+            heading: "Support for Students and Researchers",
+            paragraphs: [
+              "Key offerings include free support for agricultural students and researchers, land access for pilot experiments, assistance in land preparation, planting, weeding, and harvesting, and on-site lodging and meals for research teams.",
+              "This support system allows researchers to focus on experimentation, observation, data collection, and practical learning while working in a real agricultural environment.",
+            ],
+          },
+          {
+            heading: "Partnership Opportunities",
+            paragraphs: [
+              "Partnerships are being developed with universities, agricultural colleges, and NGOs for long-term collaboration.",
+              "These partnerships will help Pranto Agro become a platform for applied research, agricultural training, innovation, and rural development.",
+            ],
+          },
+        ],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
+
     {
       slug: "agro-museum-bangladesh",
       blogPost: {
-        title: "Agro-Museum: Preserving Bangladesh’s Agricultural Heritage",
+        title:
+          "Agro-Museum: Preserving the Agricultural Heritage of Bangladesh",
         image: "/blogs/museum/museum-1.jpg",
         author: "Cultural Affairs Team",
         date: "28 AUGUST, 2025",
         description:
-          "The Pranto Agro Museum showcases Bangladesh’s agricultural journey—from ancient tools to modern innovation—bridging generations through knowledge and nostalgia.",
+          "The Pranto Agro Museum is a heritage project that chronicles the journey of Bangladeshi agriculture from ancient hand tools to modern mechanization. It features traditional and modern farming tools, indigenous seed banks, posters, models, and interactive educational displays for children, students, families, and visitors.",
         checklist: [
-          "Features traditional and modern farming equipment.",
-          "Displays indigenous seeds and educational exhibits.",
-          "Offers interactive experiences for students and families.",
+          "Displays traditional and modern farming tools.",
+          "Includes indigenous seed banks and educational exhibits.",
+          "Shows the evolution of farming through posters, models, and interactive displays.",
+          "Works as an educational resource for students and a nostalgic experience for adults.",
         ],
         subImages: ["/blogs/museum/museum-2.jpg", "/blogs/museum/museum-3.jpg"],
-        quote: "To preserve the future, we must honor the past.",
-        postTags: ["Heritage", "Agriculture", "Education"],
+        quote:
+          "To build the future of agriculture, we must preserve the memory of the fields that shaped us.",
+        postTags: ["Agro-Museum", "Heritage", "Education"],
+        contentSections: [
+          {
+            heading: "A Heritage Project",
+            paragraphs: [
+              "The park proudly hosts an Agro-Museum that chronicles the journey of Bangladeshi agriculture from ancient hand tools to modern mechanization.",
+              "This museum is designed to preserve farming heritage while educating visitors about how agriculture has evolved across generations.",
+            ],
+          },
+          {
+            heading: "Museum Features",
+            paragraphs: [
+              "The Agro-Museum features displays of traditional and modern farming tools, indigenous seed banks, posters and models showing the evolution of farming, and interactive educational displays for children.",
+              "For students, it serves as a practical educational resource. For adults, it offers a nostalgia-filled walk through the agricultural memories, tools, and traditions that shaped rural Bangladesh.",
+            ],
+          },
+        ],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
+
     {
       slug: "sustainability-pranto-agro",
       blogPost: {
-        title: "Sustainability First: How Pranto Agro Protects Nature",
+        title: "Environment & Sustainability: How Pranto Agro Protects Nature",
         image: "/blogs/sustainability/sustainability-1.jpg",
         author: "Sustainability & Environment Division",
         date: "30 AUGUST, 2025",
         description:
-          "Environmental care defines our identity. From solar power and composting to biocontrol farming and rainwater harvesting—sustainability drives every part of Pranto Agro.",
+          "Pranto Agro is committed to environmentally sustainable practices including organic composting, solar-powered lighting, rainwater harvesting, biocontrol methods instead of synthetic pesticides, and tree plantation programs to increase biodiversity. The goal is to make the farm not only a source of food and education but also a sanctuary for wildlife and a model of eco-tourism.",
         checklist: [
-          "100% organic composting and zero synthetic pesticides.",
-          "Solar-powered lighting and rainwater systems.",
-          "Tree plantation drives for biodiversity.",
+          "Uses organic composting and bio-organic soil treatment.",
+          "Applies solar-powered lighting and rainwater harvesting facilities.",
+          "Avoids synthetic pesticides and uses biocontrol methods.",
+          "Promotes tree plantation programs to increase biodiversity and support wildlife.",
         ],
         subImages: [
           "/blogs/sustainability/sustainability-2.jpg",
           "/blogs/sustainability/sustainability-3.jpg",
         ],
         quote:
-          "We don’t inherit the earth from our ancestors—we borrow it from our children.",
-        postTags: ["Environment", "Eco Farming", "Sustainability"],
-      },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
-    },
-    {
-      slug: "investment-opportunities-pranto-agro",
-      blogPost: {
-        title: "Investing in the Future of Agro-Tourism & Research",
-        image: "/blogs/investment/investment-1.jpg",
-        author: "Business Development Team",
-        date: "02 SEPTEMBER, 2025",
-        description:
-          "Pranto Agro welcomes strategic partners and investors to expand eco-resorts, research centers, and corporate wellness programs built on sustainable growth.",
-        checklist: [
-          "Opportunities in eco-lodging and research sponsorship.",
-          "Farm-to-market retail ventures.",
-          "Corporate retreats and training programs.",
+          "Sustainability is not a side activity at Pranto Agro; it is the operating principle behind the entire project.",
+        postTags: ["Sustainability", "Environment", "Eco-Tourism"],
+        contentSections: [
+          {
+            heading: "Environment and Sustainability",
+            paragraphs: [
+              "Pranto Agro is committed to environmentally sustainable practices across farming, fisheries, tourism, and infrastructure development.",
+              "The project uses organic composting, solar-powered lighting, rainwater harvesting, and biocontrol methods instead of synthetic pesticides. These practices help reduce environmental pressure while maintaining productivity.",
+            ],
+          },
+          {
+            heading: "Biodiversity and Wildlife",
+            paragraphs: [
+              "Tree plantation programs are part of the project’s long-term environmental strategy. By increasing biodiversity, Pranto Agro aims to make the farm not only a source of food and education but also a sanctuary for wildlife.",
+              "The broader goal is to create a model of eco-tourism where visitors can enjoy nature while learning how responsible farming and environmental care can work together.",
+            ],
+          },
+          {
+            heading: "A Model for Eco-Tourism",
+            paragraphs: [
+              "Pranto Agro’s sustainability approach supports both production and visitor education. Guests can see how organic practices, water management, clean energy, and biodiversity protection can become part of a practical farm operation.",
+              "This makes the project a strong example of how agriculture, tourism, and environmental responsibility can move forward together.",
+            ],
+          },
         ],
-        subImages: [
-          "/blogs/investment/investment-2.jpg",
-          "/blogs/investment/investment-3.jpg",
-        ],
-        quote: "Invest where growth is green and impact is lasting.",
-        postTags: ["Investment", "Agro-Tourism", "Development"],
       },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
-    },
-    {
-      slug: "future-goals-pranto-agro",
-      blogPost: {
-        title: "Future Goals: Expanding Innovation in Agro-Education",
-        image: "/blogs/future/future-1.jpg",
-        author: "Pranto Agro Leadership",
-        date: "05 SEPTEMBER, 2025",
-        description:
-          "Our future vision includes building a 50-bed eco-lodge, launching hydroponic systems, and hosting annual Agro-Fair Festivals to promote modern farming education.",
-        checklist: [
-          "Introduce exotic crops and hydroponic farming.",
-          "Establish agro-education and certification programs.",
-          "Create digital archives and host annual Agro-Fair.",
-        ],
-        subImages: ["/blogs/future/future-2.jpg", "/blogs/future/future-3.jpg"],
-        quote: "The seeds we plant today will shape tomorrow’s harvest.",
-        postTags: ["Future", "Education", "Innovation"],
-      },
-      socialIcons: [
-        {
-          icon: FaFacebookF,
-          link: (url) =>
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-              url
-            )}`,
-        },
-        {
-          icon: FaXTwitter,
-          link: (url, title) =>
-            `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-              url
-            )}&text=${encodeURIComponent(title)}`,
-        },
-        {
-          icon: FaLinkedinIn,
-          link: (url, title) =>
-            `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-              url
-            )}&title=${encodeURIComponent(title)}`,
-        },
-      ],
+      socialIcons,
     },
   ],
 };

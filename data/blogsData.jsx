@@ -1,8 +1,8 @@
 export const blogsData = {
   header: {
-    title: "Our Latest Blogs",
+    title: "Insights from Pranto Agro Research & Development Initiatives",
     description:
-      "Stay updated with the latest insights from Pranto Agro on sustainable farming, research, and agro-tourism.",
+      "Explore detailed stories, research updates, sustainable farming practices, fisheries innovation, agro-tourism experiences, and environmental initiatives from Pranto Agro.",
   },
 
   readMore: "Read More",
@@ -13,8 +13,8 @@ export const blogsData = {
       img: "/blogs/overview/overview-1.jpg",
       date: "01 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "A New Era of Sustainable Agro-Tourism in Bangladesh",
-      desc: "Discover how Pranto Agro is pioneering eco-friendly tourism integrated with modern agriculture.",
+      title: "Pranto Agro: A New Destination for Sustainable Agro-Tourism",
+      desc: "Discover how Pranto Agro is developing a unique agro-tourism park that combines sustainable farming, fisheries, research, education, and riverine rural hospitality in one natural destination.",
       slug: "sustainable-agro-tourism-bangladesh",
     },
     {
@@ -22,8 +22,8 @@ export const blogsData = {
       img: "/blogs/vision/vision-1.jpg",
       date: "05 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "Pranto Agro’s Vision: Blending Research, Education & Eco-Tourism",
-      desc: "Learn about Pranto Agro’s mission to unite knowledge, innovation, and nature in one ecosystem.",
+      title: "Our Vision: Research, Education & Eco-Friendly Agro-Tourism",
+      desc: "Pranto Agro aims to become a leading center for sustainable agriculture, scientific research, biodiversity conservation, and practical education for future farmers, students, and researchers.",
       slug: "vision-mission-pranto-agro",
     },
     {
@@ -31,8 +31,8 @@ export const blogsData = {
       img: "/blogs/farming/farming-1.jpg",
       date: "10 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "High-Value Farming: From Rock Melons to Grapevines",
-      desc: "Explore how Pranto Agro cultivates premium crops that boost sustainability and profitability.",
+      title: "High-Value Farming: Modern Cultivation for Future Agriculture",
+      desc: "Explore how Pranto Agro cultivates premium crops such as rock melon, honeydew melon, capsicum, squash, grapevines, tomatoes, green chilies, and fruit orchards through modern farming systems.",
       slug: "high-value-farming-pranto-agro",
     },
     {
@@ -40,8 +40,8 @@ export const blogsData = {
       img: "/blogs/fisheries/fisheries-1.jpg",
       date: "15 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "Inside Our Fisheries: Sustainable Aquaculture Practices",
-      desc: "A deep dive into our responsible fish farming systems designed for environmental balance.",
+      title: "Sustainable Fisheries & Aquaculture at Pranto Agro",
+      desc: "Learn how Pranto Agro manages 9 large fisheries ponds using semi-intensive polyculture methods, supporting species such as Rui, Katla, Silver Carp, Grass Carp, Bighead Carp, Shrimp, and Golda.",
       slug: "sustainable-aquaculture-pranto-agro",
     },
     {
@@ -49,8 +49,8 @@ export const blogsData = {
       img: "/blogs/agrotourism/agrotourism-1.jpg",
       date: "20 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "Agro-Tourism Adventures: Stay, Learn & Experience Nature",
-      desc: "Immerse yourself in the natural beauty of agro-living — an authentic farm-life experience.",
+      title: "Agro-Tourism Experience: Stay, Learn, Explore & Reconnect",
+      desc: "Experience farm stays, traditional meals, crop planting, fish feeding, boat rides, bird watching, nature trails, bonfires, folk music, and hands-on workshops in a peaceful river island setting.",
       slug: "agro-tourism-experience",
     },
     {
@@ -58,8 +58,8 @@ export const blogsData = {
       img: "/blogs/research/research-1.jpg",
       date: "25 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "Pranto Agro: A Living Laboratory for Future Farmers",
-      desc: "See how Pranto Agro empowers the next generation with hands-on agricultural learning.",
+      title: "A Living Laboratory for Agricultural Students & Researchers",
+      desc: "Pranto Agro supports students, researchers, and future farmers with land access, pilot experiments, field preparation, planting, weeding, harvesting support, on-site lodging, and practical learning.",
       slug: "research-education-pranto-agro",
     },
     {
@@ -67,8 +67,8 @@ export const blogsData = {
       img: "/blogs/museum/museum-1.jpg",
       date: "28 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "Agro-Museum: Preserving Bangladesh’s Agricultural Heritage",
-      desc: "Discover our initiative to celebrate and preserve the rich farming legacy of Bangladesh.",
+      title: "Agro-Museum: Preserving the Agricultural Heritage of Bangladesh",
+      desc: "Discover Pranto Agro’s heritage initiative featuring traditional farming tools, modern equipment, indigenous seed banks, educational posters, models, and interactive displays for children and students.",
       slug: "agro-museum-bangladesh",
     },
     {
@@ -76,27 +76,9 @@ export const blogsData = {
       img: "/blogs/sustainability/sustainability-1.jpg",
       date: "30 AUGUST, 2025",
       author: "BY PRANTO AGRO",
-      title: "Sustainability First: How Pranto Agro Protects Nature",
-      desc: "Learn how Pranto Agro integrates green practices to minimize environmental footprints.",
+      title: "Environment & Sustainability: How Pranto Agro Protects Nature",
+      desc: "Learn how Pranto Agro practices organic composting, solar-powered lighting, rainwater harvesting, biocontrol farming, tree plantation, biodiversity conservation, and pesticide-free cultivation.",
       slug: "sustainability-pranto-agro",
-    },
-    {
-      id: 9,
-      img: "/blogs/investment/investment-1.jpg",
-      date: "02 SEPTEMBER, 2025",
-      author: "BY PRANTO AGRO",
-      title: "Investing in the Future of Agro-Tourism & Research",
-      desc: "Opportunities to be part of Bangladesh’s growing agro-tourism and education sector.",
-      slug: "investment-opportunities-pranto-agro",
-    },
-    {
-      id: 10,
-      img: "/blogs/future/future-1.jpg",
-      date: "05 SEPTEMBER, 2025",
-      author: "BY PRANTO AGRO",
-      title: "Future Goals: Expanding Innovation in Agro-Education",
-      desc: "Our vision to create a world-class platform for agricultural research and knowledge sharing.",
-      slug: "future-goals-pranto-agro",
     },
   ],
 };
