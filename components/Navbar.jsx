@@ -520,7 +520,7 @@ export default function Navbar() {
 
                   <div className="flex items-center gap-3">
                     <FaClock />
-                    <span>Mon - Fri: 9:00 - 19:00</span>
+                    <span>Mon - Fri: 9:00 - 5:00</span>
                   </div>
                 </div>
 

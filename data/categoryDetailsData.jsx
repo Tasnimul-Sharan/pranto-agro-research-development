@@ -109,67 +109,145 @@ export const categoryDetailsData = {
         postTags: ["Fisheries", "Aquaculture", "Eco Balance"],
       },
     },
+    // {
+    //   slug: "agro-tourism-experience",
+    //   categories: {
+    //     title: "Agro-Tourism Experience",
+    //     image: "/categories/agrotourism.jpg",
+    //     description:
+    //       "Agro-tourism is the crown jewel of Pranto Agro — an immersive rural experience combining education, recreation, and sustainability. Perfect for tourists, families, students, and international visitors seeking an authentic farm-to-nature lifestyle.",
+    //     sections: [
+    //       {
+    //         title: "Stay-in-the-Farm Experience",
+    //         icon: FaHome,
+    //         details: [
+    //           "Accommodation for individuals, families, and research groups.",
+    //           "Traditional meals prepared with farm-fresh ingredients.",
+    //         ],
+    //       },
+    //       {
+    //         title: "Activity Participation",
+    //         icon: "FaHandsHelping",
+    //         details: [
+    //           "Crop planting & harvesting.",
+    //           "Aquaculture interaction.",
+    //           "Hands-on workshops on composting, irrigation, and greenhouse techniques.",
+    //         ],
+    //       },
+    //       {
+    //         title: "Natural Exploration",
+    //         icon: FaLeaf,
+    //         details: [
+    //           "Boat rides around the island.",
+    //           "Bird watching in the surrounding wetlands.",
+    //           "Nature trails along the orchards and fields.",
+    //         ],
+    //       },
+    //       {
+    //         title: "Cultural Immersion",
+    //         icon: FaMusic,
+    //         details: [
+    //           "Evening bonfires with folk music.",
+    //           "Traditional Bengali cooking classes.",
+    //         ],
+    //       },
+    //     ],
+    //     checklist: [
+    //       "Eco-lodges for family stays and student groups.",
+    //       "Farm-to-table dining experience.",
+    //       "Cultural evenings and local craftsmanship showcases.",
+    //     ],
+    //     subImages: [
+    //       "/categories/features/tour1.jpg",
+    //       "/categories/features/tour2.jpg",
+    //       "/categories/features/tour3.jpg",
+    //       "/categories/features/tour4.jpg",
+    //       "/categories/features/tour5.jpg",
+    //       "/categories/features/tour6.jpg",
+    //     ],
+    //     quote:
+    //       "Experience the rhythm of nature — where learning, leisure, and life grow together.",
+    //     postTags: ["Agro-Tourism", "Eco Travel", "Farm Stay"],
+    //   },
+    // },
     {
-      slug: "agro-tourism-experience",
-      categories: {
-        title: "Agro-Tourism Experience",
-        image: "/categories/agrotourism.jpg",
-        description:
-          "Agro-tourism is the crown jewel of Pranto Agro — an immersive rural experience combining education, recreation, and sustainability. Perfect for tourists, families, students, and international visitors seeking an authentic farm-to-nature lifestyle.",
-        sections: [
-          {
-            title: "Stay-in-the-Farm Experience",
-            icon: FaHome,
-            details: [
-              "Accommodation for individuals, families, and research groups.",
-              "Traditional meals prepared with farm-fresh ingredients.",
-            ],
-          },
-          {
-            title: "Activity Participation",
-            icon: "FaHandsHelping",
-            details: [
-              "Crop planting & harvesting.",
-              "Aquaculture interaction.",
-              "Hands-on workshops on composting, irrigation, and greenhouse techniques.",
-            ],
-          },
-          {
-            title: "Natural Exploration",
-            icon: FaLeaf,
-            details: [
-              "Boat rides around the island.",
-              "Bird watching in the surrounding wetlands.",
-              "Nature trails along the orchards and fields.",
-            ],
-          },
-          {
-            title: "Cultural Immersion",
-            icon: FaMusic,
-            details: [
-              "Evening bonfires with folk music.",
-              "Traditional Bengali cooking classes.",
-            ],
-          },
-        ],
-        checklist: [
-          "Eco-lodges for family stays and student groups.",
-          "Farm-to-table dining experience.",
-          "Cultural evenings and local craftsmanship showcases.",
-        ],
-        subImages: [
-          "/categories/features/tour1.jpg",
-          "/categories/features/tour2.jpg",
-          "/categories/features/tour3.jpg",
-          "/categories/features/tour4.jpg",
-          "/categories/features/tour5.jpg",
-          "/categories/features/tour6.jpg",
-        ],
-        quote:
-          "Experience the rhythm of nature — where learning, leisure, and life grow together.",
-        postTags: ["Agro-Tourism", "Eco Travel", "Farm Stay"],
-      },
-    },
+slug: "agro-tourism-experience",
+categories: {
+title: "Agro-Tourism Experience",
+image: "/categories/agrotourism.jpg",
+description:
+"Agro-tourism is the crown jewel of Pranto Agro Research and Development Initiatives — an immersive river-island farm experience combining sustainable agriculture, fisheries, education, recreation, and rural hospitality. Located in Horipur Village, Meghna Upazila, Comilla District, this unique destination is ideal for tourists, families, students, researchers, nature lovers, and international visitors seeking an authentic farm-to-nature lifestyle.",
+sections: [
+  {
+    title: "Stay-in-the-Farm Experience",
+    icon: FaHome,
+    details: [
+      "Comfortable accommodation for individuals, families, students, tourists, and research groups.",
+      "Traditional Bengali meals prepared with farm-fresh vegetables, fruits, and fish.",
+      "A peaceful rural stay surrounded by orchards, fisheries ponds, and the natural beauty of the Meghna River delta.",
+    ],
+  },
+  {
+    title: "Activity Participation",
+    icon: FaHandsHelping,
+    details: [
+      "Crop planting, harvesting, orchard activities, and greenhouse learning experiences.",
+      "Aquaculture interaction including fish feeding, harvesting, and fisheries learning modules.",
+      "Hands-on workshops on composting, drip irrigation, bio-organic soil treatment, and modern farming techniques.",
+    ],
+  },
+  {
+    title: "Natural Exploration",
+    icon: FaLeaf,
+    details: [
+      "Exciting river journey by speedboat or launch from the Meghna ghat.",
+      "Boat rides around the island with scenic views of the river and surrounding wetlands.",
+      "Bird watching, nature trails, orchard walks, and photography opportunities across the farm landscape.",
+    ],
+  },
+  {
+    title: "Cultural Immersion",
+    icon: FaMusic,
+    details: [
+      "Evening bonfires with folk music and cultural performances.",
+      "Traditional Bengali cooking classes using local ingredients.",
+      "Local craftsmanship showcases and authentic rural hospitality experiences.",
+    ],
+  },
+],
+
+checklist: [
+  "Eco-lodges for family stays, student groups, and research teams.",
+  "Farm-to-table dining with fresh vegetables, fruits, and fish.",
+  "Hands-on agricultural activities, greenhouse learning, and aquaculture interaction.",
+  "Boat rides, bird watching, orchard trails, and river-island exploration.",
+  "Cultural evenings, folk music, cooking classes, and local craftsmanship showcases.",
+  "Agro-museum experience with traditional tools, seed banks, and educational displays.",
+  "Seminar and workshop facilities for students, researchers, and corporate groups.",
+  "Sustainable practices including composting, solar lighting, rainwater harvesting, and pesticide-free farming.",
+],
+
+subImages: [
+  "/categories/features/tour1.jpg",
+  "/categories/features/tour2.jpg",
+  "/categories/features/tour3.jpg",
+  "/categories/features/tour4.jpg",
+  "/categories/features/tour5.jpg",
+  "/categories/features/tour6.jpg",
+],
+
+quote:
+  "Experience the rhythm of nature — where learning, leisure, and life grow together.",
+
+postTags: [
+  "Agro-Tourism",
+  "Eco Travel",
+  "Farm Stay",
+  "River Island Tourism",
+  "Sustainable Agriculture",
+],
+},
+},
     {
       slug: "research-and-development",
       categories: {
