@@ -162,7 +162,7 @@ export default function BlogDetails({ blogsData }) {
       <div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-green-200/30 blur-3xl" />
 
       <div className="custom-container relative z-10 mx-auto">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1300px]">
           <Link
             href="/blogs"
             className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-5 py-2.5 text-sm font-semibold text-primary shadow-sm transition-all duration-300 hover:bg-primary hover:text-white"

@@ -40,7 +40,7 @@ export const blogDetailsData = {
       slug: "sustainable-agro-tourism-bangladesh",
       blogPost: {
         title: "Pranto Agro: A New Destination for Sustainable Agro-Tourism",
-        image: "/blogs/overview/overview-1.jpg",
+        image: "/categories/features/tour2.jpg",
         author: "Pranto Agro Editorial Team",
         date: "01 AUGUST, 2025",
         description:
@@ -52,8 +52,8 @@ export const blogDetailsData = {
           "Creates hands-on experiences in farming, aquaculture, rural hospitality, and nature exploration.",
         ],
         subImages: [
-          "/blogs/overview/overview-2.jpg",
-          "/blogs/overview/overview-3.jpg",
+          "/categories/features/tour1.jpg",
+          "/categories/features/tour3.jpg",
         ],
         quote:
           "Come for the crops, stay for the experience, and leave with inspiration.",
@@ -79,51 +79,51 @@ export const blogDetailsData = {
       socialIcons,
     },
 
-    {
-      slug: "vision-mission-pranto-agro",
-      blogPost: {
-        title: "Our Vision: Research, Education & Eco-Friendly Agro-Tourism",
-        image: "/blogs/vision/vision-1.jpg",
-        author: "Pranto Agro Management",
-        date: "05 AUGUST, 2025",
-        description:
-          "The vision of Pranto Agro is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education, rooted in high-value farming and biodiversity conservation. The project is designed to promote modern agriculture, support young researchers and farmers, offer meaningful agro-tourism experiences, and preserve Bangladesh’s agricultural heritage.",
-        checklist: [
-          "Aims to become a national center for sustainable agro-tourism, research, and education.",
-          "Promotes high-value agriculture and fisheries through practical demonstration.",
-          "Supports agricultural students, young researchers, scientists, and future farmers.",
-          "Preserves and showcases Bangladesh’s agricultural heritage through learning and experience.",
-        ],
-        subImages: ["/blogs/vision/vision-2.jpg", "/blogs/vision/vision-3.jpg"],
-        quote:
-          "Our vision is rooted in the soil, guided by research, and inspired by the future.",
-        postTags: ["Vision", "Mission", "Research"],
-        contentSections: [
-          {
-            heading: "Vision",
-            paragraphs: [
-              "Pranto Agro’s vision is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education. This vision is rooted in high-value farming, biodiversity conservation, and responsible rural development.",
-              "The project is not designed only as a commercial farm. It is planned as a living educational destination where visitors, students, researchers, and farmers can understand the value of modern agriculture through direct experience.",
-            ],
-          },
-          {
-            heading: "Mission",
-            paragraphs: [
-              "The mission of Pranto Agro is to promote high-value agriculture and fisheries through research and demonstration. The project provides a practical platform where farming methods, fisheries systems, and sustainable technologies can be observed and tested.",
-              "Another major mission is to support the next generation of scientists and farmers. Pranto Agro encourages agricultural students, research teams, and young professionals to work with real land, crops, fisheries ponds, and rural production systems.",
-              "The project also aims to offer agro-tourism experiences that connect people to the land. Visitors can stay at the farm, enjoy traditional food, participate in activities, explore nature, and learn how agriculture shapes life and livelihood.",
-            ],
-          },
-        ],
-      },
-      socialIcons,
-    },
+    // {
+    //   slug: "vision-mission-pranto-agro",
+    //   blogPost: {
+    //     title: "Our Vision: Research, Education & Eco-Friendly Agro-Tourism",
+    //     image: "/blogs/vision/vision-1.jpg",
+    //     author: "Pranto Agro Management",
+    //     date: "05 AUGUST, 2025",
+    //     description:
+    //       "The vision of Pranto Agro is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education, rooted in high-value farming and biodiversity conservation. The project is designed to promote modern agriculture, support young researchers and farmers, offer meaningful agro-tourism experiences, and preserve Bangladesh’s agricultural heritage.",
+    //     checklist: [
+    //       "Aims to become a national center for sustainable agro-tourism, research, and education.",
+    //       "Promotes high-value agriculture and fisheries through practical demonstration.",
+    //       "Supports agricultural students, young researchers, scientists, and future farmers.",
+    //       "Preserves and showcases Bangladesh’s agricultural heritage through learning and experience.",
+    //     ],
+    //     subImages: ["/blogs/vision/vision-2.jpg", "/blogs/vision/vision-3.jpg"],
+    //     quote:
+    //       "Our vision is rooted in the soil, guided by research, and inspired by the future.",
+    //     postTags: ["Vision", "Mission", "Research"],
+    //     contentSections: [
+    //       {
+    //         heading: "Vision",
+    //         paragraphs: [
+    //           "Pranto Agro’s vision is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education. This vision is rooted in high-value farming, biodiversity conservation, and responsible rural development.",
+    //           "The project is not designed only as a commercial farm. It is planned as a living educational destination where visitors, students, researchers, and farmers can understand the value of modern agriculture through direct experience.",
+    //         ],
+    //       },
+    //       {
+    //         heading: "Mission",
+    //         paragraphs: [
+    //           "The mission of Pranto Agro is to promote high-value agriculture and fisheries through research and demonstration. The project provides a practical platform where farming methods, fisheries systems, and sustainable technologies can be observed and tested.",
+    //           "Another major mission is to support the next generation of scientists and farmers. Pranto Agro encourages agricultural students, research teams, and young professionals to work with real land, crops, fisheries ponds, and rural production systems.",
+    //           "The project also aims to offer agro-tourism experiences that connect people to the land. Visitors can stay at the farm, enjoy traditional food, participate in activities, explore nature, and learn how agriculture shapes life and livelihood.",
+    //         ],
+    //       },
+    //     ],
+    //   },
+    //   socialIcons,
+    // },
 
     {
       slug: "high-value-farming-pranto-agro",
       blogPost: {
         title: "High-Value Farming: Modern Cultivation for Future Agriculture",
-        image:  "/categories/features/farming1.jpg",
+        image: "/categories/features/farming3.jpg",
         author: "Pranto Agro Research Division",
         date: "10 AUGUST, 2025",
         description:
@@ -135,8 +135,8 @@ export const blogDetailsData = {
           "Uses greenhouse farming, drip irrigation, controlled environment agriculture, and bio-organic soil treatment.",
         ],
         subImages: [
+          "/categories/features/farming1.jpg",
           "/categories/features/farming2.jpg",
-          "/categories/features/farming3.jpg",
         ],
         quote:
           "Healthy soil, smart irrigation, and scientific cultivation create the foundation of future farming.",
@@ -173,7 +173,7 @@ export const blogDetailsData = {
       slug: "sustainable-aquaculture-pranto-agro",
       blogPost: {
         title: "Sustainable Fisheries & Aquaculture at Pranto Agro",
-        image: "/blogs/fisheries/fisheries-1.jpg",
+        image: "/categories/features/fish1.jpg",
         author: "Pranto Agro Fisheries Team",
         date: "15 AUGUST, 2025",
         description:
@@ -185,8 +185,8 @@ export const blogDetailsData = {
           "Allows visitors to join fish feeding, harvesting activities, and aquaculture learning sessions.",
         ],
         subImages: [
-          "/blogs/fisheries/fisheries-2.jpg",
-          "/blogs/fisheries/fisheries-3.jpg",
+          "/categories/fisheries.jpg",
+          "/categories/features/fish2.jpg",
         ],
         quote:
           "A well-managed pond is not only a source of food; it is a living classroom of water, ecology, and balance.",
@@ -222,7 +222,7 @@ export const blogDetailsData = {
       slug: "agro-tourism-experience",
       blogPost: {
         title: "Agro-Tourism Experience: Stay, Learn, Explore & Reconnect",
-        image: "/blogs/agrotourism/agrotourism-1.jpg",
+        image: "/categories/agrotourism.jpg",
         author: "Pranto Agro Tourism Team",
         date: "20 AUGUST, 2025",
         description:
@@ -234,8 +234,8 @@ export const blogDetailsData = {
           "Provides boat rides, bird watching, nature trails, bonfires, folk music, and Bengali cooking classes.",
         ],
         subImages: [
-          "/blogs/agrotourism/agrotourism-2.jpg",
-          "/blogs/agrotourism/agrotourism-3.jpg",
+          "/categories/features/tour4.jpg",
+          "/categories/features/tour5.jpg",
         ],
         quote:
           "At Pranto Agro, tourism is not only about visiting a place—it is about living the rhythm of the land.",
@@ -332,7 +332,10 @@ export const blogDetailsData = {
           "Shows the evolution of farming through posters, models, and interactive displays.",
           "Works as an educational resource for students and a nostalgic experience for adults.",
         ],
-        subImages: ["/blogs/museum/museum-2.jpg", "/blogs/museum/museum-3.jpg"],
+        subImages: [
+          "/categories/features/museum1.jpg",
+          "/categories/features/museum2.jpg",
+        ],
         quote:
           "To build the future of agriculture, we must preserve the memory of the fields that shaped us.",
         postTags: ["Agro-Museum", "Heritage", "Education"],

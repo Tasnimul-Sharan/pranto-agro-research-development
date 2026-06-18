@@ -27,6 +27,7 @@ const navbarData = {
   products: "Products",
   gallery: "Gallery",
   location: "Location",
+  blogs: "Blogs",
   contact: "Contact Us",
   phone: "Phone",
   email: "Email",
@@ -84,6 +85,7 @@ export default function Navbar() {
     { name: navbarData.products, href: "/products" },
     { name: navbarData.gallery, href: "/gallery" },
     { name: navbarData.location, href: "/location" },
+    { name: navbarData.blogs, href: "/blogs" },
     { name: navbarData.contact, href: "/contact" },
   ];
 
@@ -483,6 +485,13 @@ export default function Navbar() {
                   className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
                 >
                   Location
+                </Link>
+                <Link
+                  href="/blogs"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary"
+                >
+                  Blogs
                 </Link>
 
                 <Link
