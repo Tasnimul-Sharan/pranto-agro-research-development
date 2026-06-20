@@ -3,7 +3,6 @@
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 import Head from "next/head";
 
 export default function Custom404() {
