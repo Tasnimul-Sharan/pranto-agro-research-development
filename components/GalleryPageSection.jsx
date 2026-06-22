@@ -58,6 +58,7 @@ export default function GalleryPageSection() {
     { img: "/categories/features/farming2.jpg", date: "14 Feb 2026" },
     { img: "/categories/features/farming3.jpg", date: "16 Feb 2026" },
     { img: "/categories/features/farming4.jpg", date: "18 Feb 2026" },
+    { img: "/categories/features/farming5.jpg", date: "18 Feb 2026" },
 
     // Tour Images
     { img: "/categories/features/tour1.jpg", date: "20 Feb 2026" },
@@ -66,6 +67,8 @@ export default function GalleryPageSection() {
     { img: "/categories/features/tour6.jpg", date: "22 Feb 2026" },
     { img: "/gallery/tent-view-1.jpg", date: "25 Feb 2026" },
     { img: "/gallery/tent-view-2.jpg", date: "25 Feb 2026" },
+    { img: "/gallery/playing1.jpg", date: "25 Feb 2026" },
+    { img: "/gallery/playing2.jpg", date: "25 Feb 2026" },
   ];
 
   const subtitle = "Our Works";

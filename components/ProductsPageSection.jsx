@@ -12,6 +12,24 @@ export default function ProductsPageSection() {
     },
     products: [
       {
+        img: "/products/himsagor.jpg",
+        title: "Himsagor Mango (High-Value Crop)",
+        description:
+          "Himsagor is a high-value crop known for its exceptional quality and market demand.",
+      },
+      {
+        img: "/products/miyazaki.jpg",
+        title: "Miyazaki Mango (High-Value Crop)",
+        description:
+          "Miyazaki mangoes are premium fruits cultivated with precision and care, offering a unique sweetness and texture that makes them highly sought after in both local and international markets.",
+      },
+      {
+        img: "/products/amrapali.jpg",
+        title: "Amrapali (Mango)",
+        description:
+          "Amrapali is a premium mango variety known for its exceptional taste and market demand.",
+      },
+      {
         img: "/products/rock-melon.jpg",
         title: "Rock Melon (Cantaloupe)",
         description:
