@@ -65,10 +65,12 @@ export default function GalleryPageSection() {
     { img: "/categories/features/farming5.jpg", date: "18 Feb 2026" },
 
     // Tour Images
-    { img: "/categories/features/tour1.jpg", date: "20 Feb 2026" },
-    { img: "/categories/features/tour2.jpg", date: "20 Feb 2026" },
-    { img: "/categories/features/tour5.jpg", date: "20 Feb 2026" },
-    { img: "/categories/features/tour6.jpg", date: "22 Feb 2026" },
+    { img: "/categories/features/tour7.jpeg", date: "20 Apr 2026" },
+    { img: "/categories/features/tour8.jpg", date: "20 Apr 2026" },
+    { img: "/categories/features/tour9.jpg", date: "20 Apr 2026" },
+    { img: "/categories/features/tour10.jpeg", date: "22 Apr 2026" },
+    { img: "/categories/features/tour11.jpg", date: "22 Apr 2026" },
+    { img: "/categories/features/tour12.jpg", date: "22 Apr 2026" },
     { img: "/gallery/tent-view-1.jpg", date: "25 Feb 2026" },
     { img: "/gallery/tent-view-2.jpg", date: "25 Feb 2026" },
     { img: "/gallery/playing1.jpg", date: "25 Feb 2026" },
