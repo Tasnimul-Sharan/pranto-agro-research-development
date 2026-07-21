@@ -219,7 +219,7 @@ export default function Navbar() {
                     >
                       {link.name}
                       <FaChevronDown className="text-xs transition-transform duration-300 group-hover:rotate-180" />
-                      <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-500 group-hover:w-full" />
+                      <span className="absolute left-0 -bottom-1 w-0 h-[3px] bg-primary transition-all duration-500 group-hover:w-full" />
                     </Link>
 
                     <div className="invisible absolute left-1/2 top-full z-50 w-[540px] -translate-x-1/2 pt-5 opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
@@ -251,7 +251,7 @@ export default function Navbar() {
                     className="hover:text-primary transition duration-500"
                   >
                     {link.name}
-                    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-500 group-hover:w-full" />
+                    <span className="absolute left-0 -bottom-1 w-0 h-[3px] bg-primary transition-all duration-500 group-hover:w-full" />
                   </Link>
                 )}
               </li>
