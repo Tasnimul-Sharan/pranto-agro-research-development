@@ -169,9 +169,9 @@ export const categoryDetailsData = {
           "/categories/features/tour7.jpeg",
           "/categories/features/tour8.jpg",
           "/categories/features/tour9.jpg",
-          "/categories/features/tour10.jpeg",
+          // "/categories/features/tour10.jpg",
           "/categories/features/tour11.jpg",
-          "/categories/features/tour12.jpg",
+          // "/categories/features/tour12.jpg",
         ],
         quote:
           "Experience the rhythm of nature — where learning, leisure, and life grow together.",
