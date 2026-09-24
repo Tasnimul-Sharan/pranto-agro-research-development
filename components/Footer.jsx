@@ -17,7 +17,7 @@ export default function Footer() {
     <footer className="w-full font-sans">
       <div className="bg-[#eddd5e]">
         <div className="custom-container mx-auto flex flex-col md:flex-row justify-between items-center px-6 py-8 text-gray-800 text-sm font-medium">
-          <div className="flex gap-2 md:gap-4 items-center text-lg">
+          <div className="flex flex-wrap gap-2 md:gap-4 items-center text-lg">
             <span>Farmers</span>
             <span>•</span>
             <span>Agribusiness</span>
@@ -110,6 +110,8 @@ export default function Footer() {
                 { name: "Gallery", href: "/gallery" },
                 // { name: "Blogs", href: "/blogs" },
                 { name: "Contact Us", href: "/contact" },
+                { name: "Careers", href: "/career-opportunities" },
+                { name: "Recruitment Privacy", href: "/recruitment-privacy" },
               ].map((item, index) => (
                 <li key={index} className="w-fit">
                   <Link

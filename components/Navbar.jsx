@@ -86,6 +86,7 @@ export default function Navbar() {
     { name: navbarData.gallery, href: "/gallery" },
     { name: navbarData.location, href: "/location" },
     { name: navbarData.blogs, href: "/blogs" },
+    { name: "Careers", href: "/career-opportunities" },
     { name: navbarData.contact, href: "/contact" },
   ];
 
@@ -208,7 +209,7 @@ export default function Navbar() {
             />
           </Link>
 
-          <ul className="hidden md:flex items-center gap-8 text-gray-800 font-medium">
+          <ul className="hidden xl:flex items-center gap-5 text-gray-800 font-medium">
             {links.map((link) => (
               <li key={link.name} className="relative group">
                 {link.href === "/category" ? (
@@ -258,7 +259,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <Link
               href="/book-now"
               className="rounded-lg bg-primary px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-primary/90 hover:shadow-lg"
@@ -269,7 +270,9 @@ export default function Navbar() {
 
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden text-2xl text-primary"
+            className="xl:hidden text-2xl text-primary"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
           >
             {open ? <FaTimes /> : <FaBars />}
           </button>
@@ -494,6 +497,7 @@ export default function Navbar() {
                   Blogs
                 </Link>
 
+                <Link href="/career-opportunities" onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 transition hover:bg-primary/10 hover:text-primary">Careers</Link>
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}

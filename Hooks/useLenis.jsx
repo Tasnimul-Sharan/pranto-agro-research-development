@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 
-export const useLenis = () => {
+export const useLenis = (enabled = true) => {
   useEffect(() => {
+    if (!enabled) return;
     let lenis;
     let rafId;
     let cancelled = false;
@@ -64,5 +65,5 @@ export const useLenis = () => {
         lenis.destroy();
       }
     };
-  }, []);
+  }, [enabled]);
 };

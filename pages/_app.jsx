@@ -5,7 +5,8 @@ import { appWithTranslation } from "next-i18next";
 import { Analytics } from "@vercel/analytics/react";
 
 function MyApp({ Component, pageProps }) {
-  useLenis();
+  useLenis(!Component.adminPage);
+  if (Component.adminPage) return <Component {...pageProps} />;
   return (
     <Layout>
       <Component {...pageProps} />
