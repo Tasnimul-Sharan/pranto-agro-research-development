@@ -2,7 +2,7 @@ import { useEffect, useRef, useId } from "react";
 import { FaTimes } from "react-icons/fa";
 import s from "@/styles/Recruitment.module.css";
 
-export default function Dialog({ title, onClose, busy = false, children }) {
+export default function Dialog({ title, onClose, busy = false, centered = false, children }) {
   const ref = useRef(null);
   const titleId = useId();
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function Dialog({ title, onClose, busy = false, children }) {
     };
   }, []);
   return (
-    <dialog ref={ref} className={`${s.scope} ${s.modal}`} aria-labelledby={titleId} data-lenis-prevent
+    <dialog ref={ref} className={`${s.scope} ${s.modal}${centered ? ` ${s.centeredModal}` : ""}`} aria-labelledby={titleId} data-lenis-prevent
       onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}>
       <div className={s.modalHeader}>
         <h2 id={titleId}>{title}</h2>

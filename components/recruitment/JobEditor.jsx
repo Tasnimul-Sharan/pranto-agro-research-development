@@ -25,7 +25,7 @@ export default function JobEditor({ job, onClose, onSaved }) {
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
-  return <Dialog title={job.id ? "Edit position" : "New position"} onClose={onClose} busy={busy}>
+  return <Dialog title={job.id ? "Edit position" : "New position"} onClose={onClose} busy={busy} centered>
     <form onSubmit={save}>
       <fieldset disabled={busy} className={`${s.grid} py-6`}>
         <Field label="Job title" name="title" defaultValue={job.title} maxLength={160} required />
