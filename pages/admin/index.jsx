@@ -179,7 +179,7 @@ export default function AdminPage() {
         }} />}
         {reviewing && <ApplicationReview id={reviewing} onClose={() => setReviewing(null)} onSaved={refreshed} />}
         {changingPassword && <PasswordChangeDialog user={user} onClose={() => setChangingPassword(false)} onSaved={() => { setChangingPassword(false); setNotice("Password updated successfully."); }} />}
-        {deleting && <Dialog title={permanent ? "Permanently delete this job?" : "Delete this job?"} busy={busy} onClose={() => setDeleting(null)}>
+        {deleting && <Dialog title={permanent ? "Permanently delete this job?" : "Delete this job?"} busy={busy} onClose={() => setDeleting(null)} centered>
           <p className="mt-5 font-semibold">{deleting.title}</p>
           <p className="my-5 text-sm leading-7 text-gray-600">{permanent ? "This permanently deletes the job, every associated application and their uploaded CV files from Cloudinary. This cannot be undone." : "This job will be removed from the careers page and moved to Trash. Existing applications and CVs will be retained. You can restore it later."}</p>
           {permanent && <label className={s.field}>Type the exact job title to confirm<input className={s.input} value={confirmation} onChange={event => setConfirmation(event.target.value)} disabled={busy} autoComplete="off" /></label>}
