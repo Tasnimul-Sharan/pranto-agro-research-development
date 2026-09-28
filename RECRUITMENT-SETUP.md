@@ -41,6 +41,13 @@ Open Supabase > SQL Editor and run `supabase/pranto-recruitment-setup.sql`.
 This combined, repeatable setup includes both the base schema and permanent
 deletion migration. Do not separately run the other SQL files for a fresh setup.
 
+The combined setup now also includes the detailed-job fields. To upgrade an
+existing installation, run only `supabase/recruitment-job-details.sql` in this
+project's Supabase SQL Editor before deploying the updated code. It is repeatable
+and preserves existing jobs, applications, private CV references, RLS and admins.
+No new environment variables, Realtime settings or company columns are needed.
+This upgrade has been tested locally; it has not been applied to the live database.
+
 It creates jobs, applications, admin membership and rate-limit tables with Row
 Level Security. Browser users cannot read applications or write jobs directly.
 The server verifies the Supabase login and admin membership on every admin API
@@ -122,6 +129,17 @@ dependency conflicts, not the recruitment feature.
   and every 30 seconds while visible. Supabase Realtime is not required.
 - `/career-opportunities`: displays published jobs whose deadline has not passed.
   Deadlines end at midnight in Bangladesh time. Blank deadlines stay open.
+- `/career-opportunities/[id]`: shareable details for an open job, including
+  Requirements, Responsibilities & Context, Skills, and Salary & Benefits.
+- The job editor supports vacancy, age range, education, preferred institutions,
+  relevant business areas, freshers preference, skills, benefits and workplace.
+  A blank published date is filled on first publication; a manually entered date
+  is a display date, not a scheduling control. Status controls visibility.
+- The employer is fixed to Pranto Agro Research & Development Initiatives in the
+  header and page title. There are no company fields or duplicate company section.
+- Save bookmarks a job on the current browser. The careers list's Saved on this
+  browser filter shows bookmarked open jobs. Share links open the specific job.
+  Private application insights and applicant information are never public.
 - Apply Now opens a large responsive form with personal details, education,
   experience, availability, optional salary/portfolio/cover letter, CV and consent.
 - Accepted CVs: PDF, DOC, DOCX; maximum 3 MB. Content signatures are checked on the
