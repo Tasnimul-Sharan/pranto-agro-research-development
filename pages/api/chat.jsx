@@ -3,10 +3,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  // You are a helpful assistant for "Anondo Baari" — a sanctuary of wellness and dignity
-  // for senior citizens in Purbachal, Dhaka.
 
-  // Answer only using the following information (never make up information outside this content):
   try {
     const { message } = req.body;
     const systemPrompt = `
@@ -129,7 +126,6 @@ If you don’t find the answer in the above content, reply:
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          //   Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
           Authorization:
             "Bearer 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",
         },

@@ -1,4 +1,3 @@
--- Run after recruitment.sql, including on existing installations.
 begin;
 
 create table if not exists public.recruitment_cv_deletions (
@@ -9,8 +8,6 @@ alter table public.recruitment_cv_deletions enable row level security;
 revoke all on public.recruitment_cv_deletions from anon, authenticated;
 grant all on public.recruitment_cv_deletions to service_role;
 
--- The row lock prevents restoration or new applications during deletion.
--- Keep file IDs durably queued before deleting their application records.
 create or replace function public.recruitment_permanently_delete_job(target_id uuid, confirmation text)
 returns integer language plpgsql set search_path = '' as $$
 declare selected_job public.recruitment_jobs; removed integer;

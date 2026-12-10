@@ -38,7 +38,6 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* 📧 Email */}
             <div className="flex items-center gap-2">
               <div className="bg-white p-3 rounded-full">
                 <IoMail className="text-primary text-xl" />
@@ -49,10 +48,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* 🩶 Main Footer Area */}
       <div className="bg-[#FEFDF5] py-16 relative overflow-hidden">
         <div className="custom-container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 px-6">
-          {/* 1️⃣ Logo + Description */}
           <div>
             <div className="w-full mb-4 relative">
               <Image
@@ -108,7 +105,6 @@ export default function Footer() {
                 { name: "Services", href: "/services" },
                 { name: "About Us", href: "/about" },
                 { name: "Gallery", href: "/gallery" },
-                // { name: "Blogs", href: "/blogs" },
                 { name: "Contact Us", href: "/contact" },
                 { name: "Careers", href: "/career-opportunities" },
                 { name: "Recruitment Privacy", href: "/recruitment-privacy" },
@@ -159,7 +155,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* ⚪ Bottom Border & Copyright */}
         <div className="flex justify-center mt-10 pt-6 text-center text-sm text-gray-600">
           <div className="w-[90%] md:w-[70%] border-t border-gray-200 pt-6">
             <div className="flex flex-col md:flex-row justify-center items-center gap-4">

@@ -14,13 +14,11 @@ export default apiHandler(["PATCH", "DELETE"], async (req, res) => {
       if (error.code === "22023") throw new RequestError("Type the exact job title to confirm.");
       throw deletionSetupError(error);
     }
-    // Database deletion has committed. A provider outage must not lose queued file IDs.
     let cleanup;
     try { cleanup = await cleanupCVs(db); }
     catch { cleanup = { pending: null }; }
     return res.status(200).json({ deleted: true, cleanup });
   }
-  // Trash uses the existing archived status so applicant records and CVs remain intact.
   const update = req.method === "DELETE" ? { status: "archived" } : validateJob(req.body);
   if (update.status === "published" && !isJobOpen(update)) throw new RequestError("Choose a current or future deadline before publishing.");
   const { data, error } = await db.from("recruitment_jobs").update(update).eq("id", validId(req.query.id)).select().maybeSingle();

@@ -81,14 +81,6 @@ export default function WhyUsSection() {
       </div>
 
       <div className="lg:w-1/2 w-full bg-primary/90 text-white px-6 lg:px-12 py-20 md:py-36 lg:py-28 relative flex flex-col justify-between">
-        {/* <div className="absolute top-0 right-0 w-[250px] h-[250px] opacity-15 pointer-events-none">
-          <Image
-            src="/images/leaf-bg.png"
-            alt="Leaf background"
-            fill
-            className="object-contain"
-          />
-        </div> */}
 
         <div>
           <p className="uppercase font-medium text-sm tracking-widest mb-3">

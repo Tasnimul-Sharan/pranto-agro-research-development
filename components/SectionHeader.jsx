@@ -29,12 +29,10 @@ export default function SectionHeader({
         </div>
       )}
 
-      {/* Title */}
       <h2 className="text-4xl md:text-5xl font-extrabold text-primary mb-4 tracking-tight">
         {title}
       </h2>
 
-      {/* Description */}
       {description && (
         <p className="text-lg text-gray-600 leading-relaxed">{description}</p>
       )}

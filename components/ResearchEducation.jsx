@@ -12,7 +12,6 @@ import {
 
 import SectionHeader from "./SectionHeader";
 
-// Slick styles
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -96,7 +95,6 @@ export default function ResearchEducation() {
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    priority={index === 0}
                   />
                 </div>
               ))}

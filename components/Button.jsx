@@ -1,10 +1,12 @@
 import React from "react";
+import Link from "next/link";
 
 export default function Button({
   children,
   className = "",
   variant = "primary",
   size = "md",
+  href,
   ...props
 }) {
   let base =
@@ -20,12 +22,10 @@ export default function Button({
     md: "px-6 py-3 text-base",
     lg: "px-8 py-3 text-lg",
   };
-  return (
-    <button
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
+  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+  return href ? (
+    <Link href={href} className={classes} {...props}>{children}</Link>
+  ) : (
+    <button className={classes} {...props}>{children}</button>
   );
 }

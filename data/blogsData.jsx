@@ -17,15 +17,6 @@ export const blogsData = {
       desc: "Discover how Pranto Agro is developing a unique agro-tourism park that combines sustainable farming, fisheries, research, education, and riverine rural hospitality in one natural destination.",
       slug: "sustainable-agro-tourism-bangladesh",
     },
-    // {
-    //   id: 2,
-    //   img: "/blogs/vision/vision-1.jpg",
-    //   date: "05 AUGUST, 2025",
-    //   author: "BY PRANTO AGRO",
-    //   title: "Our Vision: Research, Education & Eco-Friendly Agro-Tourism",
-    //   desc: "Pranto Agro aims to become a leading center for sustainable agriculture, scientific research, biodiversity conservation, and practical education for future farmers, students, and researchers.",
-    //   slug: "vision-mission-pranto-agro",
-    // },
     {
       id: 3,
       img: "/categories/features/farming3.jpg",
@@ -53,15 +44,6 @@ export const blogsData = {
       desc: "Experience farm stays, traditional meals, crop planting, fish feeding, boat rides, bird watching, nature trails, bonfires, folk music, and hands-on workshops in a peaceful river island setting.",
       slug: "agro-tourism-experience",
     },
-    // {
-    //   id: 6,
-    //   img: "/blogs/research/research-1.jpg",
-    //   date: "25 AUGUST, 2025",
-    //   author: "BY PRANTO AGRO",
-    //   title: "A Living Laboratory for Agricultural Students & Researchers",
-    //   desc: "Pranto Agro supports students, researchers, and future farmers with land access, pilot experiments, field preparation, planting, weeding, harvesting support, on-site lodging, and practical learning.",
-    //   slug: "research-education-pranto-agro",
-    // },
     {
       id: 7,
       img: "/blogs/museum/museum-1.jpg",

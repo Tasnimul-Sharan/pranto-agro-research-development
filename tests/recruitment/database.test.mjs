@@ -10,7 +10,7 @@ test("PostgreSQL schema enforces privacy, duplicate prevention, deadlines and ra
       create schema auth; create table auth.users(id uuid primary key, email text);`);
     const sql = await readFile(new URL("../../supabase/recruitment.sql", import.meta.url), "utf8");
     await db.exec(sql);
-    await db.exec(sql); // Re-running setup is safe.
+    await db.exec(sql);
     const deletionSql = await readFile(new URL("../../supabase/recruitment-permanent-delete.sql", import.meta.url), "utf8");
     await db.exec(deletionSql);
     await db.exec(deletionSql);

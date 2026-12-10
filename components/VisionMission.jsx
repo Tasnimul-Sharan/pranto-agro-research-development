@@ -22,7 +22,6 @@ export default function VisionMission() {
   return (
     <section className="py-20 bg-gradient-to-br from-green-50 via-white to-green-100">
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
         <div className="text-center mb-12">
           <h2 className="md:text-5xl font-bold text-primary mb-2">
             {visionMissionData.title}
@@ -30,9 +29,7 @@ export default function VisionMission() {
           <div className="h-1 w-20 bg-primary mx-auto rounded-full" />
         </div>
 
-        {/* Cards */}
         <div className="grid md:grid-cols-2 gap-8">
-          {/* Vision */}
           <div className="bg-white border border-green-100 rounded-2xl shadow-sm hover:shadow-lg transition-all p-8 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full blur-3xl opacity-40 -z-10" />
             <div className="flex items-center gap-3 mb-4">
@@ -46,7 +43,6 @@ export default function VisionMission() {
             </p>
           </div>
 
-          {/* Mission */}
           <div className="bg-white border border-green-100 rounded-2xl shadow-sm hover:shadow-lg transition-all p-8 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full blur-3xl opacity-40 -z-10" />
             <div className="flex items-center gap-3 mb-4">

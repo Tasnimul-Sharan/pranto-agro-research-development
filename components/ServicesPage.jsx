@@ -51,7 +51,6 @@ export default function ServicesPage() {
   return (
     <section className="min-h-screen bg-white text-gray-800 py-24 px-6">
       <div className="max-w-6xl mx-auto text-center">
-        {/* Header */}
         <h1 className="text-4xl md:text-5xl font-extrabold text-[#5b8c51] mb-4">
           Our Services
         </h1>
@@ -61,7 +60,6 @@ export default function ServicesPage() {
           agro-living experience.
         </p>
 
-        {/* Services Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-16">
           {services.map((service, index) => (
             <div
@@ -75,7 +73,6 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* CTA */}
         <div className="mt-20">
           <a
             href="/contact"

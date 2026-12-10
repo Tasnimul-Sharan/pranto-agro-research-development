@@ -25,7 +25,7 @@ export default function JobDetails({ job, available = true }) {
   const contentId = useId();
   const open = available && isJobOpen({ ...job, status: "published" }, now);
   useEffect(() => {
-    try { setSaved(localStorage.getItem(`pranto:saved-job:${job.id}`) === "true"); } catch { /* Storage may be disabled. */ }
+    try { setSaved(localStorage.getItem(`pranto:saved-job:${job.id}`) === "true"); } catch {  }
     setShareUrl(`${window.location.origin}/career-opportunities/${job.id}`);
     const timer = setInterval(() => setNow(new Date()), 30000);
     return () => clearInterval(timer);

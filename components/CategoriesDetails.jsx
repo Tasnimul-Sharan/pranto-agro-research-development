@@ -30,12 +30,6 @@ export default function CategoriesDetails({ category }) {
                 key={idx}
                 className="border border-green-100 rounded-xl p-6 hover:shadow-lg hover:border-primary transition-all transform duration-500"
               >
-                {/* <div className="flex items-center gap-3 mb-3">
-                  {icons[section.icon]}
-                  <h3 className="text-xl font-semibold text-green-800">
-                    {section.title}
-                  </h3>
-                </div> */}
                 <div className="flex items-center gap-3 mb-3">
                   {section.icon && (
                     <section.icon className="text-green-600 w-5 h-5" />
@@ -65,7 +59,6 @@ export default function CategoriesDetails({ category }) {
           </div>
         )}
 
-        {/* ✅ Checklist */}
         {checklist && checklist.length > 0 && (
           <ul className="space-y-3 mb-12 text-gray-700">
             {checklist.map((item, idx) => (
@@ -77,14 +70,12 @@ export default function CategoriesDetails({ category }) {
           </ul>
         )}
 
-        {/* 💬 Quote */}
         {quote && (
           <blockquote className="border-l-4 border-green-600 bg-green-50 p-5 rounded-md italic text-gray-700 mb-14">
             “{quote}”
           </blockquote>
         )}
 
-        {/* 🖼️ Sub Images */}
         {subImages && subImages.length > 0 && (
           <div className="grid md:grid-cols-2 gap-6">
             {subImages.map((img, idx) => (

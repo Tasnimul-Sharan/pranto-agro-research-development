@@ -1,6 +1,7 @@
 "use client";
 
 import Slider from "react-slick";
+import Image from "next/image";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { motion } from "framer-motion";
@@ -185,7 +186,6 @@ export default function ProductsSection() {
           title={productsData.productsHeader.title}
           description={productsData.productsHeader.description}
           icon={<FaSeedling />}
-          // align="left"
         />
 
         <Slider ref={sliderRef} {...settings} className="products-slider">
@@ -203,11 +203,13 @@ export default function ProductsSection() {
                 rounded-2xl overflow-hidden h-full flex flex-col
                 transition-all transform duration-700"
               >
-                <div className="overflow-hidden rounded-t-2xl">
-                  <img
+                <div className="relative h-96 overflow-hidden rounded-t-2xl">
+                  <Image
                     src={product.img}
                     alt={product.title}
-                    className="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1440px) 33vw, 460px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
 
@@ -219,7 +221,6 @@ export default function ProductsSection() {
                     {product.description}
                   </p>
 
-                  {/* Accent Line */}
                   <div className="mt-auto pt-4">
                     <div className="h-[2px] w-12 bg-gradient-to-r from-[#2e6b3f] to-[#c0a153] rounded-full group-hover:w-20 transition-all duration-500"></div>
                   </div>
@@ -229,7 +230,6 @@ export default function ProductsSection() {
           ))}
         </Slider>
 
-        {/* Navigation Arrows */}
         <div className="flex justify-center mt-8 gap-8">
           <PrevArrow onClick={() => sliderRef.current?.slickPrev()} />
           <NextArrow onClick={() => sliderRef.current?.slickNext()} />

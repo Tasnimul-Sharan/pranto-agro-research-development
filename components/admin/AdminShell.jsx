@@ -82,7 +82,6 @@ export default function AdminShell({
               </div>
             </div>
           </div>
-          {/* <span className={a.headerLabel}>Administration</span> */}
           <div className={a.headerRight}>
             <div className={a.account}>
               <span className={a.avatar}>

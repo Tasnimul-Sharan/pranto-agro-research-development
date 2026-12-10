@@ -29,7 +29,6 @@ export default apiHandler(["POST"], async (req, res) => {
     const upload = await media.uploader.upload(cv.filepath, {
       public_id: uploadedId, resource_type: "raw", type: "authenticated", overwrite: false,
     });
-    // Upload responses can contain a permanent signed URL; store an unsigned reference instead.
     const privateUrl = media.url(upload.public_id, {
       resource_type: "raw", type: "authenticated", secure: true, sign_url: false,
     });
@@ -45,7 +44,6 @@ export default apiHandler(["POST"], async (req, res) => {
   } finally {
     await cleanTemporaryFiles(temporaryFiles);
     if (uploadedId && !saved) {
-      // An insert response may be lost after commit. Verify ownership before removing a CV.
       const { data: retained, error } = await db.from("recruitment_applications").select("id").eq("cv_public_id", uploadedId).maybeSingle();
       if (!error && !retained) await media.uploader.destroy(uploadedId, { resource_type: "raw", type: "authenticated" }).catch(() => {
         console.error("Recruitment CV cleanup failed; check orphaned authenticated assets.");

@@ -75,7 +75,6 @@ export default function FAQ({ faqData }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6 }}
     >
-      {/* Section Title */}
       <motion.h2
         className="text-center text-3xl font-bold mb-10"
         initial={{ opacity: 0, y: 30 }}
@@ -104,7 +103,6 @@ export default function FAQ({ faqData }) {
                   : "bg-gray-100 text-secondary"
               }`}
             >
-              {/* Question Row */}
               <div className="flex items-center justify-between px-4 py-4">
                 <span
                   className={`font-semibold w-10 ${
@@ -127,21 +125,6 @@ export default function FAQ({ faqData }) {
                 </span>
               </div>
 
-              {/* Answer with expand/collapse animation */}
-              {/* <AnimatePresence initial={false}>
-                {isActive && (
-                  <motion.div
-                    key="answer"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="px-14 pb-4 text-sm overflow-hidden"
-                  >
-                    {faq.answer}
-                  </motion.div>
-                )}
-              </AnimatePresence> */}
               <div
                 ref={(el) => (answerRefs.current[index] = el)}
                 className="px-14 pb-4 text-sm overflow-hidden"

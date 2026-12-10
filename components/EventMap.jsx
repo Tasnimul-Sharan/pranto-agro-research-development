@@ -23,9 +23,8 @@ const Popup = dynamic(() => import("react-leaflet").then((mod) => mod.Popup), {
 export default function EventMap() {
   const [customIcon, setCustomIcon] = useState(null);
 
-  // Coordinates
-  const dhakaOffice = [23.729465, 90.417043]; // Motijheel, Dhaka (Corporate Office)
-  const horipur = [23.5888, 90.7695]; // Approx: Horipur Village, Meghna Upazila, Comilla District
+  const dhakaOffice = [23.729465, 90.417043];
+  const horipur = [23.5888, 90.7695];
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -68,7 +67,6 @@ export default function EventMap() {
 
         {customIcon && (
           <>
-            {/* Corporate Office (Dhaka) */}
             <Marker
               position={dhakaOffice}
               icon={customIcon}
@@ -83,7 +81,6 @@ export default function EventMap() {
               </Popup>
             </Marker>
 
-            {/* Main Site (Horipur Village, Comilla) */}
             <Marker
               position={horipur}
               icon={customIcon}

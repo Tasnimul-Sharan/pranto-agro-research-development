@@ -1,7 +1,3 @@
--- Pranto Agro: run this whole file once in Supabase SQL Editor.
--- Creates only recruitment tables, views and functions; existing site data is unchanged.
-
--- Run once in Supabase SQL Editor. This does not modify existing project tables.
 begin;
 
 create table if not exists public.recruitment_admins (
@@ -67,7 +63,6 @@ alter table public.recruitment_admins enable row level security;
 alter table public.recruitment_jobs enable row level security;
 alter table public.recruitment_applications enable row level security;
 alter table public.recruitment_rate_limits enable row level security;
--- All reads and writes pass through server APIs. Authenticated users cannot self-promote.
 revoke all on public.recruitment_admins, public.recruitment_jobs, public.recruitment_applications, public.recruitment_rate_limits from anon, authenticated;
 grant all on public.recruitment_admins, public.recruitment_jobs, public.recruitment_applications, public.recruitment_rate_limits to service_role;
 
@@ -92,7 +87,6 @@ begin
   end if;
 end $$;
 
--- Record first publication, not every edit or restoration from Trash.
 create or replace function public.recruitment_set_published_date()
 returns trigger language plpgsql set search_path = public as $$
 begin
@@ -107,12 +101,10 @@ drop trigger if exists recruitment_jobs_published_date on public.recruitment_job
 create trigger recruitment_jobs_published_date before insert or update on public.recruitment_jobs
   for each row execute function public.recruitment_set_published_date();
 
--- Existing publication dates were not stored; retain their original display fallback.
 update public.recruitment_jobs
 set published_date = (created_at at time zone 'Asia/Dhaka')::date
 where published_date is null and status in ('published', 'closed', 'archived');
 
--- Keep the original columns in the original order; append the new public fields.
 create or replace view public.recruitment_open_jobs with (security_invoker = true) as
 select id, title, department, location, type, experience, salary, deadline,
   description, responsibilities, requirements, created_at,
@@ -123,7 +115,6 @@ from public.recruitment_jobs
 where status = 'published'
   and (deadline is null or deadline >= (now() at time zone 'Asia/Dhaka')::date);
 
--- Public pages still read through the server API, not unrestricted browser access.
 revoke all on public.recruitment_open_jobs from anon, authenticated;
 grant select on public.recruitment_open_jobs to service_role;
 notify pgrst, 'reload schema';
@@ -142,7 +133,6 @@ drop trigger if exists recruitment_applications_updated on public.recruitment_ap
 create trigger recruitment_applications_updated before update on public.recruitment_applications
 for each row execute function public.recruitment_touch_updated_at();
 
--- Lock the job against concurrent closing while accepting an application.
 create or replace function public.recruitment_require_open_job() returns trigger
 language plpgsql set search_path = '' as $$
 declare selected_job public.recruitment_jobs;
@@ -159,7 +149,6 @@ drop trigger if exists recruitment_application_open_job on public.recruitment_ap
 create trigger recruitment_application_open_job before insert on public.recruitment_applications
 for each row execute function public.recruitment_require_open_job();
 
--- Atomic across server instances; expired IP hashes are removed on subsequent requests.
 create or replace function public.recruitment_take_rate_limit(bucket_key text) returns boolean
 language plpgsql set search_path = '' as $$
 declare hits integer;
@@ -178,12 +167,7 @@ revoke all on function public.recruitment_touch_updated_at(), public.recruitment
 
 commit;
 
--- AFTER creating your user in Authentication > Users, run separately:
--- insert into public.recruitment_admins (user_id)
--- select id from auth.users where lower(email) = lower('YOUR_ADMIN_EMAIL')
--- on conflict (user_id) do nothing;
 
--- Run after recruitment.sql, including on existing installations.
 begin;
 
 create table if not exists public.recruitment_cv_deletions (
@@ -194,8 +178,6 @@ alter table public.recruitment_cv_deletions enable row level security;
 revoke all on public.recruitment_cv_deletions from anon, authenticated;
 grant all on public.recruitment_cv_deletions to service_role;
 
--- The row lock prevents restoration or new applications during deletion.
--- Keep file IDs durably queued before deleting their application records.
 create or replace function public.recruitment_permanently_delete_job(target_id uuid, confirmation text)
 returns integer language plpgsql set search_path = '' as $$
 declare selected_job public.recruitment_jobs; removed integer;
@@ -222,8 +204,6 @@ grant execute on function public.recruitment_permanently_delete_job(uuid, text) 
 
 commit;
 
--- Create admin@prantoardi.com in Authentication > Users first, then re-run this
--- statement if the user did not exist when this setup was executed.
 insert into public.recruitment_admins(user_id)
 select id from auth.users where lower(email) = 'admin@prantoardi.com'
 on conflict (user_id) do nothing;

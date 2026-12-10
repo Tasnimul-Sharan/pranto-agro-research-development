@@ -1,14 +1,12 @@
 "use client";
-import React, { useRef, useState, useEffect } from "react";
+import { useState } from "react";
 import Slider from "react-slick";
-import { gsap } from "gsap";
 import { motion } from "framer-motion";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { FaArrowLeft, FaArrowRight, FaLeaf } from "react-icons/fa";
 import Button from "./Button";
-import Link from "next/link";
-import useHasMounted from "@/Hooks/useHasMounted";
+import Image from "next/image";
 
 const sliderData = [
   {
@@ -41,27 +39,9 @@ const sliderData = [
 ];
 
 const LandingPage = () => {
-  const hasMounted = useHasMounted();
   const [activeIndex, setActiveIndex] = useState(0);
-  const sliderRef = useRef(null);
-  const textRefs = useRef([]);
-
-  useEffect(() => {
-    if (!hasMounted) return;
-
-    const currentText = textRefs.current[activeIndex];
-    if (currentText) {
-      gsap.fromTo(
-        currentText,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-      );
-    }
-  }, [activeIndex, hasMounted]);
-
-  if (!hasMounted) {
-    return <div className="w-full h-[80vh] bg-black" />;
-  }
+  const [primaryLoaded, setPrimaryLoaded] = useState(false);
+  const [visitedSlides, setVisitedSlides] = useState([0]);
 
   const settings = {
     dots: false,
@@ -75,7 +55,12 @@ const LandingPage = () => {
     arrows: true,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
-    beforeChange: (_, next) => setActiveIndex(next),
+    beforeChange: (_, next) => {
+      setActiveIndex(next);
+      setVisitedSlides((previous) =>
+        previous.includes(next) ? previous : [...previous, next],
+      );
+    },
   };
 
   const textVariants = {
@@ -88,93 +73,111 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="relative w-full overflow-hidden group">
-      <Slider ref={sliderRef} {...settings}>
-        {sliderData.map((slide, index) => (
-          <div key={index} className="relative w-full md:py-96 py-60">
-            <motion.div
-              initial={{ scale: 1.2 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 5, ease: "easeOut" }}
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${slide.image})` }}
-            />
+    <div className="relative w-full overflow-hidden group bg-black">
+      <Slider {...settings}>
+        {sliderData.map((slide, index) => {
+          const isFirst = index === 0;
+          const Heading = isFirst ? motion.h1 : motion.h2;
 
-            <div className="absolute inset-0 bg-secondary bg-opacity-50" />
-
-            <motion.div
-              ref={(el) => (textRefs.current[index] = el)}
-              className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center text-white z-10 px-4"
-              initial="hidden"
-              animate={activeIndex === index ? "visible" : "hidden"}
-              variants={{ visible: { transition: { staggerChildren: 0.3 } } }}
-            >
-              <motion.p
-                className="uppercase tracking-[0.3em] text-sm text-green-200 inline-flex items-center gap-3 border border-primary rounded-full px-4 py-1 bg-emerald-950/20 backdrop-blur-sm"
-                variants={textVariants}
-              >
-                <FaLeaf className="text-primary text-sm" />
-                {slide.subtitle}
-              </motion.p>
-
-              <motion.h1
-                className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight"
-                style={{ maxWidth: "900px" }}
-                variants={textVariants}
-              >
-                {slide.title}
-              </motion.h1>
-
-              <motion.p
-                className="mt-3 text-base md:text-lg max-w-2xl text-gray-200"
-                variants={textVariants}
-              >
-                {slide.description}
-              </motion.p>
-
+          return (
+            <div key={slide.image} className="relative w-full md:py-96 py-60">
               <motion.div
-                className="mt-6 flex gap-4 flex-wrap"
-                variants={textVariants}
+                initial={{ scale: 1.2 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 5, ease: "easeOut" }}
+                className="absolute inset-0"
               >
-                {slide.primaryButton && (
-                  <Link href={slide.primaryButton.link}>
-                    <Button variant="primary">
-                      {slide.primaryButton.text}
-                    </Button>
-                  </Link>
-                )}
-                {slide.secondaryButton && (
-                  <Link href={slide.secondaryButton.link}>
-                    <Button variant="outline">
-                      {slide.secondaryButton.text}
-                    </Button>
-                  </Link>
+                {(primaryLoaded || visitedSlides.includes(index)) && (
+                  <Image
+                    src={slide.image}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    preload={isFirst}
+                    loading={isFirst ? undefined : "eager"}
+                    fetchPriority={isFirst ? undefined : "low"}
+                    onLoad={isFirst ? () => setPrimaryLoaded(true) : undefined}
+                    onError={isFirst ? () => setPrimaryLoaded(true) : undefined}
+                    className="object-cover object-center"
+                  />
                 )}
               </motion.div>
-            </motion.div>
-          </div>
-        ))}
+
+              <div className="absolute inset-0 bg-secondary bg-opacity-50" />
+
+              <motion.div
+                className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center text-white z-10 px-4"
+                initial={isFirst ? false : "hidden"}
+                animate={activeIndex === index ? "visible" : "hidden"}
+                variants={{ visible: { transition: { staggerChildren: 0.3 } } }}
+              >
+                <motion.p
+                  className="uppercase tracking-[0.3em] text-sm text-green-200 inline-flex items-center gap-3 border border-primary rounded-full px-4 py-1 bg-emerald-950/20 backdrop-blur-sm"
+                  variants={textVariants}
+                >
+                  <FaLeaf className="text-primary text-sm" />
+                  {slide.subtitle}
+                </motion.p>
+
+                <Heading
+                  className="text-4xl md:text-6xl font-serif italic font-semibold leading-tight"
+                  style={{ maxWidth: "900px" }}
+                  variants={textVariants}
+                >
+                  {slide.title}
+                </Heading>
+
+                <motion.p
+                  className="mt-3 text-base md:text-lg max-w-2xl text-gray-200"
+                  variants={textVariants}
+                >
+                  {slide.description}
+                </motion.p>
+
+                <motion.div
+                  className="mt-6 flex gap-4 flex-wrap"
+                  variants={textVariants}
+                >
+                  {slide.primaryButton && (
+                    <Button href={slide.primaryButton.link} variant="primary">
+                      {slide.primaryButton.text}
+                    </Button>
+                  )}
+                  {slide.secondaryButton && (
+                    <Button href={slide.secondaryButton.link} variant="outline">
+                      {slide.secondaryButton.text}
+                    </Button>
+                  )}
+                </motion.div>
+              </motion.div>
+            </div>
+          );
+        })}
       </Slider>
     </div>
   );
 };
 
 const PrevArrow = ({ onClick }) => (
-  <div
-    className="absolute z-20 top-1/2 left-6 -translate-y-1/2 bg-primary text-white p-4 rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+  <button
+    type="button"
+    aria-label="Previous slide"
+    className="absolute z-20 top-1/2 left-6 -translate-y-1/2 bg-primary text-white p-4 rounded-full cursor-pointer opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-700"
     onClick={onClick}
   >
     <FaArrowLeft />
-  </div>
+  </button>
 );
 
 const NextArrow = ({ onClick }) => (
-  <div
-    className="absolute z-20 top-1/2 right-6 -translate-y-1/2 bg-primary text-white p-4 rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+  <button
+    type="button"
+    aria-label="Next slide"
+    className="absolute z-20 top-1/2 right-6 -translate-y-1/2 bg-primary text-white p-4 rounded-full cursor-pointer opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-700"
     onClick={onClick}
   >
     <FaArrowRight />
-  </div>
+  </button>
 );
 
 export default LandingPage;

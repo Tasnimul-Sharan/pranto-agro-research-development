@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/router";
 import { motion } from "framer-motion";
 import {
   FaSeedling,
@@ -13,11 +14,14 @@ import {
 import { AiFillCheckCircle } from "react-icons/ai";
 import { FiXCircle } from "react-icons/fi";
 import SectionHeader from "./SectionHeader";
+import { getPreOrderProduct } from "@/data/preOrderProducts.mjs";
 
 const WEB3FORMS_ACCESS_KEY = "0bd796bc-7d59-419f-b574-9f6fc5bdf102";
 
 const inputClass =
   "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 transition duration-300 placeholder:text-gray-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10";
+
+const preOrderType = "Product Pre-Order";
 
 const productOptions = [
   {
@@ -36,12 +40,13 @@ const productOptions = [
   { name: "Capsicum (Bell Peppers)" },
   { name: "Squash (Zucchini)" },
   { name: "Commercial Grapevines" },
-  { name: "Tomatoes" },
+  { name: getPreOrderProduct("tomato").bookingName },
   { name: "Green Chilli" },
   { name: "Radish" },
   { name: "Cauliflower" },
   { name: "Calabash (Lau)" },
-  { name: "Cucumber" },
+  { name: getPreOrderProduct("cucumber").bookingName },
+  { name: getPreOrderProduct("lettuce").bookingName },
   { name: "Bean" },
   { name: "Flat Bean" },
   { name: "Sponge Gourd" },
@@ -58,7 +63,7 @@ const bookingTypes = [
     icon: FaSeedling,
   },
   {
-    title: "Product Pre-Order",
+    title: preOrderType,
     icon: FaTruck,
   },
   {
@@ -72,14 +77,23 @@ const bookingTypes = [
 ];
 
 export default function BookNowSection() {
-  const [bookingType, setBookingType] = useState("Farm Visit");
+  const router = useRouter();
+  const product = router.isReady ? getPreOrderProduct(router.query.product) : undefined;
+
+  return <BookingSection key={product?.id ?? "default"} product={product} />;
+}
+
+function BookingSection({ product }) {
+  const [bookingType, setBookingType] = useState(product ? preOrderType : "Farm Visit");
   const [selectedVariant, setSelectedVariant] = useState("");
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const [selectedProducts, setSelectedProducts] = useState([]);
+  const [selectedProducts, setSelectedProducts] = useState(product ? [product.bookingName] : []);
+  const [productError, setProductError] = useState(false);
 
   const toggleProduct = (product) => {
+    setProductError(false);
     setSelectedProducts((prev) =>
       prev.includes(product)
         ? prev.filter((item) => item !== product)
@@ -89,15 +103,25 @@ export default function BookNowSection() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const formElement = e.currentTarget;
+
+    if (bookingType === preOrderType && selectedProducts.length === 0) {
+      setProductError(true);
+      formElement.querySelector('input[type="checkbox"]')?.focus();
+      return;
+    }
 
     setLoading(true);
     setStatus(null);
 
     try {
-      const form = new FormData(e.currentTarget);
+      const form = new FormData(formElement);
 
-      form.append("selected_products", selectedProducts.join(", "));
-      form.append("selected_variant", selectedVariant);
+      form.append("booking_type", bookingType);
+      if (bookingType === preOrderType) {
+        form.append("selected_products", selectedProducts.join(", "));
+        form.append("selected_variant", selectedProducts.includes("Mango") ? selectedVariant : "");
+      }
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -108,8 +132,9 @@ export default function BookNowSection() {
 
       if (result.success) {
         setStatus("success");
-        e.target.reset();
+        formElement.reset();
         setSelectedProducts([]);
+        setSelectedVariant("");
       } else {
         throw new Error("Submission failed");
       }
@@ -136,19 +161,6 @@ export default function BookNowSection() {
           viewport={{ once: true }}
           className="mb-14 text-center"
         >
-          {/* <span className="font-semibold uppercase tracking-[4px] text-primary">
-            Book Now
-          </span>
-
-          <h2 className="mt-3 text-4xl font-bold text-secondary">
-            Book Your Agro Experience
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-3xl text-gray-500">
-            Visit Pranto Agro, pre-order fresh produce, explore fisheries, or
-            arrange educational and corporate agro tours directly from our
-            website.
-                  </p> */}
 
           <SectionHeader
             icon={<FaFirstOrder className="text-xl text-primary" />}
@@ -159,7 +171,6 @@ export default function BookNowSection() {
         </motion.div>
 
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* LEFT SIDE */}
           <div className="rounded-[30px] bg-gradient-to-br from-[#214f2d] via-primary to-[#728329] p-8 text-white shadow-xl">
             <h3 className="text-3xl font-bold">Why Book With Us?</h3>
 
@@ -186,9 +197,8 @@ export default function BookNowSection() {
             </div>
           </div>
 
-          {/* FORM */}
           <div className="rounded-[30px] bg-white p-8 shadow-2xl shadow-primary/10">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form id="booking-form" onSubmit={handleSubmit} className="scroll-mt-40 space-y-6">
               <input
                 type="hidden"
                 name="access_key"
@@ -215,6 +225,7 @@ export default function BookNowSection() {
                         type="button"
                         key={item.title}
                         onClick={() => setBookingType(item.title)}
+                        aria-pressed={bookingType === item.title}
                         className={`rounded-2xl border p-4 text-left transition-all ${
                           bookingType === item.title
                             ? "border-primary bg-primary text-white"
@@ -264,9 +275,7 @@ export default function BookNowSection() {
                 className={inputClass}
               />
 
-              {/* Product Selection */}
-              {(bookingType === "Product Pre-Order" ||
-                bookingType === "Wholesale Purchase") && (
+              {bookingType === preOrderType && (
                 <div>
                   <label className="mb-3 block text-sm font-semibold">
                     Select Products
@@ -288,7 +297,6 @@ export default function BookNowSection() {
                           {product.name}
                         </label>
 
-                        {/* Variant Selection */}
                         {selectedProducts.includes(product.name) &&
                           product.variants && (
                             <div className="mt-4">
@@ -316,34 +324,14 @@ export default function BookNowSection() {
                       </div>
                     ))}
                   </div>
+                  {productError && (
+                    <p role="alert" className="mt-2 text-sm text-red-600">Select at least one product.</p>
+                  )}
                 </div>
               )}
 
-              {/* Visit Details */}
-              {/* <div className="grid gap-5 md:grid-cols-2">
-                <input type="date" name="visit_date" className={inputClass} />
 
-                <input type="time" name="visit_time" className={inputClass} />
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                <input
-                  type="number"
-                  name="visitors"
-                  placeholder="No. of Visitors"
-                  className={inputClass}
-                />
-
-                <input
-                  type="text"
-                  name="quantity"
-                  placeholder="Quantity (KG/Ton)"
-                  className={inputClass}
-                />
-              </div> */}
-
-              {/* Visit Details */}
-              {bookingType !== "Product Pre-Order" && (
+              {bookingType !== preOrderType && (
                 <>
                   <div className="grid gap-5 md:grid-cols-2">
                     <input
@@ -370,8 +358,7 @@ export default function BookNowSection() {
                 </>
               )}
 
-              {/* Quantity */}
-              {bookingType === "Product Pre-Order" && (
+              {bookingType === preOrderType && (
                 <input
                   type="text"
                   name="quantity"

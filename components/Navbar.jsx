@@ -278,111 +278,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* {open && (
-          <ul className="md:hidden bg-white border-t px-6 py-4 space-y-3 font-medium">
-            {links.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block hover:text-primary"
-                >
-                  {link.name}
-                </Link>
-
-                {link.href === "/category" && (
-                  <div className="mt-2 space-y-2 border-l border-primary/20 pl-4">
-                    {categories.map((category) => (
-                      <Link
-                        key={category.slug}
-                        href={`/category/${category.slug}`}
-                        onClick={() => setOpen(false)}
-                        className="block text-sm text-gray-600 hover:text-primary"
-                      >
-                        {category.title}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </li>
-            ))}
-            <li className="pt-3">
-              <Link
-                href="/book-now"
-                onClick={() => setOpen(false)}
-                className="block rounded-lg bg-primary px-4 py-3 text-center font-semibold text-white"
-              >
-                Book Now
-              </Link>
-            </li>
-            <div className="mt-5 border-t pt-5 space-y-3 text-sm text-gray-600">
-              <div className="flex items-center gap-2">
-                <FaPhoneAlt className="text-primary" />
-                <span>+88 01318 252029</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <FaEnvelope className="text-primary" />
-                <span>prantoagrobd@gmail.com</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <FaClock className="text-primary" />
-                <span>{navbarData.hours}</span>
-              </div>
-
-              <select
-                className="w-full rounded-md border p-2 text-sm"
-                onChange={(e) => {
-                  const selectedLang = e.target.value;
-                  if (!selectedLang) return;
-
-                  const combo = document.querySelector(".goog-te-combo");
-
-                  if (combo) {
-                    combo.value = selectedLang;
-                    combo.dispatchEvent(new Event("change"));
-                  }
-                }}
-              >
-                <option value="">Language</option>
-                <option value="en">English</option>
-                <option value="bn">Bangla</option>
-              </select>
-
-              <div className="flex items-center justify-center gap-4 pt-2 text-lg">
-                <a
-                  href="https://www.facebook.com/PrantoAgroRDI/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:scale-110 transition"
-                >
-                  <FaFacebookF />
-                </a>
-
-                <a
-                  href="https://www.instagram.com/pranto_ardi/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:scale-110 transition"
-                >
-                  <FaInstagram />
-                </a>
-
-                <a
-                  href="https://www.youtube.com/@PrantoARDI-BD"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:scale-110 transition"
-                >
-                  <FaYoutube />
-                </a>
-              </div>
-            </div>
-          </ul>
-        )} */}
         <>
-          {/* Backdrop */}
           <div
             onClick={() => setOpen(false)}
             className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-all duration-500 ${
@@ -390,13 +286,11 @@ export default function Navbar() {
             }`}
           />
 
-          {/* Drawer */}
           <div
             className={`fixed top-0 right-0 z-50 h-screen w-[85%] max-w-[380px] bg-white shadow-2xl transition-all duration-500 ease-out ${
               open ? "translate-x-0" : "translate-x-full"
             }`}
           >
-            {/* Header */}
             <div className="flex items-center justify-between border-b px-4 py-1">
               <Image src="/logo/logo.png" alt="Logo" width={80} height={80} />
 
@@ -408,7 +302,6 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Menu */}
             <div className="h-[calc(100vh-90px)] overflow-y-auto px-6 py-5">
               <div className="space-y-2">
                 <Link
@@ -427,7 +320,6 @@ export default function Navbar() {
                   About Us
                 </Link>
 
-                {/* Category Accordion */}
                 <div className="overflow-hidden rounded-xl border">
                   <button
                     onClick={() => setShowCategory(!showCategory)}
@@ -507,7 +399,6 @@ export default function Navbar() {
                 </Link>
               </div>
 
-              {/* CTA */}
               <Link
                 href="/book-now"
                 onClick={() => setOpen(false)}
@@ -516,7 +407,6 @@ export default function Navbar() {
                 Book Now
               </Link>
 
-              {/* Contact Card */}
               <div className="mt-6 rounded-3xl bg-gradient-to-br from-primary to-green-700 p-5 text-white shadow-2xl">
                 <h3 className="mb-4 text-lg font-bold">Contact Information</h3>
 

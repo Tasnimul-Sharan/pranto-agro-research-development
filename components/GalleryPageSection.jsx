@@ -70,7 +70,6 @@ export default function GalleryPageSection() {
     { img: "/gallery/research-1.jpg", date: "25 Feb 2026" },
     { img: "/gallery/research-2.jpg", date: "25 Feb 2026" },
 
-    // Farming Images
     { img: "/categories/features/farming0-1.jpg", date: "13 Feb 2026" },
     { img: "/categories/features/farming1.jpg", date: "13 Feb 2026" },
     { img: "/categories/features/farming2.jpg", date: "14 Feb 2026" },
@@ -78,15 +77,12 @@ export default function GalleryPageSection() {
     { img: "/categories/features/farming4.jpg", date: "18 Feb 2026" },
     { img: "/categories/features/farming5.jpg", date: "18 Feb 2026" },
 
-    // Tour Images
     { img: "/categories/features/tour7.jpeg", date: "20 Apr 2026" },
     { img: "/categories/features/tour8.jpg", date: "20 Apr 2026" },
     { img: "/categories/features/tour9.jpg", date: "20 Apr 2026" },
     { img: "/categories/agrotourism-1.jpg", date: "22 Apr 2026" },
     { img: "/categories/features/tour11.jpg", date: "22 Apr 2026" },
-    // { img: "/categories/features/tour12.jpg", date: "22 Apr 2026" },
     { img: "/gallery/tent-view-1.jpg", date: "25 Feb 2026" },
-    // { img: "/gallery/tent-view-2.jpg", date: "25 Feb 2026" },
     { img: "/gallery/playing1.jpg", date: "25 Feb 2026" },
     { img: "/gallery/playing2.jpg", date: "25 Feb 2026" },
   ];
@@ -138,7 +134,6 @@ export default function GalleryPageSection() {
             key={idx}
             variants={item}
             className="relative overflow-hidden rounded-md group cursor-pointer"
-            // onClick={() => router.push(`/gallery/${itemData.slug}`)}
             onClick={() => handleImageClick(idx)}
           >
             <Image
@@ -149,7 +144,6 @@ export default function GalleryPageSection() {
               className="w-full h-full object-cover transition-all transform duration-1000 ease-in group-hover:scale-125"
             />
 
-            {/* Hover Overlay */}
             <div className="absolute inset-0 flex items-end justify-center p-4">
               <button
                 className="opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0

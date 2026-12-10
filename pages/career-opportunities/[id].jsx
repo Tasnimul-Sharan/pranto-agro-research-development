@@ -20,7 +20,7 @@ export default function JobPage({ initialJob, loadError = false }) {
         const response = await fetch(`/api/recruitment/jobs/${initialJob.id}`, { signal: controller.signal });
         if (response.status === 404) { setAvailable(false); return; }
         if (response.ok) { const data = await response.json(); setJob(data.job); setAvailable(true); }
-      } catch { /* Keep the last successful response during temporary network failures. */ }
+      } catch {  }
     }
     const timer = setInterval(refresh, 30000);
     window.addEventListener("focus", refresh);

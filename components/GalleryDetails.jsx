@@ -51,7 +51,6 @@ export default function GalleryDetails({ photo }) {
         ))}
       </div>
 
-      {/* Lightbox */}
       {isOpen && (
         <Lightbox
           open={isOpen}

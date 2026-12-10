@@ -63,7 +63,6 @@ textarea.input { resize: vertical; min-height: 100px; }
 .job { border: 1px solid #e2e8f0; background: white; border-radius: 8px; padding: 26px; }
 .job h3 { font-size: 22px; }
 .job p { white-space: pre-wrap; overflow-wrap: anywhere; }
-/* Keep the public careers experience independent of the admin redesign. */
 .publicCareer .button { background: #416e38; border-color: #416e38; border-radius: 6px; }
 .publicCareer .button:hover { background: #33592c; }
 .publicCareer .secondary { border-color: #cbd5e1; color: #374151; border-radius: 6px; }

@@ -79,45 +79,6 @@ export const blogDetailsData = {
       socialIcons,
     },
 
-    // {
-    //   slug: "vision-mission-pranto-agro",
-    //   blogPost: {
-    //     title: "Our Vision: Research, Education & Eco-Friendly Agro-Tourism",
-    //     image: "/blogs/vision/vision-1.jpg",
-    //     author: "Pranto Agro Management",
-    //     date: "05 AUGUST, 2025",
-    //     description:
-    //       "The vision of Pranto Agro is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education, rooted in high-value farming and biodiversity conservation. The project is designed to promote modern agriculture, support young researchers and farmers, offer meaningful agro-tourism experiences, and preserve Bangladesh’s agricultural heritage.",
-    //     checklist: [
-    //       "Aims to become a national center for sustainable agro-tourism, research, and education.",
-    //       "Promotes high-value agriculture and fisheries through practical demonstration.",
-    //       "Supports agricultural students, young researchers, scientists, and future farmers.",
-    //       "Preserves and showcases Bangladesh’s agricultural heritage through learning and experience.",
-    //     ],
-    //     subImages: ["/blogs/vision/vision-2.jpg", "/blogs/vision/vision-3.jpg"],
-    //     quote:
-    //       "Our vision is rooted in the soil, guided by research, and inspired by the future.",
-    //     postTags: ["Vision", "Mission", "Research"],
-    //     contentSections: [
-    //       {
-    //         heading: "Vision",
-    //         paragraphs: [
-    //           "Pranto Agro’s vision is to become Bangladesh’s leading center for sustainable agro-tourism, research, and education. This vision is rooted in high-value farming, biodiversity conservation, and responsible rural development.",
-    //           "The project is not designed only as a commercial farm. It is planned as a living educational destination where visitors, students, researchers, and farmers can understand the value of modern agriculture through direct experience.",
-    //         ],
-    //       },
-    //       {
-    //         heading: "Mission",
-    //         paragraphs: [
-    //           "The mission of Pranto Agro is to promote high-value agriculture and fisheries through research and demonstration. The project provides a practical platform where farming methods, fisheries systems, and sustainable technologies can be observed and tested.",
-    //           "Another major mission is to support the next generation of scientists and farmers. Pranto Agro encourages agricultural students, research teams, and young professionals to work with real land, crops, fisheries ponds, and rural production systems.",
-    //           "The project also aims to offer agro-tourism experiences that connect people to the land. Visitors can stay at the farm, enjoy traditional food, participate in activities, explore nature, and learn how agriculture shapes life and livelihood.",
-    //         ],
-    //       },
-    //     ],
-    //   },
-    //   socialIcons,
-    // },
 
     {
       slug: "high-value-farming-pranto-agro",

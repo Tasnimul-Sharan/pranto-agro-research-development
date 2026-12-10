@@ -18,7 +18,6 @@ test("CV validation works with only dependencies traced into the production func
   }
   const isolated = await mkdtemp(join(tmpdir(), "recruitment-production-"));
   try {
-    // Outside the repository, Node cannot fall back to untraced local dependencies.
     const files = manifest.files.map(file => relative(root, resolve(dirname(manifestPath), file)))
       .filter(file => file.startsWith(`node_modules${sep}`));
     files.push("lib/recruitment/upload.mjs", "lib/recruitment/validation.mjs", "lib/recruitment/job-details.mjs");

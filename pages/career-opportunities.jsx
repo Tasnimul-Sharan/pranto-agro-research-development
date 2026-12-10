@@ -39,25 +39,6 @@ export default function CareersPage() {
         <meta name="twitter:image" content={meta.image} />
       </Head>
 
-      {/* <header className="relative overflow-hidden bg-primary px-6 py-10 text-white">
-        <img
-          src="/hero-section/hero.jpg"
-          alt="Career opportunities at Pranto Agro Research & Development Initiatives"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-
-        <div className="absolute inset-0 bg-black/50" />
-
-        <div className="custom-container relative mx-auto">
-          <h1 className="text-3xl font-bold md:text-4xl">
-            Career Opportunities
-          </h1>
-
-          <p className="mt-3 text-base">
-            Pranto Agro Research &amp; Development Initiatives
-          </p>
-        </div>
-      </header> */}
       <HeroSection
         hero={{
           title: "Career Opportunities",

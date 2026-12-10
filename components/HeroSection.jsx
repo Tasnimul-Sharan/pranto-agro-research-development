@@ -7,7 +7,6 @@ const HeroSection = ({ hero }) => {
       <div
         className="absolute inset-0 transition bg-cover bg-center bg-no-repeat transform duration-1000 ease-out"
         style={{
-          // backgroundImage: `url('${hero.backgroundImage}')`,
           backgroundImage: `url('/hero-section/hero.jpg')`,
         }}
       >

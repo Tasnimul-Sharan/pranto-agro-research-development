@@ -1,5 +1,3 @@
--- Run in Supabase SQL Editor AFTER recruitment.sql.
--- Additive migration: existing jobs, applications, CVs and admin access are retained.
 begin;
 
 alter table public.recruitment_jobs
@@ -23,7 +21,6 @@ begin
   end if;
 end $$;
 
--- Record first publication, not every edit or restoration from Trash.
 create or replace function public.recruitment_set_published_date()
 returns trigger language plpgsql set search_path = public as $$
 begin
@@ -38,12 +35,10 @@ drop trigger if exists recruitment_jobs_published_date on public.recruitment_job
 create trigger recruitment_jobs_published_date before insert or update on public.recruitment_jobs
   for each row execute function public.recruitment_set_published_date();
 
--- Existing publication dates were not stored; retain their original display fallback.
 update public.recruitment_jobs
 set published_date = (created_at at time zone 'Asia/Dhaka')::date
 where published_date is null and status in ('published', 'closed', 'archived');
 
--- Keep the original columns in the original order; append the new public fields.
 create or replace view public.recruitment_open_jobs with (security_invoker = true) as
 select id, title, department, location, type, experience, salary, deadline,
   description, responsibilities, requirements, created_at,
@@ -54,7 +49,6 @@ from public.recruitment_jobs
 where status = 'published'
   and (deadline is null or deadline >= (now() at time zone 'Asia/Dhaka')::date);
 
--- Public pages still read through the server API, not unrestricted browser access.
 revoke all on public.recruitment_open_jobs from anon, authenticated;
 grant select on public.recruitment_open_jobs to service_role;
 notify pgrst, 'reload schema';

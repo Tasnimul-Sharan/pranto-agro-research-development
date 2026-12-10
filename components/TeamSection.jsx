@@ -51,7 +51,6 @@ export default function TeamSection() {
                 key={idx}
                 className="group relative rounded-lg overflow-hidden max-w-full text-center bg-primary/20"
               >
-                {/* Image */}
                 <div className="w-full relative">
                   <Image
                     src={member.img}
@@ -60,7 +59,6 @@ export default function TeamSection() {
                     height={800}
                     className="object-cover w-full h-[300px] group-hover:scale-105 transition duration-500"
                   />
-                  {/* Hover Social Icons */}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition duration-500">
                     <a
                       href={member.socials.facebook}

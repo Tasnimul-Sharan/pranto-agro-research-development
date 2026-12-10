@@ -49,9 +49,7 @@ export default function EnvironmentSustainability() {
             eco-education."
         />
 
-        {/* Main Content */}
         <div className="grid md:grid-cols-2 gap-10 items-center">
-          {/* Text Column */}
           <div>
             <p className="text-gray-700 mb-6 leading-relaxed">
               Pranto Agro integrates environmentally responsible methods across
@@ -79,8 +77,6 @@ export default function EnvironmentSustainability() {
             </p>
           </div>
 
-          {/* Image Column */}
-          {/* import Image from "next/image"; */}
 
           <div className="relative w-full md:h-[35rem] h-64 rounded-xl overflow-hidden">
             <Image
@@ -89,9 +85,7 @@ export default function EnvironmentSustainability() {
               fill
               className="object-cover transform hover:scale-105 transition duration-700"
               sizes="(max-width: 768px) 100vw, 50vw"
-              priority
             />
-            {/* <div className="absolute inset-0 bg-gradient-to-t from-green-900/30 to-transparent"></div> */}
           </div>
         </div>
       </div>

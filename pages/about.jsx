@@ -121,7 +121,6 @@ export default function AboutPage() {
       />
       <AboutUsSection />
       <VisionMission />
-      {/* <TargetAudience /> */}
       <FutureGoals />
       <HowToVisit />
       <FAQ faqData={faqData} />

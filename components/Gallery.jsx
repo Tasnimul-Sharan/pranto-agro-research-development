@@ -26,11 +26,9 @@ export default function Gallery() {
     { img: "/gallery/gallery8.jpg", date: "15 Jan 2026" },
     { img: "/gallery/gallery9.jpg", date: "17 Jan 2026" },
 
-    // Farming Images
     { img: "/categories/features/farming2.jpg", date: "14 Feb 2026" },
     { img: "/categories/features/farming3.jpg", date: "16 Feb 2026" },
 
-    // Tour Images
     { img: "/categories/features/tour5.jpg", date: "20 Feb 2026" },
     { img: "/categories/features/tour6.jpg", date: "22 Feb 2026" },
   ];

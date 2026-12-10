@@ -1,4 +1,3 @@
--- Run once in Supabase SQL Editor. This does not modify existing project tables.
 begin;
 
 create table if not exists public.recruitment_admins (
@@ -64,7 +63,6 @@ alter table public.recruitment_admins enable row level security;
 alter table public.recruitment_jobs enable row level security;
 alter table public.recruitment_applications enable row level security;
 alter table public.recruitment_rate_limits enable row level security;
--- All reads and writes pass through server APIs. Authenticated users cannot self-promote.
 revoke all on public.recruitment_admins, public.recruitment_jobs, public.recruitment_applications, public.recruitment_rate_limits from anon, authenticated;
 grant all on public.recruitment_admins, public.recruitment_jobs, public.recruitment_applications, public.recruitment_rate_limits to service_role;
 
@@ -91,7 +89,6 @@ drop trigger if exists recruitment_applications_updated on public.recruitment_ap
 create trigger recruitment_applications_updated before update on public.recruitment_applications
 for each row execute function public.recruitment_touch_updated_at();
 
--- Lock the job against concurrent closing while accepting an application.
 create or replace function public.recruitment_require_open_job() returns trigger
 language plpgsql set search_path = '' as $$
 declare selected_job public.recruitment_jobs;
@@ -108,7 +105,6 @@ drop trigger if exists recruitment_application_open_job on public.recruitment_ap
 create trigger recruitment_application_open_job before insert on public.recruitment_applications
 for each row execute function public.recruitment_require_open_job();
 
--- Atomic across server instances; expired IP hashes are removed on subsequent requests.
 create or replace function public.recruitment_take_rate_limit(bucket_key text) returns boolean
 language plpgsql set search_path = '' as $$
 declare hits integer;
@@ -126,8 +122,3 @@ grant execute on function public.recruitment_take_rate_limit(text) to service_ro
 revoke all on function public.recruitment_touch_updated_at(), public.recruitment_require_open_job() from public, anon, authenticated;
 
 commit;
-
--- AFTER creating your user in Authentication > Users, run separately:
--- insert into public.recruitment_admins (user_id)
--- select id from auth.users where lower(email) = lower('YOUR_ADMIN_EMAIL')
--- on conflict (user_id) do nothing;
