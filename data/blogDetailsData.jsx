@@ -232,7 +232,7 @@ export const blogDetailsData = {
       slug: "research-education-pranto-agro",
       blogPost: {
         title: "A Living Laboratory for Agricultural Students & Researchers",
-        image: "/blogs/research/research-1.jpg",
+        image: "/research/research1.jpg",
         author: "Research & Development Team",
         date: "25 AUGUST, 2025",
         description:
@@ -244,8 +244,8 @@ export const blogDetailsData = {
           "Supports research teams with lodging, meals, and practical field collaboration.",
         ],
         subImages: [
-          "/blogs/research/research-2.jpg",
-          "/blogs/research/research-3.jpg",
+          "/research/research2.jpg",
+          "/research/research3.jpg",
         ],
         quote:
           "Knowledge grows best when students can touch the soil, observe the crop, and learn from the field.",

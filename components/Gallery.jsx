@@ -90,6 +90,7 @@ export default function Gallery() {
               alt={itemData.title}
               width={1200}
               height={1200}
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1535px) 33vw, 464px"
               className="w-full h-full object-cover transition-all transform duration-1000 ease-in group-hover:scale-125"
             />
 

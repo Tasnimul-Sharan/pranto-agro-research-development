@@ -35,6 +35,7 @@ export default function BlogPageSection() {
                     alt={blog.title}
                     width={1200}
                     height={850}
+                    sizes="(max-width: 767px) 100vw, (max-width: 1535px) 50vw, 704px"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
 

@@ -141,6 +141,7 @@ export default function GalleryPageSection() {
               alt={itemData.title}
               width={1200}
               height={1200}
+              sizes="(max-width: 639px) 100vw, (max-width: 1535px) 50vw, 708px"
               className="w-full h-full object-cover transition-all transform duration-1000 ease-in group-hover:scale-125"
             />
 

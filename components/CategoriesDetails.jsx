@@ -87,6 +87,7 @@ export default function CategoriesDetails({ category }) {
                   src={img}
                   alt={`${title} image ${idx + 1}`}
                   fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>

@@ -205,6 +205,7 @@ export default function Navbar() {
               alt="Pranto Agro Logo"
               width={1200}
               height={1200}
+              sizes="(max-width: 767px) 80px, 112px"
               className="w-full h-full object-cover"
             />
           </Link>

@@ -68,7 +68,7 @@ export const categoryData = {
       description:
         "A heritage-focused project preserving and showcasing Bangladesh’s agricultural legacy through tools, seeds, and interactive learning.",
       slug: "agro-museum",
-      image: "/categories/agro-museum.png",
+      image: "/categories/agro-museum.jpg",
     },
   ],
 };
