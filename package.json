@@ -2,22 +2,26 @@
   "name": "pranto-agro-research-development",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "db:setup": "node scripts/setup-neon.mjs",
+    "admin:set-password": "node scripts/admin-user.mjs",
     "test:recruitment": "node --test tests/recruitment/*.test.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.116.0",
-    "cloudinary": "^2.11.0",
-    "file-type": "^22.1.0",
-    "formidable": "^3.5.4",
+    "@neondatabase/serverless": "^1.2.2",
     "@react-google-maps/api": "^2.20.7",
     "@vercel/analytics": "^2.0.1",
+    "cloudinary": "^2.11.0",
     "file-saver": "^2.0.5",
+    "file-type": "^22.1.0",
+    "formidable": "^3.5.4",
     "framer-motion": "^12.19.1",
     "gsap": "^3.12.5",
     "i18next": "^25.6.0",

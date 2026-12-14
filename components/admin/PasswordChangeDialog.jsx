@@ -2,11 +2,11 @@ import { useState } from "react";
 import { FaKey } from "react-icons/fa";
 import Dialog from "@/components/recruitment/Dialog";
 import PasswordField from "./PasswordField";
-import { authClient, apiRequest } from "@/lib/recruitment/client";
+import { apiRequest } from "@/lib/recruitment/client";
 import { changePassword } from "@/lib/recruitment/password.mjs";
 import s from "@/styles/Recruitment.module.css";
 
-export default function PasswordChangeDialog({ user, onClose, onSaved }) {
+export default function PasswordChangeDialog({ onClose, onSaved }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function submit(event) {
@@ -14,8 +14,7 @@ export default function PasswordChangeDialog({ user, onClose, onSaved }) {
     const values = Object.fromEntries(new FormData(event.currentTarget));
     setBusy(true); setError("");
     try {
-      await apiRequest("/api/admin/session", {}, true);
-      await changePassword(authClient(), user, values);
+      await changePassword(apiRequest, values);
       onSaved();
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }

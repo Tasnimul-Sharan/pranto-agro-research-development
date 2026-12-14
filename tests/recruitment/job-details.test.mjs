@@ -46,27 +46,21 @@ test("public date and age formatting handles date-only values and missing legacy
   assert.equal(formatJobAge({}), "Not specified");
 });
 
-test("job-details migration upgrades existing records safely, stays private and is repeatable", async () => {
+test("Neon job-details schema preserves records safely, enforces constraints and is repeatable", async () => {
   const db = new PGlite();
-  const readSql = name => readFile(new URL(`../../supabase/${name}.sql`, import.meta.url), "utf8");
+  const sql = await readFile(new URL("../../database/neon-recruitment-setup.sql", import.meta.url), "utf8");
   try {
-    await db.exec("create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key, email text);");
-    await db.exec(await readSql("recruitment"));
+    await db.exec(sql);
     const id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
     await db.query("insert into recruitment_jobs(id,title,department,location,type,experience,description,status,created_at) values ($1,'Old job','Sales','Dhaka','Full-time','1 year','Original description','published','2026-09-01T00:00:00Z')", [id]);
     await db.query("insert into recruitment_applications(job_id,full_name,email,phone,address,education,experience,availability,consent_at,cv_url,cv_public_id,cv_name,cv_bytes) values ($1,'Test','test@example.test','01700000000','Dhaka','BBA','None','Now',now(),'https://example.test/cv','original-cv','cv.pdf',200)", [id]);
-    const migration = await readSql("recruitment-job-details");
-    await db.exec(migration);
-    await db.exec(migration);
+    await db.exec(sql);
     const old = (await db.query("select * from recruitment_open_jobs where id=$1", [id])).rows[0];
     assert.equal(old.description, "Original description");
-    assert.equal(old.published_date.toISOString().slice(0, 10), "2026-09-01");
     assert.deepEqual(old.education, []);
     assert.equal((await db.query("select cv_public_id from recruitment_applications")).rows[0].cv_public_id, "original-cv");
     await assert.rejects(db.query("update recruitment_jobs set age_min=40,age_max=20 where id=$1", [id]), /check constraint/);
     await assert.rejects(db.query("update recruitment_jobs set education='{}' where id=$1", [id]), /check constraint/);
-    await db.exec(await readSql("pranto-recruitment-setup"));
-    await db.exec(await readSql("pranto-recruitment-setup"));
     await db.query(`insert into recruitment_jobs(title,department,location,type,experience,description,status,vacancy,education,skills,benefits,published_date)
       values ('Test field officer','Research','Cumilla','Full-time','1 year','Test context','draft',10,'["BSc in Agriculture"]','["Field research","Reporting"]','["Travel allowance","Festival Bonus: 2"]','2026-09-05')`);
     const sample = (await db.query("select * from recruitment_jobs where id <> $1", [id])).rows;
@@ -80,12 +74,5 @@ test("job-details migration upgrades existing records safely, stays private and 
     const published = (await db.query("select * from recruitment_open_jobs where id=$1", [sample[0].id])).rows[0];
     assert.equal(published.published_date.toISOString().slice(0, 10), "2026-09-05");
     assert.deepEqual(published.education, sample[0].education);
-    await db.exec("set role anon");
-    await assert.rejects(db.query("select * from recruitment_open_jobs"), /permission denied/);
-    await assert.rejects(db.query("select * from recruitment_applications"), /permission denied/);
-    await db.exec("reset role; set role authenticated");
-    await assert.rejects(db.query("update recruitment_jobs set vacancy=1"), /permission denied/);
-    await db.exec("reset role; set role service_role");
-    assert.equal((await db.query("select * from recruitment_open_jobs")).rows.length, 2);
   } finally { await db.close(); }
 });

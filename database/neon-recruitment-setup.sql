@@ -1,9 +1,24 @@
 begin;
 
 create table if not exists public.recruitment_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade,
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (email = lower(email)),
+  password_hash text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.recruitment_admin_sessions (
+  token_hash text primary key,
+  admin_id uuid not null references public.recruitment_admins(id) on delete cascade,
+  expires_at timestamptz not null,
   created_at timestamptz not null default now()
 );
+
+create index if not exists recruitment_admin_sessions_admin_idx
+  on public.recruitment_admin_sessions(admin_id);
+create index if not exists recruitment_admin_sessions_expires_idx
+  on public.recruitment_admin_sessions(expires_at);
 
 create table if not exists public.recruitment_jobs (
   id uuid primary key default gen_random_uuid(),
@@ -18,10 +33,36 @@ create table if not exists public.recruitment_jobs (
   responsibilities jsonb not null default '[]'::jsonb check (jsonb_typeof(responsibilities) = 'array'),
   requirements jsonb not null default '[]'::jsonb check (jsonb_typeof(requirements) = 'array'),
   status text not null default 'draft' check (status in ('draft', 'published', 'closed', 'archived')),
-  created_by uuid references auth.users(id) on delete set null,
+  created_by uuid references public.recruitment_admins(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.recruitment_jobs
+  add column if not exists vacancy integer check (vacancy between 1 and 100000),
+  add column if not exists age_min integer check (age_min between 0 and 100),
+  add column if not exists age_max integer check (age_max between 0 and 100),
+  add column if not exists education jsonb not null default '[]'::jsonb check (jsonb_typeof(education) = 'array'),
+  add column if not exists preferred_institutions jsonb not null default '[]'::jsonb check (jsonb_typeof(preferred_institutions) = 'array'),
+  add column if not exists experience_industries jsonb not null default '[]'::jsonb check (jsonb_typeof(experience_industries) = 'array'),
+  add column if not exists freshers_allowed boolean not null default false,
+  add column if not exists skills jsonb not null default '[]'::jsonb check (jsonb_typeof(skills) = 'array'),
+  add column if not exists benefits jsonb not null default '[]'::jsonb check (jsonb_typeof(benefits) = 'array'),
+  add column if not exists workplace text not null default '',
+  add column if not exists published_date date;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.recruitment_jobs'::regclass
+      and conname = 'recruitment_jobs_age_range_check'
+  ) then
+    alter table public.recruitment_jobs
+      add constraint recruitment_jobs_age_range_check
+      check (age_min is null or age_max is null or age_min <= age_max);
+  end if;
+end $$;
 
 create table if not exists public.recruitment_applications (
   id uuid primary key default gen_random_uuid(),
@@ -55,37 +96,17 @@ create table if not exists public.recruitment_rate_limits (
   expires_at timestamptz not null
 );
 
-create index if not exists recruitment_jobs_status_idx on public.recruitment_jobs(status, created_at desc);
-create index if not exists recruitment_applications_job_idx on public.recruitment_applications(job_id, created_at desc);
-create index if not exists recruitment_applications_status_idx on public.recruitment_applications(status, created_at desc);
+create table if not exists public.recruitment_cv_deletions (
+  public_id text primary key,
+  created_at timestamptz not null default now()
+);
 
-alter table public.recruitment_admins enable row level security;
-alter table public.recruitment_jobs enable row level security;
-alter table public.recruitment_applications enable row level security;
-alter table public.recruitment_rate_limits enable row level security;
-revoke all on public.recruitment_admins, public.recruitment_jobs, public.recruitment_applications, public.recruitment_rate_limits from anon, authenticated;
-grant all on public.recruitment_admins, public.recruitment_jobs, public.recruitment_applications, public.recruitment_rate_limits to service_role;
-
-alter table public.recruitment_jobs
-  add column if not exists vacancy integer check (vacancy between 1 and 100000),
-  add column if not exists age_min integer check (age_min between 0 and 100),
-  add column if not exists age_max integer check (age_max between 0 and 100),
-  add column if not exists education jsonb not null default '[]'::jsonb check (jsonb_typeof(education) = 'array'),
-  add column if not exists preferred_institutions jsonb not null default '[]'::jsonb check (jsonb_typeof(preferred_institutions) = 'array'),
-  add column if not exists experience_industries jsonb not null default '[]'::jsonb check (jsonb_typeof(experience_industries) = 'array'),
-  add column if not exists freshers_allowed boolean not null default false,
-  add column if not exists skills jsonb not null default '[]'::jsonb check (jsonb_typeof(skills) = 'array'),
-  add column if not exists benefits jsonb not null default '[]'::jsonb check (jsonb_typeof(benefits) = 'array'),
-  add column if not exists workplace text not null default '',
-  add column if not exists published_date date;
-
-do $$
-begin
-  if not exists (select 1 from pg_constraint where conrelid = 'public.recruitment_jobs'::regclass and conname = 'recruitment_jobs_age_range_check') then
-    alter table public.recruitment_jobs add constraint recruitment_jobs_age_range_check
-      check (age_min is null or age_max is null or age_min <= age_max);
-  end if;
-end $$;
+create index if not exists recruitment_jobs_status_idx
+  on public.recruitment_jobs(status, created_at desc);
+create index if not exists recruitment_applications_job_idx
+  on public.recruitment_applications(job_id, created_at desc);
+create index if not exists recruitment_applications_status_idx
+  on public.recruitment_applications(status, created_at desc);
 
 create or replace function public.recruitment_set_published_date()
 returns trigger language plpgsql set search_path = public as $$
@@ -96,16 +117,17 @@ begin
   return new;
 end;
 $$;
-revoke all on function public.recruitment_set_published_date() from public, anon, authenticated;
+
 drop trigger if exists recruitment_jobs_published_date on public.recruitment_jobs;
-create trigger recruitment_jobs_published_date before insert or update on public.recruitment_jobs
+create trigger recruitment_jobs_published_date
+  before insert or update on public.recruitment_jobs
   for each row execute function public.recruitment_set_published_date();
 
 update public.recruitment_jobs
 set published_date = (created_at at time zone 'Asia/Dhaka')::date
 where published_date is null and status in ('published', 'closed', 'archived');
 
-create or replace view public.recruitment_open_jobs with (security_invoker = true) as
+create or replace view public.recruitment_open_jobs as
 select id, title, department, location, type, experience, salary, deadline,
   description, responsibilities, requirements, created_at,
   vacancy, age_min, age_max, education, preferred_institutions,
@@ -115,10 +137,6 @@ from public.recruitment_jobs
 where status = 'published'
   and (deadline is null or deadline >= (now() at time zone 'Asia/Dhaka')::date);
 
-revoke all on public.recruitment_open_jobs from anon, authenticated;
-grant select on public.recruitment_open_jobs to service_role;
-notify pgrst, 'reload schema';
-
 create or replace function public.recruitment_touch_updated_at() returns trigger
 language plpgsql set search_path = '' as $$
 begin
@@ -126,12 +144,21 @@ begin
   return new;
 end;
 $$;
+
+drop trigger if exists recruitment_admins_updated on public.recruitment_admins;
+create trigger recruitment_admins_updated
+  before update on public.recruitment_admins
+  for each row execute function public.recruitment_touch_updated_at();
+
 drop trigger if exists recruitment_jobs_updated on public.recruitment_jobs;
-create trigger recruitment_jobs_updated before update on public.recruitment_jobs
-for each row execute function public.recruitment_touch_updated_at();
+create trigger recruitment_jobs_updated
+  before update on public.recruitment_jobs
+  for each row execute function public.recruitment_touch_updated_at();
+
 drop trigger if exists recruitment_applications_updated on public.recruitment_applications;
-create trigger recruitment_applications_updated before update on public.recruitment_applications
-for each row execute function public.recruitment_touch_updated_at();
+create trigger recruitment_applications_updated
+  before update on public.recruitment_applications
+  for each row execute function public.recruitment_touch_updated_at();
 
 create or replace function public.recruitment_require_open_job() returns trigger
 language plpgsql set search_path = '' as $$
@@ -145,9 +172,11 @@ begin
   return new;
 end;
 $$;
+
 drop trigger if exists recruitment_application_open_job on public.recruitment_applications;
-create trigger recruitment_application_open_job before insert on public.recruitment_applications
-for each row execute function public.recruitment_require_open_job();
+create trigger recruitment_application_open_job
+  before insert on public.recruitment_applications
+  for each row execute function public.recruitment_require_open_job();
 
 create or replace function public.recruitment_take_rate_limit(bucket_key text) returns boolean
 language plpgsql set search_path = '' as $$
@@ -161,22 +190,6 @@ begin
   return hits <= 10;
 end;
 $$;
-revoke all on function public.recruitment_take_rate_limit(text) from public, anon, authenticated;
-grant execute on function public.recruitment_take_rate_limit(text) to service_role;
-revoke all on function public.recruitment_touch_updated_at(), public.recruitment_require_open_job() from public, anon, authenticated;
-
-commit;
-
-
-begin;
-
-create table if not exists public.recruitment_cv_deletions (
-  public_id text primary key,
-  created_at timestamptz not null default now()
-);
-alter table public.recruitment_cv_deletions enable row level security;
-revoke all on public.recruitment_cv_deletions from anon, authenticated;
-grant all on public.recruitment_cv_deletions to service_role;
 
 create or replace function public.recruitment_permanently_delete_job(target_id uuid, confirmation text)
 returns integer language plpgsql set search_path = '' as $$
@@ -199,11 +212,5 @@ begin
   return removed;
 end;
 $$;
-revoke all on function public.recruitment_permanently_delete_job(uuid, text) from public, anon, authenticated;
-grant execute on function public.recruitment_permanently_delete_job(uuid, text) to service_role;
 
 commit;
-
-insert into public.recruitment_admins(user_id)
-select id from auth.users where lower(email) = 'admin@prantoardi.com'
-on conflict (user_id) do nothing;

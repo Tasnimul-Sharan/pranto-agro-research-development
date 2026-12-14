@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 import { FaPlus, FaSyncAlt, FaArrowLeft, FaArrowRight, FaTrashAlt } from "react-icons/fa";
-import { authClient, apiRequest } from "@/lib/recruitment/client";
+import { apiRequest } from "@/lib/recruitment/client";
 import { notifyJobsChanged } from "@/lib/recruitment/events";
 import { APPLICATION_STATUSES } from "@/lib/recruitment/validation.mjs";
 import AdminShell from "@/components/admin/AdminShell";
@@ -52,24 +52,21 @@ export default function AdminPage() {
 
   useEffect(() => {
     let active = true;
-    let subscription;
     async function check() {
       try {
-        const client = authClient();
-        subscription = client.auth.onAuthStateChange(event => {
-          if (event === "SIGNED_OUT" && active) {
-            setUser(null);
-            router.replace("/admin/login");
-          }
-        }).data.subscription;
-        const { data: { session } } = await client.auth.getSession();
-        if (!session) { router.replace("/admin/login"); return; }
-        const data = await apiRequest("/api/admin/session", {}, true);
+        const data = await apiRequest("/api/admin/session");
         if (active) setUser(data.user);
-      } catch (err) { if (active) setAuthError(err.message); }
+      } catch (err) {
+        if (!active) return;
+        if (err.status === 401) {
+          router.replace("/admin/login");
+          return;
+        }
+        setAuthError(err.message);
+      }
     }
     check();
-    return () => { active = false; subscription?.unsubscribe(); };
+    return () => { active = false; };
   }, [router]);
 
   useEffect(() => {
@@ -107,8 +104,7 @@ export default function AdminPage() {
   function refreshed() { setRevision(value => value + 1); }
   async function logout() {
     try {
-      const { error } = await authClient().auth.signOut();
-      if (error) throw error;
+      await apiRequest("/api/admin/logout", { method: "POST" });
       setUser(null); router.replace("/admin/login");
     } catch (err) { setError(err.message); }
   }
@@ -154,7 +150,7 @@ export default function AdminPage() {
           </div>
         </div>
         {notice && <p className={s.success} role="status">{notice}{notice.startsWith("Job published") && <> <Link href="/career-opportunities" target="_blank" className="underline">View careers</Link></>}</p>}
-        {view === "trash" && deletionSetupRequired && <p className={s.notice}>Permanent deletion needs a database update: run <code>supabase/recruitment-permanent-delete.sql</code> in Supabase SQL Editor.</p>}
+        {view === "trash" && deletionSetupRequired && <p className={s.notice}>Permanent deletion needs a database update: run <code>database/neon-recruitment-setup.sql</code> on your Neon database.</p>}
         {view === "trash" && cleanupPending > 0 && <div className={s.notice} role="status">{cleanupPending} CV files pending deletion. <button className={s.secondary} disabled={busy} onClick={retryCleanup}>{busy ? "Cleaning up..." : "Retry CV cleanup"}</button></div>}
         {view !== "overview" && <div className={a.toolbar}>
           {view === "jobs" && <input className={a.input + " " + a.search} aria-label="Search jobs" placeholder="Search positions..." value={search} onChange={event => { setSearch(event.target.value); setPage(1); }} />}

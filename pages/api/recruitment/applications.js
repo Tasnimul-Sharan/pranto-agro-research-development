@@ -18,12 +18,16 @@ export default apiHandler(["POST"], async (req, res) => {
     const { input, cv } = await parseApplication(req, temporaryFiles);
     const application = validateApplication(input);
     const extension = await validateCv(cv);
-    const { data: job, error: jobError } = await db.from("recruitment_jobs").select("id,status,deadline").eq("id", application.job_id).maybeSingle();
-    if (jobError) throw jobError;
-    if (!isJobOpen(job)) throw new RequestError("This position is no longer accepting applications.", 409);
-    const { data: existing, error: duplicateError } = await db.from("recruitment_applications").select("id").eq("job_id", application.job_id).eq("email", application.email).maybeSingle();
-    if (duplicateError) throw duplicateError;
-    if (existing) throw new RequestError("An application for this position has already been received with this email.", 409);
+    const jobResult = await db.query(
+      "select id, status, deadline from public.recruitment_jobs where id = $1 limit 1",
+      [application.job_id],
+    );
+    if (!isJobOpen(jobResult.rows[0])) throw new RequestError("This position is no longer accepting applications.", 409);
+    const duplicateResult = await db.query(
+      "select id from public.recruitment_applications where job_id = $1 and email = $2 limit 1",
+      [application.job_id, application.email],
+    );
+    if (duplicateResult.rows[0]) throw new RequestError("An application for this position has already been received with this email.", 409);
     const id = randomUUID();
     uploadedId = `recruitment/cvs/${id}.${extension}`;
     const upload = await media.uploader.upload(cv.filepath, {
@@ -32,22 +36,49 @@ export default apiHandler(["POST"], async (req, res) => {
     const privateUrl = media.url(upload.public_id, {
       resource_type: "raw", type: "authenticated", secure: true, sign_url: false,
     });
-    const { error } = await db.from("recruitment_applications").insert({
-      ...application, id, cv_url: privateUrl, cv_public_id: upload.public_id,
-      cv_name: (cv.originalFilename || `cv.${extension}`).replace(/[\x00-\x1f]/g, "").slice(0, 200), cv_bytes: cv.size,
-    });
-    if (error?.code === "23505") throw new RequestError("An application for this position has already been received with this email.", 409);
-    if (error?.code === "P0001") throw new RequestError("This position is no longer accepting applications.", 409);
-    if (error) throw error;
+    const cvName = (cv.originalFilename || `cv.${extension}`).replace(/[\x00-\x1f]/g, "").slice(0, 200);
+    try {
+      await db.query(
+        `insert into public.recruitment_applications (
+           id, job_id, full_name, email, phone, address, education, experience,
+           current_company, expected_salary, availability, portfolio_url,
+           cover_letter, consent_at, cv_url, cv_public_id, cv_name, cv_bytes
+         ) values (
+           $1, $2, $3, $4, $5, $6, $7, $8,
+           $9, $10, $11, $12,
+           $13, $14, $15, $16, $17, $18
+         )`,
+        [
+          id, application.job_id, application.full_name, application.email,
+          application.phone, application.address, application.education, application.experience,
+          application.current_company, application.expected_salary, application.availability,
+          application.portfolio_url, application.cover_letter, application.consent_at,
+          privateUrl, upload.public_id, cvName, cv.size,
+        ],
+      );
+    } catch (error) {
+      if (error?.code === "23505") throw new RequestError("An application for this position has already been received with this email.", 409);
+      if (error?.code === "P0001") throw new RequestError("This position is no longer accepting applications.", 409);
+      throw error;
+    }
     saved = true;
     res.status(201).json({ id, message: "Your application has been received successfully." });
   } finally {
     await cleanTemporaryFiles(temporaryFiles);
     if (uploadedId && !saved) {
-      const { data: retained, error } = await db.from("recruitment_applications").select("id").eq("cv_public_id", uploadedId).maybeSingle();
-      if (!error && !retained) await media.uploader.destroy(uploadedId, { resource_type: "raw", type: "authenticated" }).catch(() => {
-        console.error("Recruitment CV cleanup failed; check orphaned authenticated assets.");
-      });
+      try {
+        const retained = await db.query(
+          "select id from public.recruitment_applications where cv_public_id = $1 limit 1",
+          [uploadedId],
+        );
+        if (!retained.rows[0]) {
+          await media.uploader.destroy(uploadedId, { resource_type: "raw", type: "authenticated" }).catch(() => {
+            console.error("Recruitment CV cleanup failed; check orphaned authenticated assets.");
+          });
+        }
+      } catch {
+        console.error("Recruitment CV cleanup skipped because database status could not be verified.");
+      }
     }
   }
 });

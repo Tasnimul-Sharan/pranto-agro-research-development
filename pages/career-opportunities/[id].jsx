@@ -35,8 +35,8 @@ export async function getServerSideProps({ params, res }) {
   res.setHeader("Cache-Control", "no-store");
   if (!UUID_PATTERN.test(params.id)) return { notFound: true };
   try {
-    const { data, error } = await database().from("recruitment_open_jobs").select("*").eq("id", params.id).maybeSingle();
-    if (error) throw error;
+    const { rows } = await database().query("select * from public.recruitment_open_jobs where id = $1 limit 1", [params.id]);
+    const data = rows[0];
     if (!data) return { notFound: true };
     return { props: { initialJob: data } };
   } catch {

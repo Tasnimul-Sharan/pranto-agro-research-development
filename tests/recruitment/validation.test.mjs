@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { validateApplication, validateJob, isJobOpen, MAX_CV_BYTES } from "../../lib/recruitment/validation.mjs";
 import { validateCv } from "../../lib/recruitment/upload.mjs";
 import { apiHandler, requireAdmin } from "../../lib/recruitment/server.mjs";
+import { hashSessionToken, SESSION_COOKIE } from "../../lib/recruitment/auth.mjs";
 
 const input = {
   job_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", full_name: " Test Applicant ", email: "TEST@example.com",
@@ -59,37 +60,40 @@ test("CV validation checks bytes and rejects renamed executables and oversized f
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test("admin authorization rejects missing/invalid sessions and non-admin users", async () => {
-  const user = { id: "test-user" };
-  const db = { auth: { getUser: async token => token === "valid" ? { data: { user } } : { error: true } },
-    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }) };
+test("admin authorization validates session cookies and bearer tokens", async () => {
+  const user = { id: "test-user", email: "admin@prantoardi.com" };
+  const validHash = hashSessionToken("valid-session-token");
+  const db = {
+    query: async (_sql, [tokenHash]) => ({ rows: tokenHash === validHash ? [user] : [] }),
+  };
   await assert.rejects(requireAdmin({ headers: {} }, db), error => error.status === 401);
   await assert.rejects(requireAdmin({ headers: { authorization: "Bearer invalid" } }, db), error => error.status === 401);
-  await assert.rejects(requireAdmin({ headers: { authorization: "Bearer valid" } }, db), error => error.status === 403);
-  db.from = () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { user_id: user.id } }) }) }) });
-  assert.deepEqual(await requireAdmin({ headers: { authorization: "Bearer valid" } }, db), user);
+  assert.deepEqual(await requireAdmin({ headers: { authorization: "Bearer valid-session-token" } }, db), user);
+  assert.deepEqual(await requireAdmin({ headers: { cookie: `${SESSION_COOKIE}=valid-session-token` } }, db), user);
 });
 
-test("invalid server keys and provider outages are not reported as expired sessions", async () => {
+test("invalid database credentials and outages are not reported as expired sessions", async () => {
   const request = { headers: { authorization: "Bearer valid-user-session" } };
-  for (const message of ["Unregistered API key", "Invalid API key"]) {
-    const db = { auth: { getUser: async () => ({ error: { status: 401, message } }) } };
-    await assert.rejects(requireAdmin(request, db), error => error.status === 503 && error.message.includes("SUPABASE_SERVICE_ROLE_KEY"));
+  for (const code of ["28P01", "28000", "3D000"]) {
+    const db = { query: async () => { const err = new Error("auth failed"); err.code = code; throw err; } };
+    await assert.rejects(requireAdmin(request, db), error => error.status === 503 && error.message.includes("DATABASE_URL"));
   }
-  for (const status of [0, 500, 503]) {
-    const db = { auth: { getUser: async () => ({ error: { status, message: "Provider unavailable" } }) } };
+  for (const code of ["ECONNREFUSED", "ETIMEDOUT", "57P03"]) {
+    const db = { query: async () => { const err = new Error("unavailable"); err.code = code; throw err; } };
     await assert.rejects(requireAdmin(request, db), error => error.status === 503 && !error.message.includes("expired"));
   }
-  const db = { auth: { getUser: async () => ({ error: { status: 401, message: "JWT expired" } }) } };
-  await assert.rejects(requireAdmin(request, db), error => error.status === 401 && error.message.includes("expired"));
 });
 
-test("database API key errors return an actionable configuration error without leaking provider details", async () => {
+test("database config errors return an actionable error without leaking credentials", async () => {
   const res = { setHeader() {}, status(code) { this.code = code; return this; }, json(data) { this.body = data; } };
-  await apiHandler(["GET"], () => { throw { message: "Unregistered API key", details: "private-provider-details" }; })({ method: "GET" }, res);
+  await apiHandler(["GET"], () => {
+    const err = new Error("password authentication failed for secret-user");
+    err.code = "28P01";
+    throw err;
+  })({ method: "GET" }, res);
   assert.equal(res.code, 503);
-  assert.match(res.body.error, /SUPABASE_SERVICE_ROLE_KEY/);
-  assert.equal(JSON.stringify(res.body).includes("private-provider-details"), false);
+  assert.match(res.body.error, /DATABASE_URL/);
+  assert.equal(JSON.stringify(res.body).includes("secret-user"), false);
 });
 
 test("API rejects unsupported methods and disables caching", async () => {

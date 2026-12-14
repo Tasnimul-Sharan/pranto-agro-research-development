@@ -4,8 +4,11 @@ import { validId, RequestError } from "../../../../../lib/recruitment/validation
 export default apiHandler(["GET"], async (req, res) => {
   const db = database();
   await requireAdmin(req, db);
-  const { data, error } = await db.from("recruitment_applications").select("cv_public_id,cv_name").eq("id", validId(req.query.id)).maybeSingle();
-  if (error) throw error;
+  const { rows } = await db.query(
+    "select cv_public_id, cv_name from public.recruitment_applications where id = $1 limit 1",
+    [validId(req.query.id)],
+  );
+  const data = rows[0];
   if (!data) throw new RequestError("Application not found.", 404);
   const url = mediaStore().utils.private_download_url(data.cv_public_id, "", {
     resource_type: "raw", type: "authenticated", attachment: true,

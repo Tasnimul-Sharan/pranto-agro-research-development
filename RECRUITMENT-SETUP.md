@@ -1,222 +1,70 @@
-# Pranto Agro Recruitment Setup
+# Pranto Agro Recruitment Setup (NeonDB)
 
-The supplied Pranto Agro credentials are already configured in the ignored
-`.env.local`. The Supabase schema, permanent-deletion migration and
-`admin@prantoardi.com` Auth account with admin membership were verified.
-Use the password you set in Supabase; no password is stored in this repository.
-The setup instructions below are retained for rebuilding or another environment.
+Recruitment data and administrator authentication run on **Neon PostgreSQL** (`@neondatabase/serverless`) with private CV storage in **Cloudinary**.
 
-## 1. Add environment variables
+## 1. Environment variables
 
-Use `.env.example` as the reference. Add these six settings to the existing
-`.env.local`; preserve its other settings.
+Use `.env.example` as the reference. Add these four settings to `.env.local` (and your hosting provider's environment settings):
 
 ```dotenv
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
-SUPABASE_SERVICE_ROLE_KEY=YOUR_SECRET_OR_SERVICE_ROLE_KEY
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require&channel_binding=require
 CLOUDINARY_CLOUD_NAME=YOUR_CLOUD_NAME
 CLOUDINARY_API_KEY=YOUR_API_KEY
 CLOUDINARY_API_SECRET=YOUR_API_SECRET
 ```
 
-- Supabase project URL: Project Settings > Data API (or project Connect dialog).
-- Supabase keys: Project Settings > API Keys. The browser key can be a modern
-  `sb_publishable_...` key or the legacy `anon` key. The server key can be a modern
-  `sb_secret_...` key or the legacy `service_role` key. Variable names above are
-  kept the same for either key generation.
-- Cloudinary: select your product environment. Copy Cloud name and obtain an API
-  key and secret from Settings > API Keys.
-- Only the first two values may have the `NEXT_PUBLIC_` prefix. Never expose the
-  server key or Cloudinary secret in client code or commit `.env.local`.
-- No unsigned upload preset is needed. The server uploads authenticated raw
-  assets to `recruitment/cvs`.
-- No manual JWKS URL is needed; the server verifies users with Supabase Auth.
-- For a hosted site, add the same values in the hosting project's environment
-  settings and redeploy. Restart the local dev server after changing values.
+- `DATABASE_URL`: Neon PostgreSQL connection string (pooler or direct). `@neondatabase/serverless` connects over HTTPS/WSS so it works both locally and on Vercel serverless functions.
+- Never expose `DATABASE_URL` or Cloudinary secrets with a `NEXT_PUBLIC_` prefix or commit `.env.local`.
+- No unsigned Cloudinary upload preset is needed. The server uploads authenticated `raw` assets to `recruitment/cvs`.
 
-## 2. Create the database
+## 2. Create or update the database schema
 
-Open Supabase > SQL Editor and run `supabase/pranto-recruitment-setup.sql`.
-This combined, repeatable setup includes both the base schema and permanent
-deletion migration. Do not separately run the other SQL files for a fresh setup.
+Run the repeatable setup script against `DATABASE_URL`:
 
-The combined setup now also includes the detailed-job fields. To upgrade an
-existing installation, run only `supabase/recruitment-job-details.sql` in this
-project's Supabase SQL Editor before deploying the updated code. It is repeatable
-and preserves existing jobs, applications, private CV references, RLS and admins.
-No new environment variables, Realtime settings or company columns are needed.
-This upgrade has been tested locally; it has not been applied to the live database.
-
-It creates jobs, applications, admin membership and rate-limit tables with Row
-Level Security. Browser users cannot read applications or write jobs directly.
-The server verifies the Supabase login and admin membership on every admin API
-request. CV bytes are stored only in Cloudinary; Supabase stores the private URL,
-public ID, filename and size together with application fields.
-
-No sample position is published automatically. Create your real jobs from admin.
-
-## 3. Create the first admin
-
-1. Supabase > Authentication > Users > Add user > Create new user.
-2. Enter `admin@prantoardi.com` and set a strong password. Enable Auto Confirm if available.
-3. Copy the new user's UUID, then run this SQL with that actual UUID:
-
-```sql
-insert into public.recruitment_admins (user_id)
-values ('PASTE_AUTH_USER_UUID_HERE')
-on conflict (user_id) do nothing;
+```sh
+npm run db:setup
 ```
 
-Alternatively, run this email-based insert (also included at the end of the
-combined setup). If you created the Auth user after running setup, run it again:
+This executes `database/neon-recruitment-setup.sql`, which creates and maintains:
+- `public.recruitment_admins` (admin email + `scrypt` password hash)
+- `public.recruitment_admin_sessions` (SHA-256 hashed session tokens with 7-day expiry)
+- `public.recruitment_jobs` and `public.recruitment_open_jobs` view (deadlines evaluated in `Asia/Dhaka` timezone)
+- `public.recruitment_applications` (one application per email per job, open-job trigger)
+- `public.recruitment_rate_limits` and `public.recruitment_take_rate_limit(bucket_key)`
+- `public.recruitment_cv_deletions` and `public.recruitment_permanently_delete_job(target_id, confirmation)`
 
-```sql
-insert into public.recruitment_admins (user_id)
-select id from auth.users where lower(email) = 'admin@prantoardi.com'
-on conflict (user_id) do nothing;
+## 3. Create or update an admin account
+
+Use the built-in CLI script to create an admin user or reset a password (passwords must be at least 12 characters; existing sessions for that admin are automatically revoked):
+
+```sh
+npm run admin:set-password -- admin@prantoardi.com "YOUR_STRONG_PASSWORD_12+_CHARS"
 ```
 
-Verify that the user ID appears in `recruitment_admins`. Creating an Auth user
-alone does not grant admin access. There is no public registration page. Disable
-public user signups in Supabase Auth settings for this admin-only auth project.
-Repeat these steps for additional authorized staff. To revoke access, remove
-the user's row from `recruitment_admins`; subsequent admin API calls are denied.
+Repeat for any additional authorized staff. To revoke access, remove the user's row from `public.recruitment_admins` (cascading deletes immediately invalidate all active sessions).
 
-## 4. Login and password reset
+Signed-in staff can also change their password from the dashboard header (**Change password**), which verifies their current password and revokes other active sessions.
 
-Set Supabase Authentication > URL Configuration:
+## 4. Run and use
 
-- Site URL: `https://www.prantoagro.com` (change if deploying on another domain).
-- Redirect URLs: `http://localhost:3000/admin/login`,
-  `http://127.0.0.1:3000/admin/login` and
-  `https://www.prantoagro.com/admin/login`. Add the actual localhost port if different.
-
-The login page's Forgot password link is currently hidden. Signed-in staff can
-use Change password in the dashboard header, verify their current password, and
-enter a new password (at least 12 characters) twice. The recovery-link form is
-retained for administrator-issued recovery links. Configure a
-production SMTP provider in Supabase Auth before relying on reset emails for
-staff; Supabase's default email service has delivery restrictions and limits.
-
-## 5. Run and use
-
-Use Node.js 22 or newer (this setup was tested on Node 24). Set the same Node
-version in your hosting project; the Supabase and file-type packages require it.
+Use Node.js 22 or newer:
 
 ```sh
 npm install --legacy-peer-deps
 npm run dev
 ```
 
-The legacy peer flag accommodates the project's existing React 19 peer
-dependency conflicts, not the recruitment feature.
+- `/admin/login`: sign in with an admin account stored in `public.recruitment_admins` (sets an `HttpOnly`, `SameSite=Lax` session cookie).
+- `/admin`: administration dashboard with Overview, Jobs, Applications, and Trash.
+- `/career-opportunities` and `/career-opportunities/[id]`: public open positions.
+- Accepted CVs: PDF, DOC, DOCX up to 3 MB, validated by magic bytes on the server, stored privately in Cloudinary, and served via 5-minute signed download URLs.
 
-- `/admin/login`: sign in using your Supabase admin account.
-- `/admin`: general administration dashboard with Overview, Jobs, Applications and Trash.
-- Post a job opens the editor with Published selected. Publish job immediately
-  makes it available on careers. Save draft keeps it private. Publishing with a
-  past deadline is rejected. Existing jobs can also be closed from the editor.
-- Delete job moves it to Trash and removes it from careers. Applications and CVs
-  are retained. Restore in Trash brings the job back as a draft. This uses the
-  existing archived status. Permanently delete in Trash requires typing the job
-  title and removes the job and all associated applications in one transaction.
-  Their Cloudinary CVs are deleted too. Failed/pending CV deletions remain in a
-  private queue; use Retry CV cleanup in Trash until the pending count is zero.
-  Each attempt processes up to 20 CVs. The permanent-delete SQL update above is
-  required; it does not delete any records merely by being installed.
-- Careers refreshes on tab focus, visibility changes, same-browser job changes,
-  and every 30 seconds while visible. Supabase Realtime is not required.
-- `/career-opportunities`: displays published jobs whose deadline has not passed.
-  Deadlines end at midnight in Bangladesh time. Blank deadlines stay open.
-- `/career-opportunities/[id]`: shareable details for an open job, including
-  Requirements, Responsibilities & Context, Skills, and Salary & Benefits.
-- The job editor supports vacancy, age range, education, preferred institutions,
-  relevant business areas, freshers preference, skills, benefits and workplace.
-  A blank published date is filled on first publication; a manually entered date
-  is a display date, not a scheduling control. Status controls visibility.
-- The employer is fixed to Pranto Agro Research & Development Initiatives in the
-  header and page title. There are no company fields or duplicate company section.
-- Save bookmarks a job on the current browser. The careers list's Saved on this
-  browser filter shows bookmarked open jobs. Share links open the specific job.
-  Private application insights and applicant information are never public.
-- Apply Now opens a large responsive form with personal details, education,
-  experience, availability, optional salary/portfolio/cover letter, CV and consent.
-- Accepted CVs: PDF, DOC, DOCX; maximum 3 MB. Content signatures are checked on the
-  server; this is file-type validation, not a malware scan.
-- One application per email per job. A rejected duplicate does not create a second CV.
-- Admin > Positions > Applications filters candidates for a job. The Applications
-  tab also lists all candidates with status filtering and pagination.
-- Review application shows all fields, private CV metadata, internal notes and
-  New/Reviewing/Shortlisted/Interview/Hired/Rejected status controls.
-- Get CV download creates a five-minute signed link. Click the generated download
-  link to retrieve the document. Copy CV link copies that temporary signed URL.
-  The stored Cloudinary URL is private and cannot be used as a public CV link.
-- Closing or archiving a position preserves applications. Editing a published
-  position with an expired deadline does not reopen it until the deadline changes.
+## 5. Automated verification
 
-## 6. Deployment and verification
+```sh
+npm run test:recruitment
+npm run build
+npm run test:recruitment
+```
 
-The upload API uses the Node runtime and temporary disk, then removes temporary
-files. The 3 MB limit leaves headroom for multipart form data under Vercel's
-request limit. Do not switch these API routes to the Edge runtime.
-
-There is a database-backed limit of 10 submission attempts per IP per hour.
-On Vercel the trusted `x-vercel-forwarded-for` header is used. On other hosts the
-connection IP is used; behind a proxy this may group applicants together. Adapt
-the trusted-IP extraction to your hosting proxy before using another host at
-scale. No user-provided `x-forwarded-for` header is trusted.
-
-After configuration, verify this with a test job and a non-sensitive test CV:
-
-1. Login, create a draft job, and confirm it is absent from careers.
-2. Publish it, reload careers, open the form and submit the test CV.
-3. Check the application in admin and open its signed CV download.
-4. Check Cloudinary: the asset must be `raw` with `authenticated` delivery.
-5. Verify the unsigned stored URL is inaccessible. If PDF delivery is blocked by
-   the Cloudinary account, review its PDF/ZIP delivery security setting. Keep CV
-   delivery authenticated; never make the recruitment folder public.
-6. Save a review status and note, then close the job and verify it disappears.
-7. Confirm a second application with the same email is rejected and that an
-   account absent from `recruitment_admins` receives no access.
-8. Test password recovery, mobile form scrolling and an oversized/invalid CV.
-
-An upload whose database insert fails is removed from Cloudinary when the server
-can verify that no committed application owns it. If the database is unreachable,
-the file is retained to avoid deleting a successfully committed applicant's CV.
-Occasionally reconcile orphaned assets after provider outages or interrupted
-server executions. Define your organization's CV retention period and remove
-expired applications and corresponding Cloudinary assets together.
-
-Automated checks: `npm run test:recruitment` and `npm run build`.
-After building, run `npm run test:recruitment` again: the production-upload test
-checks CV validation with only the dependencies included in Next.js's serverless
-file trace, isolated from the local node_modules directory. CV detection uses a
-size-bounded buffer to avoid file-type's untraced runtime filesystem imports.
-Live-provider testing requires your credentials; local mocked tests do not prove
-your account permissions, email delivery or Cloudinary delivery configuration.
-
-The existing project's dependency audit also reports vulnerabilities outside
-the newly added recruitment packages. Review and update those dependencies
-before production deployment; no unrelated dependency upgrades were applied.
-
-## Verification performed
-
-- Production build and 12 automated recruitment tests passed.
-- Desktop/mobile login, dashboard and application form layouts were inspected.
-- A synthetic job was hidden while draft and visible when published.
-- A synthetic DOCX application was accepted; duplicate submission was rejected.
-- The stored unsigned CV reference returned HTTP 401; a five-minute signed
-  download returned HTTP 200 with the original document bytes.
-- Permanent deletion removed the test job, application and Cloudinary CV.
-- All synthetic job/application/CV data was removed. The normal rate-limit
-  bucket from submission testing expires automatically.
-- Interactive sign-in/password change was not performed: use your own password.
-
-## Official references
-
-- https://supabase.com/docs/guides/api/api-keys
-- https://supabase.com/docs/reference/javascript/auth-getuser
-- https://supabase.com/docs/guides/auth/passwords
-- https://cloudinary.com/documentation/upload_images
-- https://cloudinary.com/documentation/control_access_to_media
+The recruitment test suite runs end-to-end against an in-memory PostgreSQL database (`@electric-sql/pglite`) with zero live provider calls, and verifies the Next.js serverless file trace after `npm run build`.
