@@ -11,7 +11,7 @@ export default function PreOrderPage() {
       "Pranto Agro location, agro tourism Bangladesh, sustainable farming Comilla, Meghna River island, fisheries Bangladesh, eco-tourism location, Pranto Agro address, Pranto Agro map, rural tourism Bangladesh",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/location",
-    image: "https://www.prantoardi.com/location/location-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

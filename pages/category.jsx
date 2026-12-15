@@ -12,7 +12,7 @@ export default function CategoryPage() {
       "Pranto Agro services, agro tourism Bangladesh, sustainable farming, fisheries Bangladesh, agricultural research, farm stay Bangladesh, eco-tourism, high-value crops, aquaculture, agricultural education",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/services",
-    image: "https://www.prantoardi.com/services/services-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

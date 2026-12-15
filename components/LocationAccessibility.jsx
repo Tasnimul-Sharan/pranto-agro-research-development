@@ -7,7 +7,7 @@ const locationData = {
   subtitle: "Location & Accessibility",
   title: "A Scenic Island Escape within the Meghna River",
   description:
-    "The project is located on an island within the Meghna River system at Horipur village, Meghna Upazila, Comilla District. Access combines road travel to the Meghna ghat and a scenic riverboat ride, offering a memorable arrival experience.",
+    "The project is located on an island within the Meghna River system at Haripur village, Meghna Upazila, Comilla District. Access combines road travel to the Meghna ghat and a scenic riverboat ride, offering a memorable arrival experience.",
 
   accessOptions: [
     {

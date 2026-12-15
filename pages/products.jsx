@@ -12,7 +12,7 @@ export default function ProductsPage() {
       "Pranto Agro products, organic farming Bangladesh, aquaculture, greenhouse crops, sustainable agriculture, high-value crops, eco-friendly produce, Meghna river island farming, agricultural innovation Bangladesh, agro products",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/products",
-    image: "https://www.prantoardi.com/products/products-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

@@ -32,7 +32,7 @@ export default function AboutSection() {
             </h3>
 
             <p className="text-gray-700 leading-relaxed">
-              Located in Horipur village of Meghna Upazila, Comilla, Pranto Agro
+              Located in Haripur village of Meghna Upazila, Comilla, Pranto Agro
               stands as Bangladesh’s first integrated agro-tourism and research
               hub. Surrounded by the Meghna River, it offers a one-of-a-kind
               destination where agriculture meets innovation and learning.

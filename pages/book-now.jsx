@@ -14,7 +14,7 @@ export default function BookNowPage() {
       "Pranto Agro book now, agro tourism Bangladesh, sustainable farming booking, fisheries Bangladesh, agricultural research Bangladesh, eco-tourism booking, Meghna river island farm booking, Pranto Agro phone, Pranto Agro email, Pranto Agro location",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoagro.com/book-now",
-    image: "https://www.prantoagro.com/book-now/book-now-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

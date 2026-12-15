@@ -22,7 +22,7 @@ export default function HomePage() {
       "Pranto Agro, agro tourism Bangladesh, sustainable farming, agricultural research, aquaculture, Meghna river, eco tourism, farm stay, Bangladesh agriculture innovation, organic farming, agro education, fisheries, eco resort",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/",
-    image: "https://www.prantoardi.com/assets/home-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

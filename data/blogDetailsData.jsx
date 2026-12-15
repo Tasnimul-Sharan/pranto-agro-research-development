@@ -32,7 +32,7 @@ export const blogDetailsData = {
       "Pranto Agro, Pranto Agro Research and Development Initiatives, agro-tourism Bangladesh, Meghna River agro tourism, sustainable farming, fisheries Bangladesh, aquaculture, high-value crops, rock melon, honeydew melon, grapevines, agro museum, eco tourism Bangladesh, organic farming, agricultural research Bangladesh",
     author: "Pranto Agro",
     url: "https://www.prantoardi.com/blogs",
-    image: "https://www.prantoardi.com/blogs/blogs-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   },
 
   blogDetails: [
@@ -44,9 +44,9 @@ export const blogDetailsData = {
         author: "Pranto Agro Editorial Team",
         date: "01 AUGUST, 2025",
         description:
-          "Pranto Agro Research and Development Initiatives is a pioneering agricultural and fisheries project located in the heart of the Meghna River delta. Nestled between two branches of the river on an island in Horipur village, Meghna Upazila, Comilla District, Bangladesh, the project brings together sustainable farming, scientific research, inland fisheries, education, and experiential agro-tourism in one naturally beautiful destination.",
+          "Pranto Agro Research and Development Initiatives is a pioneering agricultural and fisheries project located in the heart of the Meghna River delta. Nestled between two branches of the river on an island in Haripur village, Meghna Upazila, Comilla District, Bangladesh, the project brings together sustainable farming, scientific research, inland fisheries, education, and experiential agro-tourism in one naturally beautiful destination.",
         checklist: [
-          "Located on an island within the Meghna River system in Horipur village, Meghna Upazila, Comilla District.",
+          "Located on an island within the Meghna River system in Haripur village, Meghna Upazila, Comilla District.",
           "Combines sustainable agriculture, inland fisheries, scientific research, education, and agro-tourism.",
           "Offers visitors a memorable journey through both road and river transport.",
           "Creates hands-on experiences in farming, aquaculture, rural hospitality, and nature exploration.",
@@ -63,7 +63,7 @@ export const blogDetailsData = {
             heading: "Introduction",
             paragraphs: [
               "Pranto Agro Research and Development Initiatives is more than a farm. It is a visionary agro-tourism park where agriculture, fisheries, scientific research, education, and rural hospitality work together as one complete ecosystem.",
-              "Located in the heart of the Meghna River delta, the project sits on an island in Horipur village, Meghna Upazila, Comilla District. This location gives visitors a rare opportunity to experience farming, river life, inland fisheries, and nature-based tourism in one destination.",
+              "Located in the heart of the Meghna River delta, the project sits on an island in Haripur village, Meghna Upazila, Comilla District. This location gives visitors a rare opportunity to experience farming, river life, inland fisheries, and nature-based tourism in one destination.",
               "Surrounded by pristine natural beauty and nourished by the life-giving waters of the Meghna, Pranto Agro offers visitors the chance to witness, learn from, and participate in advanced farming practices, high-value crop cultivation, and sustainable fish production.",
             ],
           },

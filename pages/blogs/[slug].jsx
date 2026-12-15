@@ -9,7 +9,7 @@ import { blogDetailsData } from "@/data/blogDetailsData";
 const SITE_URL = "https://www.prantoardi.com";
 const SITE_NAME = "Pranto ARDI";
 const BLOG_BASE_PATH = "/blogs";
-const DEFAULT_OG_IMAGE = "/blogs/blogs-og.jpg";
+const DEFAULT_OG_IMAGE = "/og/og-default.jpg";
 const DEFAULT_HERO_IMAGE = "/blogs/blog-hero.jpg";
 
 const createAbsoluteUrl = (path = "") => {

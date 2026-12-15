@@ -8,8 +8,6 @@ import { categoryData } from "@/data/categoryData";
 export default function Category() {
   const { header, category, cta, seeDetails } = categoryData;
 
-  console.log(category.length);
-  console.log(categoryData, "categoryData");
 
   return (
     <section className="relative py-28 px-6 overflow-hidden bg-gradient-to-b from-white via-primary/30 to-white">

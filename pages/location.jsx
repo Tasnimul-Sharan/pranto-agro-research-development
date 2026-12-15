@@ -7,12 +7,12 @@ export default function Location() {
   const meta = {
     title: "Location | Pranto Agro Research & Development Initiatives",
     description:
-      "Pranto Agro Research and Development Initiatives is located on an island in Horipur village, Meghna Upazila, Comilla District — within the scenic Meghna River delta. Accessible by road and river, the journey combines adventure, nature, and tranquility.",
+      "Pranto Agro Research and Development Initiatives is located on an island in Haripur village, Meghna Upazila, Comilla District — within the scenic Meghna River delta. Accessible by road and river, the journey combines adventure, nature, and tranquility.",
     keywords:
       "Pranto Agro location, agro tourism Bangladesh, sustainable farming Comilla, Meghna River island, fisheries Bangladesh, eco-tourism location, Pranto Agro address, Pranto Agro map, rural tourism Bangladesh",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/location",
-    image: "https://www.prantoardi.com/location/location-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

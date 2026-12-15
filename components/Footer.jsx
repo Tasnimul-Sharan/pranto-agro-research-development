@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SITE_CONTACT } from "@/data/siteContact.mjs";
 import {
   FaFacebookF,
   FaInstagram,
@@ -42,7 +43,7 @@ export default function Footer() {
               <div className="bg-white p-3 rounded-full">
                 <IoMail className="text-primary text-xl" />
               </div>
-              <span>prantoagrobd@gmail.com</span>
+              <span>{SITE_CONTACT.email}</span>
             </div>
           </div>
         </div>
@@ -65,7 +66,7 @@ export default function Footer() {
               Pranto Agro Research & Development Initiatives
             </h2>
             <p className="text-gray-700 text-base leading-relaxed">
-              A pioneering agro-fisheries project in Horipur, Meghna, Comilla,
+              A pioneering agro-fisheries project in Haripur, Meghna, Comilla,
               blending sustainable farming, research, and hands-on agro-tourism.
             </p>
 
@@ -102,7 +103,7 @@ export default function Footer() {
             <ul className="space-y-2 text-base text-gray-700">
               {[
                 { name: "Home", href: "/" },
-                { name: "Services", href: "/services" },
+                { name: "Category", href: "/category" },
                 { name: "About Us", href: "/about" },
                 { name: "Gallery", href: "/gallery" },
                 { name: "Contact Us", href: "/contact" },
@@ -148,7 +149,7 @@ export default function Footer() {
               Working Time
             </h3>
             <ul className="text-base text-gray-700 space-y-1">
-              <li>Mon - Fri: 9.00am – 5.00pm</li>
+              <li>{SITE_CONTACT.hours}</li>
               <li>Saturday: 10.00am – 6.00pm</li>
               <li>Sunday Closed</li>
             </ul>

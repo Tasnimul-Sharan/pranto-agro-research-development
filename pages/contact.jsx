@@ -13,7 +13,7 @@ export default function ContactPage() {
       "Pranto Agro contact, agro tourism Bangladesh, sustainable farming contact, fisheries Bangladesh, agricultural research Bangladesh, eco-tourism contact, Meghna river island farm, Pranto Agro phone, Pranto Agro email, Pranto Agro location",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoagro.com/contact",
-    image: "https://www.prantoagro.com/contact/contact-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

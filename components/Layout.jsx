@@ -1,9 +1,8 @@
-import ChatBot from "./ChatBot";
-import WhatsAppChat from "./ChatBot";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import ScrollToTopButton from "./ScrollToTopButton";
-export default function Layout({ children, footerData, navbarData }) {
+
+export default function Layout({ children }) {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />

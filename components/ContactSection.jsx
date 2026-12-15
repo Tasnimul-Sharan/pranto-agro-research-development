@@ -10,7 +10,7 @@ const contactDetails = [
   {
     icon: FiMapPin,
     label: "Address",
-    content: "Horipur Village, Meghna Upazila, Comilla District, Bangladesh",
+    content: "Haripur Village, Meghna Upazila, Comilla District, Bangladesh",
   },
   {
     icon: FiPhoneCall,

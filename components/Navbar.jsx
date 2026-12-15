@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SITE_CONTACT } from "@/data/siteContact.mjs";
 import { useEffect, useState } from "react";
 import {
   FaBars,
@@ -31,7 +32,7 @@ const navbarData = {
   contact: "Contact Us",
   phone: "Phone",
   email: "Email",
-  hours: "Mon - Fri: 9:00 - 19:00",
+  hours: SITE_CONTACT.hours,
 };
 
 const categories = [
@@ -66,6 +67,23 @@ const categories = [
     slug: "agro-museum",
   },
 ];
+
+function changeLanguage(lang) {
+  if (!lang) return;
+  const apply = () => {
+    const combo = document.querySelector(".goog-te-combo");
+    if (!combo) return false;
+    combo.value = lang;
+    combo.dispatchEvent(new Event("change"));
+    return true;
+  };
+  if (apply()) return;
+  let attempts = 0;
+  const retry = setInterval(() => {
+    attempts += 1;
+    if (apply() || attempts >= 20) clearInterval(retry);
+  }, 300);
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -134,7 +152,7 @@ export default function Navbar() {
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/20 transition-all duration-300 hover:scale-110 hover:bg-white/25">
                 <FaEnvelope className="text-sm" />
               </span>
-              <span>prantoagrobd@gmail.com</span>
+              <span>{SITE_CONTACT.email}</span>
             </div>
 
             <div className="flex items-center gap-3">
@@ -148,27 +166,8 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <select
               className="text-black text-sm px-2 py-1 rounded ml-3 cursor-pointer"
-              onChange={(e) => {
-                const selectedLang = e.target.value;
-                if (!selectedLang) return;
-
-                const combo = document.querySelector(".goog-te-combo");
-
-                if (combo) {
-                  combo.value = selectedLang;
-                  combo.dispatchEvent(new Event("change"));
-                  return;
-                }
-
-                const retry = setInterval(() => {
-                  const retryCombo = document.querySelector(".goog-te-combo");
-                  if (retryCombo) {
-                    retryCombo.value = selectedLang;
-                    retryCombo.dispatchEvent(new Event("change"));
-                    clearInterval(retry);
-                  }
-                }, 300);
-              }}
+              onChange={(e) => changeLanguage(e.target.value)}
+              aria-label="Language"
             >
               <option value="">Language</option>
               <option value="en">English</option>
@@ -419,16 +418,20 @@ export default function Navbar() {
 
                   <div className="flex items-center gap-3">
                     <FaEnvelope />
-                    <span>prantoagrobd@gmail.com</span>
+                    <span>{SITE_CONTACT.email}</span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <FaClock />
-                    <span>Mon - Fri: 9:00 - 5:00</span>
+                    <span>{navbarData.hours}</span>
                   </div>
                 </div>
 
-                <select className="mt-4 w-full rounded-xl border-0 bg-white/20 p-3 text-white outline-none">
+                <select
+                  aria-label="Language"
+                  onChange={(e) => changeLanguage(e.target.value)}
+                  className="mt-4 w-full rounded-xl border-0 bg-white/20 p-3 text-white outline-none"
+                >
                   <option className="text-black">Language</option>
                   <option value="en" className="text-black">
                     English

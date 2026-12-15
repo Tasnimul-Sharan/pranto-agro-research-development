@@ -39,10 +39,12 @@ export default function CategoryDetailsPage() {
       `Explore ${category.categories.title} — part of Pranto Agro Research & Development Initiatives, a pioneering agro-tourism and agricultural research project in Bangladesh. Experience sustainable farming, fisheries, innovation, and eco-friendly rural tourism on a scenic island in the Meghna River delta.`,
     keywords: `${category.categories.title}, Pranto Agro, Pranto ARDI, agro research Bangladesh, sustainable farming, agro-tourism, fisheries, Meghna river, eco-tourism Bangladesh, agricultural innovation, organic farming, farm stay Bangladesh, agricultural education`,
     author: "Pranto Agro Research & Development Initiatives",
-    url: `https://www.prantoardi.com/categories/${category.slug}`,
-    image:
-      category.categories.image ||
-      "https://www.prantoardi.com/assets/categories-og.jpg",
+    url: `https://www.prantoardi.com/category/${category.slug}`,
+    image: (() => {
+      const image = category.categories.image;
+      if (!image) return "https://www.prantoardi.com/og/og-default.jpg";
+      return image.startsWith("http") ? image : `https://www.prantoardi.com${image}`;
+    })(),
   };
 
   return (

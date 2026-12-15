@@ -24,7 +24,7 @@ export default function EventMap() {
   const [customIcon, setCustomIcon] = useState(null);
 
   const dhakaOffice = [23.729465, 90.417043];
-  const horipur = [23.5888, 90.7695];
+  const haripur = [23.5888, 90.7695];
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -82,7 +82,7 @@ export default function EventMap() {
             </Marker>
 
             <Marker
-              position={horipur}
+              position={haripur}
               icon={customIcon}
               eventHandlers={{
                 mouseover: (e) => e.target.openPopup(),
@@ -91,7 +91,7 @@ export default function EventMap() {
             >
               <Popup>
                 📍 <strong>Pranto Agro – Main Site</strong> <br />
-                Horipur Village, Meghna Upazila, Comilla District, Bangladesh
+                Haripur Village, Meghna Upazila, Comilla District, Bangladesh
               </Popup>
             </Marker>
           </>

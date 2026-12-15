@@ -11,7 +11,7 @@ export default function HowToVisit() {
         <h2 className="text-3xl font-semibold mb-6">How to Visit</h2>
 
         <p className="mb-4">
-          <strong>Address:</strong> Horipur Village, Meghna Upazila, Comilla
+          <strong>Address:</strong> Haripur Village, Meghna Upazila, Comilla
           District, Bangladesh.
         </p>
 

@@ -10,7 +10,7 @@ export default function GalleryPage() {
       "Pranto Agro gallery, agro tourism Bangladesh, sustainable farming photos, fisheries Bangladesh, greenhouse images, eco-tourism gallery, high-value crops, Meghna river island, agricultural research Bangladesh, rural tourism photos",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/gallery",
-    image: "https://www.prantoardi.com/gallery/gallery-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

@@ -12,7 +12,7 @@ export default function BlogsPage() {
       "Pranto Agro blogs, sustainable farming Bangladesh, agro-tourism articles, fisheries innovation, organic farming insights, agricultural research Bangladesh, eco-tourism blogs, biodiversity conservation, rural development, high-value crops",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/blogs",
-    image: "https://www.prantoardi.com/blogs/blog-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

@@ -12,7 +12,7 @@ export default function CareersPage() {
       "Pranto Agro career, Pranto Agro jobs, agriculture jobs Bangladesh, agro jobs Bangladesh, farming jobs Bangladesh, aquaculture jobs Bangladesh, agricultural research jobs, farm management jobs, agriculture career opportunities, Pranto ARDI career, jobs in Comilla Bangladesh",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/career-opportunities",
-    image: "https://www.prantoardi.com/career/career-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   return (

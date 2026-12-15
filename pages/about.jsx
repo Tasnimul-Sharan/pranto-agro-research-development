@@ -16,7 +16,7 @@ export default function AboutPage() {
       "Pranto Agro, agro research Bangladesh, sustainable farming, agro-tourism, fisheries Bangladesh, Meghna river delta, agricultural innovation, eco-tourism Bangladesh, farm stay Bangladesh, agricultural education",
     author: "Pranto Agro Research & Development Initiatives",
     url: "https://www.prantoardi.com/about",
-    image: "https://www.prantoardi.com/assets/about-og.jpg",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   };
 
   const faqData = {
@@ -25,7 +25,7 @@ export default function AboutPage() {
       {
         question: "What is Pranto Agro Research and Development Initiatives?",
         answer:
-          "Pranto Agro Research and Development Initiatives is a pioneering agricultural and fisheries project that blends sustainable farming, scientific research, and agro-tourism. It’s located on an island between two branches of the Meghna River in Horipur village, Meghna Upazila, Comilla District, Bangladesh.",
+          "Pranto Agro Research and Development Initiatives is a pioneering agricultural and fisheries project that blends sustainable farming, scientific research, and agro-tourism. It’s located on an island between two branches of the Meghna River in Haripur village, Meghna Upazila, Comilla District, Bangladesh.",
       },
       {
         question: "What is the vision of Pranto Agro?",
@@ -40,7 +40,7 @@ export default function AboutPage() {
       {
         question: "Where is Pranto Agro located and how can visitors reach it?",
         answer:
-          "The project is located on an island within the Meghna River delta in Horipur village, Meghna Upazila, Comilla. Visitors reach Meghna ghat by road, then take a speedboat or launch across the river for a scenic and adventurous journey to the island.",
+          "The project is located on an island within the Meghna River delta in Haripur village, Meghna Upazila, Comilla. Visitors reach Meghna ghat by road, then take a speedboat or launch across the river for a scenic and adventurous journey to the island.",
       },
       {
         question: "What types of crops are cultivated at Pranto Agro?",
@@ -85,7 +85,7 @@ export default function AboutPage() {
       {
         question: "How can visitors contact or book a visit?",
         answer:
-          "📍 Address: Horipur Village, Meghna Upazila, Comilla District, Bangladesh\n📞 +88 01318 252029\n📧 info@prantoardi.com\n🌐 www.prantoagro.com\nBookings can be made online, by phone, or at the Dhaka liaison office.",
+          "📍 Address: Haripur Village, Meghna Upazila, Comilla District, Bangladesh\n📞 +88 01318 252029\n📧 info@prantoardi.com\n🌐 www.prantoagro.com\nBookings can be made online, by phone, or at the Dhaka liaison office.",
       },
       {
         question: "What are Pranto Agro’s future goals?",
