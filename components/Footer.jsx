@@ -59,7 +59,6 @@ export default function Footer() {
                 width={150}
                 height={150}
                 className="object-cover"
-                priority
               />
             </div>
             <h2 className="text-2xl font-semibold text-gray-800 leading-snug mb-3">
