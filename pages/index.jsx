@@ -1,5 +1,6 @@
 import Head from "next/head";
 import VisionMission from "@/components/VisionMission";
+import EcoCottagesSection from "@/components/EcoCottagesSection";
 import LocationAccessibility from "@/components/LocationAccessibility";
 import ResearchEducation from "@/components/ResearchEducation";
 import EnvironmentSustainability from "@/components/EnvironmentSustainability";
@@ -94,6 +95,7 @@ export default function HomePage() {
       <AvailableVegetables />
       <DocumentaryVideo />
       <VisionMission />
+      <EcoCottagesSection />
       <ProductsSection />
       <AgroInnovationVideo />
       <ResearchEducation />

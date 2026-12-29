@@ -123,7 +123,7 @@ export const categoryDetailsData = {
           description:
             "Experience tranquil island living in our newly built twin eco-cottages — featuring traditional Bengali alpona red-oxide floors, woven cane ceilings, private garden verandas, and modern ensuite glass-shower washrooms.",
           ctaLabel: "Book Your Cottage Stay",
-          ctaHref: "/book-now",
+          ctaHref: "/book-now?type=cottage#booking-form",
           photos: cottagePhotos,
         },
         sections: [

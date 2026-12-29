@@ -8,6 +8,7 @@ import { FaArrowLeft, FaArrowRight, FaLeaf } from "react-icons/fa";
 import Button from "./Button";
 import Image from "next/image";
 import { useSlickA11y } from "../Hooks/useSlickA11y";
+import { COTTAGE_HERO_IMAGE } from "@/data/galleryData.mjs";
 
 const sliderData = [
   {
@@ -44,6 +45,21 @@ const sliderData = [
       "We follow eco-friendly practices — organic composting, solar energy, rainwater harvesting, and biocontrol pest management — creating a sanctuary for both people and wildlife.",
     primaryButton: { text: "See Products", link: "/products" },
     secondaryButton: { text: "Book Now", link: "/book-now" },
+  },
+  {
+    image: COTTAGE_HERO_IMAGE,
+    subtitle: "Eco-Resort & Farm Stay",
+    title: "Stay in Nature — Heritage Eco-Cottages at Pranto Resort",
+    description:
+      "Unwind on our tranquil Meghna River delta island in newly built twin eco-cottages — blending traditional Bengali artistry, private garden verandas, and modern ensuite comfort.",
+    primaryButton: {
+      text: "Book Your Stay",
+      link: "/book-now?type=cottage#booking-form",
+    },
+    secondaryButton: {
+      text: "Explore Agro-Tourism",
+      link: "/category/agro-tourism-experience",
+    },
   },
 ];
 
