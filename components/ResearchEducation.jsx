@@ -11,11 +11,13 @@ import {
 } from "react-icons/fa";
 
 import SectionHeader from "./SectionHeader";
+import { useSlickA11y } from "../Hooks/useSlickA11y";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 export default function ResearchEducation() {
+  const a11yRef = useSlickA11y();
   const sliderSettings = {
     dots: true,
     infinite: true,
@@ -85,7 +87,10 @@ export default function ResearchEducation() {
             </div>
           </div>
 
-          <div className="relative w-full md:h-[520px] h-72 rounded-2xl overflow-hidden border border-green-100 shadow-lg">
+          <div
+            ref={a11yRef}
+            className="relative w-full md:h-[520px] h-72 rounded-2xl overflow-hidden border border-green-100 shadow-lg"
+          >
             <Slider {...sliderSettings} className="h-full">
               {images.map((img, index) => (
                 <div key={index} className="relative w-full md:h-[520px] h-72">

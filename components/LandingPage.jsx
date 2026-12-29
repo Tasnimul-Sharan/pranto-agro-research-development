@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Slider from "react-slick";
 import { motion } from "framer-motion";
 import "slick-carousel/slick/slick.css";
@@ -7,6 +7,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { FaArrowLeft, FaArrowRight, FaLeaf } from "react-icons/fa";
 import Button from "./Button";
 import Image from "next/image";
+import { useSlickA11y } from "../Hooks/useSlickA11y";
 
 const sliderData = [
   {
@@ -15,7 +16,11 @@ const sliderData = [
     title: "Pranto Agro Research & Development Initiatives",
     description:
       "Located in the heart of the Meghna River delta, Pranto Agro combines sustainable farming, research, and agro-tourism — offering visitors a unique opportunity to learn, explore, and experience rural innovation.",
-    primaryButton: { text: "Learn More", link: "/about" },
+    primaryButton: {
+      text: "Learn More",
+      srText: " about Pranto Agro Research & Development Initiatives",
+      link: "/about",
+    },
     secondaryButton: { text: "Contact Us", link: "/contact" },
   },
   {
@@ -24,7 +29,11 @@ const sliderData = [
     title: "Growing the Future, Sustainably",
     description:
       "Experience the harmony of modern science and nature. At Pranto Agro, we blend research, technology, and tradition to build a smarter, greener future for Bangladesh’s agriculture.",
-    primaryButton: { text: "Discover More", link: "/about" },
+    primaryButton: {
+      text: "Discover More",
+      srText: " about Pranto Agro",
+      link: "/about",
+    },
     secondaryButton: { text: "Our location", link: "/location" },
   },
   {
@@ -40,8 +49,17 @@ const sliderData = [
 
 const LandingPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [primaryLoaded, setPrimaryLoaded] = useState(false);
   const [visitedSlides, setVisitedSlides] = useState([0]);
+  const a11yRef = useSlickA11y();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setVisitedSlides((previous) =>
+        previous.includes(1) ? previous : [...previous, 1],
+      );
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const settings = {
     dots: false,
@@ -57,9 +75,11 @@ const LandingPage = () => {
     prevArrow: <PrevArrow />,
     beforeChange: (_, next) => {
       setActiveIndex(next);
-      setVisitedSlides((previous) =>
-        previous.includes(next) ? previous : [...previous, next],
-      );
+      const upcoming = (next + 1) % sliderData.length;
+      setVisitedSlides((previous) => {
+        const nextSet = new Set([...previous, next, upcoming]);
+        return nextSet.size === previous.length ? previous : [...nextSet];
+      });
     },
   };
 
@@ -73,7 +93,10 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="relative w-full overflow-hidden group bg-black">
+    <div
+      ref={a11yRef}
+      className="hero-slider relative w-full overflow-hidden group bg-black"
+    >
       <Slider {...settings}>
         {sliderData.map((slide, index) => {
           const isFirst = index === 0;
@@ -87,17 +110,14 @@ const LandingPage = () => {
                 transition={{ duration: 5, ease: "easeOut" }}
                 className="absolute inset-0"
               >
-                {(primaryLoaded || visitedSlides.includes(index)) && (
+                {visitedSlides.includes(index) && (
                   <Image
                     src={slide.image}
                     alt=""
                     fill
                     sizes="100vw"
-                    preload={isFirst}
-                    loading={isFirst ? undefined : "eager"}
-                    fetchPriority={isFirst ? undefined : "low"}
-                    onLoad={isFirst ? () => setPrimaryLoaded(true) : undefined}
-                    onError={isFirst ? () => setPrimaryLoaded(true) : undefined}
+                    priority={isFirst}
+                    fetchPriority={isFirst ? "high" : "low"}
                     className="object-cover object-center"
                   />
                 )}
@@ -141,6 +161,11 @@ const LandingPage = () => {
                   {slide.primaryButton && (
                     <Button href={slide.primaryButton.link} variant="primary">
                       {slide.primaryButton.text}
+                      {slide.primaryButton.srText && (
+                        <span className="sr-only">
+                          {slide.primaryButton.srText}
+                        </span>
+                      )}
                     </Button>
                   )}
                   {slide.secondaryButton && (

@@ -68,8 +68,32 @@ const categories = [
   },
 ];
 
+let translateScriptLoaded = false;
+
+function ensureGoogleTranslate() {
+  if (typeof window === "undefined" || translateScriptLoaded) return;
+  translateScriptLoaded = true;
+  window.googleTranslateElementInit = () => {
+    if (!window.google?.translate?.TranslateElement) return;
+    new window.google.translate.TranslateElement(
+      {
+        pageLanguage: "en",
+        includedLanguages: "en,bn",
+        autoDisplay: false,
+      },
+      "google_translate_element",
+    );
+  };
+  const script = document.createElement("script");
+  script.src =
+    "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  script.async = true;
+  document.body.appendChild(script);
+}
+
 function changeLanguage(lang) {
   if (!lang) return;
+  ensureGoogleTranslate();
   const apply = () => {
     const combo = document.querySelector(".goog-te-combo");
     if (!combo) return false;
@@ -92,7 +116,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setShowTopbar(window.scrollY <= 20);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -110,27 +134,8 @@ export default function Navbar() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-
-    window.googleTranslateElementInit = () => {
-      new window.google.translate.TranslateElement(
-        {
-          pageLanguage: "en",
-          includedLanguages: "en,bn",
-          autoDisplay: false,
-        },
-        "google_translate_element",
-      );
-    };
-
-    const script = document.createElement("script");
-    script.src =
-      "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
+    const timer = setTimeout(ensureGoogleTranslate, 6000);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -166,6 +171,8 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <select
               className="text-black text-sm px-2 py-1 rounded ml-3 cursor-pointer"
+              onFocus={ensureGoogleTranslate}
+              onMouseEnter={ensureGoogleTranslate}
               onChange={(e) => changeLanguage(e.target.value)}
               aria-label="Language"
             >
@@ -176,18 +183,27 @@ export default function Navbar() {
 
             <a
               href="https://www.facebook.com/PrantoAgroRDI/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pranto Agro on Facebook"
               className="hover:text-Secound_primary text-base md:text-xl"
             >
               <FaFacebookF />
             </a>
             <a
               href="https://www.instagram.com/pranto_ardi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pranto Agro on Instagram"
               className="hover:text-Secound_primary text-base md:text-xl"
             >
               <FaInstagram />
             </a>
             <a
               href="https://www.youtube.com/@PrantoARDI-BD"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pranto Agro on YouTube"
               className="hover:text-Secound_primary text-base md:text-xl"
             >
               <FaYoutube />
@@ -292,9 +308,17 @@ export default function Navbar() {
             }`}
           >
             <div className="flex items-center justify-between border-b px-4 py-1">
-              <Image src="/logo/logo.png" alt="Logo" width={80} height={80} />
+              <Image
+                src="/logo/logo.png"
+                alt="Pranto Agro Logo"
+                width={80}
+                height={80}
+                sizes="80px"
+              />
 
               <button
+                type="button"
+                aria-label="Close navigation"
                 onClick={() => setOpen(false)}
                 className="rounded-full bg-gray-100 p-2 text-xl text-primary"
               >
@@ -429,6 +453,7 @@ export default function Navbar() {
 
                 <select
                   aria-label="Language"
+                  onFocus={ensureGoogleTranslate}
                   onChange={(e) => changeLanguage(e.target.value)}
                   className="mt-4 w-full rounded-xl border-0 bg-white/20 p-3 text-white outline-none"
                 >
@@ -445,6 +470,8 @@ export default function Navbar() {
                   <a
                     href="https://www.facebook.com/PrantoAgroRDI/"
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Pranto Agro on Facebook"
                     className="transition hover:scale-125"
                   >
                     <FaFacebookF />
@@ -453,6 +480,8 @@ export default function Navbar() {
                   <a
                     href="https://www.instagram.com/pranto_ardi/"
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Pranto Agro on Instagram"
                     className="transition hover:scale-125"
                   >
                     <FaInstagram />
@@ -461,6 +490,8 @@ export default function Navbar() {
                   <a
                     href="https://www.youtube.com/@PrantoARDI-BD"
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Pranto Agro on YouTube"
                     className="transition hover:scale-125"
                   >
                     <FaYoutube />

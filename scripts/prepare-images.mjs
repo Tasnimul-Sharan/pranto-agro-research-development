@@ -55,7 +55,7 @@ export async function prepareImages() {
         await sharp(source)
           .autoOrient()
           .resize({ width: effectiveWidth, withoutEnlargement: true })
-          .webp({ quality: 78 })
+          .webp({ quality: 70, effort: 6, smartSubsample: true })
           .toFile(output);
         encoded.set(effectiveWidth, output);
       }

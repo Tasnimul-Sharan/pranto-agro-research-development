@@ -28,7 +28,36 @@ export default function JobPage({ initialJob, loadError = false }) {
   }, [initialJob]);
   if (loadError || !job) return <main className={s.scope + " " + s.main}><Head><title>Position unavailable | Pranto Agro Research & Development Initiatives</title><meta name="robots" content="noindex" /></Head><h1>Unable to load this position</h1><p className="my-6">Please try again shortly.</p><Link href="/career-opportunities" className={s.secondary}>All career opportunities</Link></main>;
   const url = `https://www.prantoardi.com/career-opportunities/${job.id}`;
-  return <><Head><title>{job.title} | {JOB_COMPANY_NAME}</title><meta name="description" content={job.description.slice(0, 160)} /><link rel="canonical" href={url} /><meta property="og:title" content={job.title} /><meta property="og:description" content={job.description.slice(0, 160)} /><meta property="og:url" content={url} /><meta property="og:image" content="https://www.prantoardi.com/logo/logo.png" /></Head><JobDetails key={job.id} job={job} available={available} /></>;
+  const employmentTypeMap = {
+    "Full-time": "FULL_TIME",
+    "Part-time": "PART_TIME",
+    Contract: "CONTRACTOR",
+    Internship: "INTERN",
+  };
+  const jobJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: job.title,
+    description: job.description,
+    datePosted: job.published_date || (job.created_at ? String(job.created_at).slice(0, 10) : undefined),
+    ...(job.deadline ? { validThrough: `${job.deadline}T23:59:59+06:00` } : {}),
+    employmentType: employmentTypeMap[job.type] || "FULL_TIME",
+    hiringOrganization: {
+      "@type": "Organization",
+      name: JOB_COMPANY_NAME,
+      sameAs: "https://www.prantoardi.com/",
+      logo: "https://www.prantoardi.com/logo/logo.png",
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: job.location,
+        addressCountry: "BD",
+      },
+    },
+  };
+  return <><Head><title>{job.title} | {JOB_COMPANY_NAME}</title><meta name="description" content={job.description.slice(0, 160)} /><link rel="canonical" href={url} /><meta property="og:title" content={job.title} /><meta property="og:description" content={job.description.slice(0, 160)} /><meta property="og:url" content={url} /><meta property="og:image" content="https://www.prantoardi.com/logo/logo.png" /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobJsonLd) }} /></Head><JobDetails key={job.id} job={job} available={available} /></>;
 }
 
 export async function getServerSideProps({ params, res }) {

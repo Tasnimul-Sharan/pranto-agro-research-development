@@ -33,7 +33,7 @@ export default function PreOrderSection() {
                 src={veg.image}
                 alt={veg.name}
                 fill
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1440px) 33vw, 460px"
+                sizes="(max-width: 639px) 85vw, (max-width: 1023px) 45vw, (max-width: 1440px) 30vw, 440px"
                 className="object-cover group-hover:scale-110 transition duration-700"
               />
 

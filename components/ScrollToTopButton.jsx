@@ -1,15 +1,13 @@
-import React, { useState, useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useState, useEffect } from "react";
+
 const ScrollToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const buttonRef = useRef(null);
-  const toggleVisibility = () => {
-    if (window.scrollY > 200) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
+
+  useEffect(() => {
+    const toggleVisibility = () => setIsVisible(window.scrollY > 200);
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -18,52 +16,32 @@ const ScrollToTopButton = () => {
     });
   };
 
-  useEffect(() => {
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
-
-  useEffect(() => {
-    if (buttonRef.current) {
-      gsap.fromTo(
-        buttonRef.current,
-        { scale: 1 },
-        {
-          scale: 1.1,
-          ease: "power1.inOut",
-          repeat: -1,
-          yoyo: true,
-          duration: 1.2,
-        }
-      );
-    }
-  }, [isVisible]);
+  if (!isVisible) return null;
 
   return (
-    <div>
-      {isVisible && (
-        <button
-          ref={buttonRef}
-          onClick={scrollToTop}
-          className="fixed bottom-28 right-8 w-12 h-12 rounded-full bg-primary hover:bg-primary_secondary text-white flex items-center justify-center transition-all transform duration-500 !z-40"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            className="w-6 h-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M5 15l7-7 7 7"
-            />
-          </svg>
-        </button>
-      )}
-    </div>
+    <button
+      type="button"
+      aria-label="Scroll to top"
+      onClick={scrollToTop}
+      className="scroll-top-pulse fixed bottom-28 right-8 w-12 h-12 rounded-full bg-primary hover:bg-primary_secondary text-white flex items-center justify-center transition-colors duration-500 !z-40"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth={2}
+        stroke="currentColor"
+        className="w-6 h-6"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
+    </button>
   );
 };
+
 export default ScrollToTopButton;

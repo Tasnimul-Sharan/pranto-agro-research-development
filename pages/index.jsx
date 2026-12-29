@@ -43,6 +43,51 @@ export default function HomePage() {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
         <link rel="canonical" href={meta.url} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.prantoardi.com/#organization",
+                  name: "Pranto Agro Research & Development Initiatives",
+                  alternateName: "Pranto ARDI",
+                  url: "https://www.prantoardi.com/",
+                  logo: "https://www.prantoardi.com/logo/logo.png",
+                  image: meta.image,
+                  email: "info@prantoardi.com",
+                  telephone: "+8801318252029",
+                  sameAs: [
+                    "https://www.facebook.com/PrantoAgroRDI/",
+                    "https://www.instagram.com/pranto_ardi/",
+                    "https://www.youtube.com/@PrantoARDI-BD",
+                  ],
+                },
+                {
+                  "@type": "TouristAttraction",
+                  "@id": "https://www.prantoardi.com/#attraction",
+                  name: "Pranto Agro Research & Development Initiatives",
+                  description: meta.description,
+                  url: "https://www.prantoardi.com/",
+                  image: meta.image,
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Bhaterchor, Haripur Village, Meghna Upazila",
+                    addressLocality: "Comilla",
+                    addressCountry: "BD",
+                  },
+                  geo: {
+                    "@type": "GeoCoordinates",
+                    latitude: 23.5888,
+                    longitude: 90.7695,
+                  },
+                },
+              ],
+            }),
+          }}
+        />
       </Head>
 
       <LandingPage />

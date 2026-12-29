@@ -47,6 +47,7 @@ export default function FutureGoals() {
             alt="Future Goals"
             width={1200}
             height={1200}
+            sizes="(max-width: 768px) 90vw, 45vw"
             className="object-cover w-full h-full transform hover:scale-105 transition-all duration-700"
           />
         </div>
@@ -68,9 +69,9 @@ export default function FutureGoals() {
                   {goal.number}
                 </div>
 
-                <h4 className="text-xl font-semibold leading-snug">
+                <h3 className="text-xl font-semibold leading-snug">
                   {goal.title}
-                </h4>
+                </h3>
               </div>
             ))}
           </div>

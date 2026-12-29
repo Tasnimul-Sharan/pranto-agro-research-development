@@ -58,6 +58,7 @@ export default function Footer() {
                 alt="Pranto Logo"
                 width={150}
                 height={150}
+                sizes="150px"
                 className="object-cover"
               />
             </div>
@@ -73,21 +74,24 @@ export default function Footer() {
               <a
                 href="https://www.facebook.com/PrantoAgroRDI/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Pranto Agro on Facebook"
               >
                 <FaFacebookF className="hover:scale-110 text-xl transition cursor-pointer" />
               </a>
               <a
                 href="https://www.instagram.com/pranto_ardi/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Pranto Agro on Instagram"
               >
                 <FaInstagram className="hover:scale-110 text-xl transition cursor-pointer" />
               </a>
               <a
                 href="https://www.youtube.com/@PrantoARDI-BD"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Pranto Agro on YouTube"
               >
                 <FaYoutube className="hover:scale-110 text-xl transition cursor-pointer" />
               </a>

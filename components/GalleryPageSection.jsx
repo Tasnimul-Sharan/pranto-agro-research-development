@@ -1,20 +1,12 @@
 "use client";
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import "yet-another-react-lightbox/styles.css";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
-import "yet-another-react-lightbox/plugins/captions.css";
 import { FiEye } from "react-icons/fi";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import Lightbox from "yet-another-react-lightbox";
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import Captions from "yet-another-react-lightbox/plugins/captions";
-import Zoom from "yet-another-react-lightbox/plugins/zoom";
-import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
-import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
-import "yet-another-react-lightbox/styles.css";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
+
+const LightboxModal = dynamic(() => import("./LightboxModal"), { ssr: false });
 
 export default function GalleryPageSection() {
   const router = useRouter();
@@ -138,15 +130,16 @@ export default function GalleryPageSection() {
           >
             <Image
               src={itemData.img}
-              alt={itemData.title}
+              alt={itemData.title || `Pranto Agro gallery photo ${idx + 1} (${itemData.date})`}
               width={1200}
               height={1200}
-              sizes="(max-width: 639px) 100vw, (max-width: 1535px) 50vw, 708px"
+              sizes="(max-width: 639px) 88vw, (max-width: 1535px) 46vw, 700px"
               className="w-full h-full object-cover transition-all transform duration-1000 ease-in group-hover:scale-125"
             />
 
             <div className="absolute inset-0 flex items-end justify-center p-4">
               <button
+                type="button"
                 className="opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0
                 transition-all duration-500 ease-out bg-primary text-white px-6 py-4 rounded-md
                 flex items-center gap-2"
@@ -159,7 +152,7 @@ export default function GalleryPageSection() {
         ))}
       </motion.div>
       {isOpen && (
-        <Lightbox
+        <LightboxModal
           open={isOpen}
           close={() => setIsOpen(false)}
           index={currentIndex}
@@ -167,9 +160,6 @@ export default function GalleryPageSection() {
             src: g.img,
             title: `Date: ${g.date}`,
           }))}
-          plugins={[Thumbnails, Captions, Zoom, Fullscreen, Slideshow]}
-          captions={{ titleTextAlign: "center" }}
-          thumbnails={{ position: "bottom", width: 100, height: 70 }}
         />
       )}
     </div>

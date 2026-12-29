@@ -9,9 +9,12 @@ import { useRef } from "react";
 import SectionHeader from "./SectionHeader";
 import { FaLeaf } from "react-icons/fa";
 import { preOrderLink, preOrderProducts } from "@/data/preOrderProducts.mjs";
+import { useSlickA11y } from "../Hooks/useSlickA11y";
 
 const NextArrow = ({ onClick }) => (
   <button
+    type="button"
+    aria-label="Next vegetable"
     onClick={onClick}
     className="p-3 border border-primary rounded-full text-primary hover:bg-primary hover:text-white transition"
   >
@@ -21,6 +24,8 @@ const NextArrow = ({ onClick }) => (
 
 const PrevArrow = ({ onClick }) => (
   <button
+    type="button"
+    aria-label="Previous vegetable"
     onClick={onClick}
     className="p-3 border border-primary rounded-full text-primary hover:bg-primary hover:text-white transition"
   >
@@ -30,6 +35,7 @@ const PrevArrow = ({ onClick }) => (
 
 export default function AvailableVegetables() {
   const sliderRef = useRef(null);
+  const a11yRef = useSlickA11y();
 
   const settings = {
     arrows: false,
@@ -46,7 +52,7 @@ export default function AvailableVegetables() {
 
   return (
     <section className="py-24 bg-gradient-to-tr from-primary/50 via-Secound_primary/50 relative overflow-hidden">
-      <div className="custom-container mx-auto">
+      <div ref={a11yRef} className="custom-container mx-auto">
         <SectionHeader
           subtitle={"Fresh from our farm to your table"}
           title={"Available Vegetables"}
@@ -70,7 +76,7 @@ export default function AvailableVegetables() {
                   src={veg.image}
                   alt={veg.name}
                   fill
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1440px) 33vw, 460px"
+                  sizes="(max-width: 639px) 85vw, (max-width: 1023px) 45vw, (max-width: 1440px) 30vw, 440px"
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
 
