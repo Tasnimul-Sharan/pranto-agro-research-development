@@ -7,28 +7,11 @@ import { FiEye } from "react-icons/fi";
 import { FaSeedling } from "react-icons/fa";
 import SectionHeader from "./SectionHeader";
 import Link from "next/link";
+import { homepageGalleryImages } from "@/data/galleryData.mjs";
 
 const LightboxModal = dynamic(() => import("./LightboxModal"), { ssr: false });
 
 export default function Gallery() {
-  const gallery = [
-    { img: "/gallery/gallery1.jpg", date: "01 Jan 2026", alt: "Pranto Agro scenic farm landscape" },
-    { img: "/gallery/gallery2.jpg", date: "03 Jan 2026", alt: "Pranto Agro riverside agro-tourism park" },
-    { img: "/gallery/gallery3.jpg", date: "05 Jan 2026", alt: "Sustainable crop cultivation at Pranto Agro" },
-    { img: "/gallery/gallery4.jpg", date: "07 Jan 2026", alt: "Greenhouse and high-value farming field" },
-    { img: "/gallery/gallery5.jpg", date: "09 Jan 2026", alt: "Aquaculture and fisheries pond at Pranto Agro" },
-    { img: "/gallery/gallery6.jpg", date: "11 Jan 2026", alt: "Eco-resort walkways and nature trails" },
-    { img: "/gallery/gallery8.jpg", date: "15 Jan 2026", alt: "Organic harvest and research plot" },
-    { img: "/gallery/gallery9.jpg", date: "17 Jan 2026", alt: "Visitors exploring Pranto Agro island campus" },
-    { img: "/categories/features/farming2.jpg", date: "14 Feb 2026", alt: "Controlled environment farming at Pranto Agro" },
-    { img: "/categories/features/farming3.jpg", date: "16 Feb 2026", alt: "High-value fruit and vegetable cultivation" },
-    { img: "/categories/features/tour5.jpg", date: "20 Feb 2026", alt: "Agro-tourism outdoor guest experience" },
-    { img: "/categories/features/tour6.jpg", date: "22 Feb 2026", alt: "Nature recreation and riverside retreat at Pranto Agro" },
-  ];
-
-  const subtitle = "Our Works";
-  const title = "Explore Our Gallery";
-
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -41,17 +24,17 @@ export default function Gallery() {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
+      transition: { staggerChildren: 0.15, delayChildren: 0.2 },
     },
   };
 
   const item = {
-    hidden: { opacity: 0, y: 50, scale: 0.9 },
+    hidden: { opacity: 0, y: 40, scale: 0.95 },
     show: {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.7, ease: "easeOut" },
+      transition: { duration: 0.6, ease: "easeOut" },
     },
   };
 
@@ -59,9 +42,9 @@ export default function Gallery() {
     <div className="custom-container mx-auto py-16">
       <SectionHeader
         icon={<FaSeedling className="text-3xl text-green-600" />}
-        subtitle={subtitle}
-        title={title}
-        description="A curated collection of moments capturing the essence and beauty of our agricultural projects and initiatives."
+        subtitle="Our Works"
+        title="Explore Our Gallery"
+        description="A curated collection of moments capturing our heritage eco-cottages, sustainable farming, and riverside agro-tourism initiatives."
       />
 
       <motion.div
@@ -69,22 +52,21 @@ export default function Gallery() {
         variants={container}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.15 }}
       >
-        {gallery.map((itemData, idx) => (
+        {homepageGalleryImages.map((itemData, idx) => (
           <motion.div
             key={itemData.img}
             variants={item}
-            className="relative overflow-hidden rounded-md group cursor-pointer"
+            className="relative aspect-[4/3] overflow-hidden rounded-md group cursor-pointer bg-gray-100"
             onClick={() => handleImageClick(idx)}
           >
             <Image
               src={itemData.img}
               alt={itemData.alt}
-              width={1200}
-              height={1200}
+              fill
               sizes="(max-width: 767px) 88vw, (max-width: 1023px) 45vw, (max-width: 1535px) 30vw, 450px"
-              className="w-full h-full object-cover transition-all transform duration-1000 ease-in group-hover:scale-125"
+              className="object-cover transition-all transform duration-1000 ease-in group-hover:scale-125"
             />
 
             <div className="absolute inset-0 flex items-end justify-center p-4">
@@ -115,9 +97,9 @@ export default function Gallery() {
           open={isOpen}
           close={() => setIsOpen(false)}
           index={currentIndex}
-          slides={gallery.map((g) => ({
+          slides={homepageGalleryImages.map((g) => ({
             src: g.img,
-            title: `Date: ${g.date}`,
+            title: g.label ? `${g.label} — ${g.date}` : `Date: ${g.date}`,
           }))}
         />
       )}

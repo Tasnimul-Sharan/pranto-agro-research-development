@@ -5,6 +5,7 @@ import {
   FaHandsHelping,
   FaSeedling,
 } from "react-icons/fa";
+import { COTTAGE_HERO_IMAGE } from "./galleryData.mjs";
 
 export const categoryData = {
   header: {
@@ -42,9 +43,9 @@ export const categoryData = {
       icon: <FaCampground />,
       title: "Agro-Tourism Experience",
       description:
-        "Agro-tourism is the crown jewel of Pranto Agro’s offerings. Designed for tourists, students, families, and international visitors.",
+        "Agro-tourism is the crown jewel of Pranto Agro’s offerings. Stay in our newly built heritage eco-cottages designed for tourists, students, families, and international visitors.",
       slug: "agro-tourism-experience",
-      image: "/categories/agrotourism.jpg",
+      image: COTTAGE_HERO_IMAGE,
     },
     {
       icon: <FaFlask />,

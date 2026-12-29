@@ -10,6 +10,7 @@ import {
   FaPhotoVideo,
   FaFlask,
 } from "react-icons/fa";
+import { COTTAGE_HERO_IMAGE, cottagePhotos } from "./galleryData.mjs";
 
 export const categoryDetailsData = {
   meta: {
@@ -19,8 +20,8 @@ export const categoryDetailsData = {
     keywords:
       "Pranto Agro, agriculture, aquaculture, agro-tourism, farming Bangladesh, sustainable farming, eco tourism, greenhouse cultivation, fish farming, organic crops",
     author: "Pranto Agro Research & Development Initiatives",
-    url: "https://www.prantoagro.com/categories/details",
-    image: "https://www.prantoagro.com/og/service-details.jpg",
+    url: "https://www.prantoardi.com/category",
+    image: "https://www.prantoardi.com/og/og-default.jpg",
   },
 
   categoryDetails: [
@@ -113,21 +114,31 @@ export const categoryDetailsData = {
       slug: "agro-tourism-experience",
       categories: {
         title: "Agro-Tourism Experience",
-        image: "/categories/agrotourism.jpg",
+        image: COTTAGE_HERO_IMAGE,
         description:
-          "Agro-tourism is the crown jewel of Pranto Agro — an immersive rural experience combining education, recreation, and sustainability. Perfect for tourists, families, students, and international visitors seeking an authentic farm-to-nature lifestyle.",
+          "Agro-tourism is the crown jewel of Pranto Agro — an immersive rural experience combining heritage eco-cottages, education, recreation, and sustainability. Perfect for tourists, families, students, and international visitors seeking an authentic farm-to-nature lifestyle.",
+        featuredShowcase: {
+          subtitle: "Stay-in-the-Farm Accommodation",
+          title: "New Heritage Eco-Cottages at Pranto Resort",
+          description:
+            "Experience tranquil island living in our newly built twin eco-cottages — featuring traditional Bengali alpona red-oxide floors, woven cane ceilings, private garden verandas, and modern ensuite glass-shower washrooms.",
+          ctaLabel: "Book Your Cottage Stay",
+          ctaHref: "/book-now",
+          photos: cottagePhotos,
+        },
         sections: [
           {
             title: "Stay-in-the-Farm Experience",
             icon: FaHome,
             details: [
-              "Accommodation for individuals, families, and research groups.",
-              "Traditional meals prepared with farm-fresh ingredients.",
+              "Newly built heritage eco-cottages for individuals, families, and research groups.",
+              "Spacious alpona-floored bedrooms, private verandas, and modern ensuite bathrooms.",
+              "Traditional meals prepared fresh daily with organic farm-grown ingredients.",
             ],
           },
           {
             title: "Activity Participation",
-            icon: "FaHandsHelping",
+            icon: FaHandsHelping,
             details: [
               "Crop planting & harvesting.",
               "Aquaculture interaction.",
@@ -153,11 +164,12 @@ export const categoryDetailsData = {
           },
         ],
         checklist: [
-          "Eco-lodges for family stays and student groups.",
-          "Farm-to-table dining experience.",
-          "Cultural evenings and local craftsmanship showcases.",
+          "Private heritage eco-cottages with modern ensuite washrooms and scenic verandas.",
+          "Farm-to-table organic dining experience.",
+          "Cultural evenings, river excursions, and local craftsmanship showcases.",
         ],
         subImages: [
+          "/categories/agrotourism.jpg",
           "/categories/features/tour1.jpg",
           "/categories/features/tour2.jpg",
           "/categories/features/tour3.jpg",
@@ -173,7 +185,7 @@ export const categoryDetailsData = {
         ],
         quote:
           "Experience the rhythm of nature — where learning, leisure, and life grow together.",
-        postTags: ["Agro-Tourism", "Eco Travel", "Farm Stay"],
+        postTags: ["Agro-Tourism", "Eco Cottages", "Farm Stay"],
       },
     },
 
