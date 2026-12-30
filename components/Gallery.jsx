@@ -44,7 +44,7 @@ export default function Gallery() {
         icon={<FaSeedling className="text-3xl text-green-600" />}
         subtitle="Our Works"
         title="Explore Our Gallery"
-        description="A curated collection of moments capturing our heritage eco-cottages, sustainable farming, and riverside agro-tourism initiatives."
+        description="Explore island life at Pranto Agro, from greenhouse seedlings and fresh harvests to fishing on the Meghna."
       />
 
       <motion.div

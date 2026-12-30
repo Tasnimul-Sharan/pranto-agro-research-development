@@ -40,8 +40,8 @@ export const cottagePhotosById = {
     id: "cottage-washroom",
     img: "/cottage/cottage-washroom.jpg",
     date: "29 Dec 2026",
-    label: "Modern Ensuite Washroom",
-    alt: "Pranto Resort cottage modern terracotta washroom with glass walk-in shower and floating wooden vanity",
+    label: "Cottage Bathroom",
+    alt: "Cottage bathroom with terracotta walls and a floating wooden vanity",
     orientation: "portrait",
     category: "cottage",
   },
@@ -50,7 +50,7 @@ export const cottagePhotosById = {
     img: "/cottage/cottage-bedroom-2.jpg",
     date: "29 Dec 2026",
     label: "Cottage Suite Interior",
-    alt: "Pranto Resort cottage suite interior with wooden wardrobe, luggage bench, and garden-facing glass doors",
+    alt: "Pranto Resort cottage suite interior with wooden wardrobe, luggage bench, and glass doors opening onto the veranda",
     orientation: "landscape",
     category: "cottage",
   },
@@ -604,8 +604,8 @@ export const fullGalleryImages = [
 
 // Curated 12-photo homepage showcase pulled from the exact same single source of truth
 export const homepageGalleryImages = [
-  cottagePhotosById.exteriorSide,
-  cottagePhotosById.bedroom1,
+  archivePhotosByImg["/gallery/gallery25.jpg"],
+  archivePhotosByImg["/gallery/gallery29.jpg"],
   archivePhotosByImg["/gallery/gallery1.jpg"],
   archivePhotosByImg["/gallery/gallery5.jpg"],
   archivePhotosByImg["/gallery/gallery6.jpg"],
@@ -613,7 +613,7 @@ export const homepageGalleryImages = [
   archivePhotosByImg["/categories/features/farming2.jpg"],
   archivePhotosByImg["/categories/features/farming3.jpg"],
   archivePhotosByImg["/categories/features/farming5.jpg"],
-  archivePhotosByImg["/gallery/gallery25.jpg"],
-  archivePhotosByImg["/categories/features/tour8.jpg"],
+  archivePhotosByImg["/gallery/gallery42.jpg"],
+  archivePhotosByImg["/gallery/research-2.jpg"],
   archivePhotosByImg["/gallery/gallery2.jpg"],
 ];

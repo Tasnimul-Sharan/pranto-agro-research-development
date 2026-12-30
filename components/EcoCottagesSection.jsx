@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import {
   FaHome,
   FaBed,
-  FaShower,
+  FaWalking,
   FaUtensils,
   FaTree,
   FaArrowRight,
@@ -26,14 +26,14 @@ const AMENITIES = [
     desc: "Handcrafted wooden furnishings, cane-inlaid ceilings & red-oxide alpona floors",
   },
   {
-    icon: FaShower,
-    title: "Modern Glass-Shower Ensuite",
-    desc: "Private terracotta-toned washrooms with walk-in shower & warm ambient lighting",
+    icon: FaWalking,
+    title: "Island Walks",
+    desc: "Follow the trails through the orchards and along the fields",
   },
   {
     icon: FaTree,
-    title: "Private Garden Verandas",
-    desc: "Elevated wrap-around balconies overlooking lush palms, lawns & river waters",
+    title: "Waterside Verandas",
+    desc: "Enjoy the view of the water from the cottage veranda",
   },
   {
     icon: FaUtensils,
@@ -57,7 +57,7 @@ export default function EcoCottagesSection() {
     {
       photo: cottagePhotosById.washroom,
       slideIndex: cottagePhotos.indexOf(cottagePhotosById.washroom),
-      badge: "Private Ensuite",
+      badge: "Cottage Interior",
       className:
         "aspect-[4/5] lg:aspect-auto lg:col-span-4 lg:row-span-2 lg:h-[580px]",
       sizes: "(max-width: 1023px) 92vw, 31vw",

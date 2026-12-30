@@ -51,7 +51,7 @@ const sliderData = [
     subtitle: "Eco-Resort & Farm Stay",
     title: "Stay in Nature — Heritage Eco-Cottages at Pranto Resort",
     description:
-      "Unwind on our tranquil Meghna River delta island in newly built twin eco-cottages — blending traditional Bengali artistry, private garden verandas, and modern ensuite comfort.",
+      "Start your day on the veranda overlooking the water, then take a walk through the island's orchards.",
     primaryButton: {
       text: "Book Your Stay",
       link: "/book-now?type=cottage#booking-form",

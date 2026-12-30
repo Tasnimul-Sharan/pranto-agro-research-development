@@ -286,7 +286,7 @@ function BookingSection({ product, preferCottage }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute left-3 bottom-3 text-xs font-semibold text-white">
-                    Ensuite Washroom
+                    {washroomPreview.photo.label}
                   </span>
                 </div>
               </div>
@@ -295,7 +295,7 @@ function BookingSection({ product, preferCottage }) {
             <h4 className="mt-7 text-lg font-bold">Why Book With Us?</h4>
             <div className="mt-3.5 space-y-3 text-sm">
               <div className="rounded-xl bg-white/10 px-4 py-3.5 backdrop-blur-md">
-                Heritage Eco-Cottages with Private Veranda &amp; Modern Ensuite
+                Heritage Eco-Cottages with Waterside Verandas
               </div>
               <div className="rounded-xl bg-white/10 px-4 py-3.5 backdrop-blur-md">
                 Controlled Environment Agriculture (CEA) &amp; Fresh Farm-to-Table Produce

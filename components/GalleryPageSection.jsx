@@ -99,14 +99,6 @@ export default function GalleryPageSection() {
                 className="object-cover transition-all transform duration-1000 ease-in group-hover:scale-110"
               />
 
-              {itemData.label && (
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent p-5">
-                  <span className="text-sm sm:text-base font-semibold text-white drop-shadow">
-                    {itemData.label}
-                  </span>
-                </div>
-              )}
-
               <div className="absolute inset-0 flex items-end justify-center p-4">
                 <button
                   type="button"
@@ -130,7 +122,8 @@ export default function GalleryPageSection() {
           index={currentIndex}
           slides={visibleImages.map((g) => ({
             src: g.img,
-            title: g.label ? `${g.label} — ${g.date}` : `Date: ${g.date}`,
+            alt: g.alt,
+            title: g.label,
           }))}
         />
       )}

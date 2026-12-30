@@ -121,7 +121,7 @@ export const categoryDetailsData = {
           subtitle: "Stay-in-the-Farm Accommodation",
           title: "New Heritage Eco-Cottages at Pranto Resort",
           description:
-            "Experience tranquil island living in our newly built twin eco-cottages — featuring traditional Bengali alpona red-oxide floors, woven cane ceilings, private garden verandas, and modern ensuite glass-shower washrooms.",
+            "Experience tranquil island living in our newly built twin eco-cottages.",
           ctaLabel: "Book Your Cottage Stay",
           ctaHref: "/book-now?type=cottage#booking-form",
           photos: cottagePhotos,
@@ -132,7 +132,7 @@ export const categoryDetailsData = {
             icon: FaHome,
             details: [
               "Newly built heritage eco-cottages for individuals, families, and research groups.",
-              "Spacious alpona-floored bedrooms, private verandas, and modern ensuite bathrooms.",
+              "Bedrooms with traditional Bengali alpona floor patterns and woven cane ceilings.",
               "Traditional meals prepared fresh daily with organic farm-grown ingredients.",
             ],
           },
@@ -164,7 +164,7 @@ export const categoryDetailsData = {
           },
         ],
         checklist: [
-          "Private heritage eco-cottages with modern ensuite washrooms and scenic verandas.",
+          "Heritage eco-cottages with verandas overlooking the water.",
           "Farm-to-table organic dining experience.",
           "Cultural evenings, river excursions, and local craftsmanship showcases.",
         ],
